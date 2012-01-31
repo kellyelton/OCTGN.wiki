@@ -3,7 +3,7 @@ The following tags are used to specify boolean conditions inside control structu
 # And
 The tag contains any number of boolean tags and combines them with the AND operation (ie. the result is true only if all the parts result to true).
 
-## Confirm
+# Confirm
 
 The tag prompts the user with a question and results to true if the user selects "Yes" or false otherwise.
 Attributes:
@@ -46,7 +46,7 @@ Attributes:
 * right (The right value or variable.)
 * type (The data type of the values or variables. Defaults to 'int' if not specified.)
 
-====Not
+# Not
 The tag contains one boolean tag and negates it's value (ie. the result is true if the child tag results to false and vice versa).
 
 # Not Equal
@@ -58,5 +58,5 @@ Attributes:
 * right (The right value or variable.)
 * type (The data type of the values or variables. Defaults to 'int' if not specified.)
 
-====Or
+# Or
 The tag contains any number of boolean tags and combines them with the OR operation (ie. the result is false only if all the parts result to false).
