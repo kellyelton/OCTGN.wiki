@@ -15,7 +15,7 @@ Taking an existing .o8g with actions in XML, here are the steps required to make
 </scripts>
 This comes before any other tag. The src should contain the Id of the relationship created in the previous point.
 
-Finally, remove all xml scripts from inside and and replace them with either an execute or batchExecute attributes, referencing the Python function to run instead.
+5. Finally, remove all xml scripts from inside and and replace them with either an execute or batchExecute attributes, referencing the Python function to run instead.
 
 Also be sure to put octgnVersion="0.9" at least on your game tag. Future OCTGN release will be incompatible with games requiring any OCTGN version less than 0.9, because of the removal of XML scripts.
 
