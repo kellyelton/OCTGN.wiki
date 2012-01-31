@@ -49,9 +49,9 @@ Attributes:
 * by (The player. Currently there is no known way to reference a specific opponent so the only known value is 'me'.)
 
 Example:
-     <controlled by="me">
-         <all group="table" />
-     </controlled>
+      <controlled by="me">
+          <all group="table" />
+      </controlled>
 
 # Owned by
 
@@ -60,10 +60,10 @@ Attributes:
 by (The player. Currently there is no known way to reference a specific opponent so the only known value is 'me'.)
 
 Example:
-     <owned by="me">
-         <all group="table" />
-     </owned>
-
+      <owned by="me">
+          <all group="table" />
+      </owned>
+ 
 # Property
 
 The tag selects all card from a collection of cards where the specified property matches the specified value. This tag must contain one card selector child.
@@ -74,9 +74,9 @@ Attributes:
 * negate (If set to true the cards *not matching* the above condition will be selected. If set to false (which is default if not specified) the cards that *do match* the condition will be selected.)
 
 Example:
-     <property name="Type" value="Creature">
-         <all group="table" />
-     </property>
+      <property name="Type" value="Creature">
+          <all group="table" />
+      </property>
 
 # Orientation
 
