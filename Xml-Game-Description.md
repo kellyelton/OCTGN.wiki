@@ -22,7 +22,22 @@ A relationship to a Python script should have the http://schemas.octgn.org/scrip
 
         <Relationship Target="/scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
 
+# Card Definition
 
+The <card> tag defines the appearance and content fields of the game cards. The following attributes are available:
+
+* back (An image resource for the card back)
+* front (An image resource for the default card front)
+* width (The width in mm of the card)
+* height (The height in mm of the card)
+* cornerRadius (The rounded corners radius of the card, in mm. Optional and defaults to 0 - square corners)
+
+The content fields which contain information like cost to play, rules, power or anything else the game needs are defined by tags. A field "name" is always implicitly defined by OCTGN. The following attributes are available:
+
+* name (The name of the property. ie "Cost", "Rules" etc...)
+* type (The data type of the property. Known values are "String" and "Integer".
+* ignoreText (Boolean: true/false, defaults to false and applies only to String types. Indicates whether this field is ignored when during non-specific searches, e.g. filter inside a group window.)
+* textKind (FreeText (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. FreeText is any text; Tokens means that the property contains space-separated values (e.g. creature type may be "Human Soldier", or color may be "Red White"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
 
 # Property Data Types
 
