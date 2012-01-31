@@ -10,6 +10,31 @@ The game description is expressed in XML. The corresponding XML schema definitio
 * Deck Definition
 * Shared Deck Definition
 
+# Property Data Types
+
+The following are known to work:
+
+* String
+* Char (jods: deprecated since 0.7.3, use String instead. Support is going to be completely removed.)
+* Integer
+
+The following are know not to work:
+
+* Bool / Boolean
+
+# Table Definition
+
+The <table> tag defines the characteristics of the virtual card table and the actions that are available from it. The following attributes are available:
+
+* visibility (The default visibility of cards in this group. Usually "undefined")
+* ordered (True if the order of the cards in the group is important, false otherwise.)
+* width (The width of the group in mm.)
+* height (The height of the group in mm.)
+* hidden (When true, this property should never be displayed to the user. Isn't 100% working right now, e.g. it still appears in the deck builder.)
+
+Defining the Group and Card actions is explained in the Action Definition article.
+
+
 # Player Definition
 
 The tag defines the Hand, Counters and Groups available to each individual player. 
