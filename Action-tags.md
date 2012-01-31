@@ -84,13 +84,13 @@ Attributes:
 * var (The name of the variable to increment. Variable names starts with a dollar $.)
 * amount (The amount to add to the variable. Can be another variable. Defaults to 1 if not specified.)
 
-====Move
+# Move
 The tag is used to move cards to another group. It contains a card selector tag to specify the targets of the action.
 Attributes:
 
 * to (The identifier of the destination group.)
 
-====Mute
+# Mute
 The tag is used to mute and un-mute something. But what?
 Attributes:
 * muted (True to mute, false to unmute. Defaults to true if not specified.)
@@ -154,7 +154,7 @@ Attributes:
 
 * group (The identifier of the group to shuffle.)
 
-====Stop
+# Stop
 The tag is probably used to prematurely end a execution of an action.
 
 # Turn (face up / face down)
