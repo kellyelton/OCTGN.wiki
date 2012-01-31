@@ -3,7 +3,7 @@ The following tags are used to specify boolean conditions inside control structu
 # And
 The tag contains any number of boolean tags and combines them with the AND operation (ie. the result is true only if all the parts result to true).
 
-# Confirm
+## Confirm
 
 The tag prompts the user with a question and results to true if the user selects "Yes" or false otherwise.
 Attributes:
