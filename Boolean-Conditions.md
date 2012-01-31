@@ -1,6 +1,6 @@
 The following tags are used to specify boolean conditions inside control structures like the if-then-else.
 
-====And
+# And
 The tag contains any number of boolean tags and combines them with the AND operation (ie. the result is true only if all the parts result to true).
 
 # Confirm
