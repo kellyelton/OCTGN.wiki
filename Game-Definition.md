@@ -1,6 +1,7 @@
 # Package contents
 
-The package relationships must link to the [[XML game description. The type of this relationship must be http://schemas.octgn.org/game/definition 
+The package relationships must link to the [[XML Game Description]]. The type of this relationship must be http://schemas.octgn.org/game/definition 
+
 The XML definition has relationships to various game media, e.g. card backs, icons, ...
 
 # Content Types
