@@ -10,6 +10,19 @@ The game description is expressed in XML. The corresponding XML schema definitio
 * Deck Definition
 * Shared Deck Definition
 
+# Scripts Declaration
+
+One can load several Python files. Function that are declared inside those files can then be used by game actions (see Action Definition).
+Scripts are referenced inside a <scripts> tag, which contains a collection of <script> tags. Each tag has the following attributes:
+
+* src (The id of the relationship defined in game.xml.rels pointing to the Python script file.)
+
+A relationship to a Python script should have the http://schemas.octgn.org/script type. Here's an example of a correct relationship:
+
+        <Relationship Target="/scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
+
+
+
 # Property Data Types
 
 The following are known to work:
