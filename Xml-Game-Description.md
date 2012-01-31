@@ -13,7 +13,8 @@ The game description is expressed in XML. The corresponding XML schema definitio
 # Scripts Declaration
 
 One can load several Python files. Function that are declared inside those files can then be used by game actions (see Action Definition).
-Scripts are referenced inside a <scripts> tag, which contains a collection of <script> tags. Each tag has the following attributes:
+
+Scripts are referenced inside a scripts tag, which contains a collection of script tags. Each tag has the following attributes:
 
 * src (The id of the relationship defined in game.xml.rels pointing to the Python script file.)
 
