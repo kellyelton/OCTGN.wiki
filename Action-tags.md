@@ -122,7 +122,7 @@ Attributes:
 * max(The maximum value that can be returned.)
 * var(The name of the variable to store the number in. Variable names must start with a dollar $.)
 
-Set Rotation
+# Set Rotation
 
 The tag rotates a card to a specified angle.
 Attributes:
