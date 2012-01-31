@@ -5,10 +5,10 @@ The XML definition has relationships to various game media, e.g. card backs, ico
 
 # Content Types
 
-A typical [[OPC]] [Content_Types.xml] for an OCTGN game definition looks like this:`
+A typical [[OPC]] [Content_Types.xml] for an OCTGN game definition looks like this:
 
 
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>``
 
     <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">`
         <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
