@@ -2,9 +2,9 @@ It is possible to directly interact with game elements from scripts written in P
 
 # See also
 
-[[How to migrate an XML-scripts base o8g to Python]]
-[[OCTGN Python API reference]]
-[[Game Definition]] ([[o8g]]) and [[Xml game description]] to learn about how Python actions are called.
+* [[How to migrate an XML-scripts base o8g to Python]]
+* [[OCTGN Python API reference]]
+* [[Game Definition]] ([[o8g]]) and [[Xml game description]] to learn about how Python actions are called.
 
 # Limitations
 
