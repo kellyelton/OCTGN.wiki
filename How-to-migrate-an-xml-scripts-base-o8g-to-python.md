@@ -8,13 +8,13 @@ Taking an existing .o8g with actions in XML, here are the steps required to make
 
 3. Reference the python file(s) from your game.xml.rels relationship files. The correct type for the relationship is http://schemas.octgn.org/script . Example of a correct relationship:
 
-     <Relationship Target="/scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
+      <Relationship Target="/scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
 
 4. Inside your game.xml, remove any section you may have. Add a section, like this one:
 
-     <scripts>
-       <script src="r10" />
-     </scripts>
+      <scripts>
+        <script src="r10" />
+      </scripts>
 
 This comes before any other tag. The src should contain the Id of the relationship created in the previous point.
 
