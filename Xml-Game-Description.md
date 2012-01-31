@@ -53,7 +53,7 @@ The following are know not to work:
 
 # Table Definition
 
-The <table> tag defines the characteristics of the virtual card table and the actions that are available from it. The following attributes are available:
+The table tag defines the characteristics of the virtual card table and the actions that are available from it. The following attributes are available:
 
 * visibility (The default visibility of cards in this group. Usually "undefined")
 * ordered (True if the order of the cards in the group is important, false otherwise.)
