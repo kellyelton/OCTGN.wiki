@@ -23,6 +23,7 @@ A relationship to a Python script should have the http://schemas.octgn.org/scrip
 
         <Relationship Target="/scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
 
+
 # Card Definition
 
 The <card> tag defines the appearance and content fields of the game cards. The following attributes are available:
@@ -40,6 +41,7 @@ The content fields which contain information like cost to play, rules, power or 
 * ignoreText (Boolean: true/false, defaults to false and applies only to String types. Indicates whether this field is ignored when during non-specific searches, e.g. filter inside a group window.)
 * textKind (FreeText (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. FreeText is any text; Tokens means that the property contains space-separated values (e.g. creature type may be "Human Soldier", or color may be "Red White"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
 
+
 # Property Data Types
 
 The following are known to work:
@@ -51,6 +53,7 @@ The following are known to work:
 The following are know not to work:
 
 * Bool / Boolean
+
 
 # Table Definition
 
