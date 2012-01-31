@@ -1,4 +1,4 @@
-This is the OCTGN development wiki.  The content here was pulled from "jods" initial OCTGN 2.0 wiki, but it will be maintained here going forward. 
+This is the OCTGN development wiki.  The content here was pulled from "jods" initial OCTGN 2.0 wiki, but it will be maintained here going forward.  Some stuff came unlinked during the import, please help us relink everything together. 
 
 This place is mainly community-driven, so please contribute everything you know! The OCTGN team will try to keep these pages correct and accurate. 
 
