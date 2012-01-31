@@ -1,4 +1,3 @@
-
 Groups are collections of cards like a player's Hand, Draw Deck or Discard Pile. They can either be separate to every player or shared among them. Every Group can be collapsed into a small icon to give more space to the other groups.
 
 Though a player's hand is defined by a tag instead of a tag it still follows the exact same definition format. It is only given it's own tag because it's presence is always required.
@@ -18,10 +17,10 @@ Defining the Group and Card actions is explained in the Action Definition articl
 
 # Visibility Degrees
 
-none (Nobody can see the list of cards in this group.)
-me (Only the player who owns this group can see the list of cards in it.)
-all (Everyone can see the list of cards in this group.)
-undefined
+* none (Nobody can see the list of cards in this group.)
+* me (Only the player who owns this group can see the list of cards in it.)
+* all (Everyone can see the list of cards in this group.)
+* undefined
 
 # Example
 
