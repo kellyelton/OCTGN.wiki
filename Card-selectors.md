@@ -49,6 +49,7 @@ Attributes:
 * by (The player. Currently there is no known way to reference a specific opponent so the only known value is 'me'.)
 
 Example:
+
       <controlled by="me">
           <all group="table" />
       </controlled>
@@ -60,6 +61,7 @@ Attributes:
 by (The player. Currently there is no known way to reference a specific opponent so the only known value is 'me'.)
 
 Example:
+
       <owned by="me">
           <all group="table" />
       </owned>
@@ -74,6 +76,7 @@ Attributes:
 * negate (If set to true the cards *not matching* the above condition will be selected. If set to false (which is default if not specified) the cards that *do match* the condition will be selected.)
 
 Example:
+
       <property name="Type" value="Creature">
           <all group="table" />
       </property>
@@ -92,6 +95,7 @@ Attributes:
 The and tags selects only the face up (resp. down) cards from a collection of card. This tag must contain one card selector child tag.
 
 Example:
+
      <facedown>
          <all group="table" />
      </facedown>
