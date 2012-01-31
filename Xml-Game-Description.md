@@ -10,6 +10,7 @@ The game description is expressed in XML. The corresponding XML schema definitio
 * Deck Definition
 * Shared Deck Definition
 
+
 # Scripts Declaration
 
 One can load several Python files. Function that are declared inside those files can then be used by game actions (see Action Definition).
