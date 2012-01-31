@@ -5,6 +5,7 @@ This place is mainly community-driven, so please contribute everything you know!
 # General
 * Planning: https://trello.com/board/octgn-v3-0-0-x/4efffbacce6a25c1792b8ee2
 * Licensing: [[License]]
+* All Pages: [[All Pages]]
 
 # Creating game modules
 * [[Open Packaging Conventions]]
