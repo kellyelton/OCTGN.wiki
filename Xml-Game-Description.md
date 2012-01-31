@@ -39,7 +39,7 @@ The content fields which contain information like cost to play, rules, power or 
 * name (The name of the property. ie "Cost", "Rules" etc...)
 * type (The data type of the property. Known values are "String" and "Integer".
 * ignoreText (Boolean: true/false, defaults to false and applies only to String types. Indicates whether this field is ignored when during non-specific searches, e.g. filter inside a group window.)
-* textKind (FreeText (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. FreeText is any text; Tokens means that the property contains space-separated values (e.g. creature type may be "Human Soldier", or color may be "Red White"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
+
 
 
 # Property Data Types
