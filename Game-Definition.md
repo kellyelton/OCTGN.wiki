@@ -6,16 +6,16 @@ The XML definition has relationships to various game media, e.g. card backs, ico
 # Content Types
 
 A typical [[OPC]] [Content_Types.xml] for an OCTGN game definition looks like this:
->      <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
->      <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
->        <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
->        <Default Extension="png" ContentType="image/png" />
->        <Default Extension="jpg" ContentType="image/jpeg" />
->        <Default Extension="wdp" ContentType="image/vnd.ms-photo" />
->        <Default Extension="xml" ContentType="text/xml" />
->        <Default Extension="o8d" ContentType="octgn/deck" />
->        <Default Extension="py" ContentType="text/x-python" />
->      </Types>
+     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+      <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+        <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
+        <Default Extension="png" ContentType="image/png" />
+        <Default Extension="jpg" ContentType="image/jpeg" />
+        <Default Extension="wdp" ContentType="image/vnd.ms-photo" />
+        <Default Extension="xml" ContentType="text/xml" />
+        <Default Extension="o8d" ContentType="octgn/deck" />
+        <Default Extension="py" ContentType="text/x-python" />
+      </Types>
 
 
 # Files and Folders
