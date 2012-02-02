@@ -46,6 +46,7 @@ Returns a random number between min and max inclusive.
 This method is generally better than Python's built-in functions because it is distributed. Other players can check that you don't cheat while choosing the number.
 
 ## webRead(url)
+*New in Octgn 3*
 
 Returns the contents of a web page at the specified url.
 
@@ -54,6 +55,7 @@ The purpose is for script developers to call a text file on a webpage with the l
 There are other uses for this, but this is why it was created. 
 
 ## openUrl(url)
+*New in Octgn 3*
 
 Opens the user's default web browser to the specified url.  It asks the user's permission first.
 
@@ -91,10 +93,12 @@ Returns a couple (card, quantity) or (None, 0) if the user doesn't choose any ca
       table.create(card, x, y, quantity)
 
 ## version
+*New in Octgn 3*
 
 Returns the current version of OCTGN
 
 ## gameVersion
+*New in Octgn 3*
 
 Returns the current version of the game definition. 
 
@@ -121,6 +125,7 @@ Note that the hand is a regular property, hence it IS case-sensitive. Always use
 Read-only; nickname of this player.
 
 ## color
+*New in Octgn 3*
 
 Read-only; a string representing the color assigned to the player. Returns a color formated in html notation: #000000. 
 
@@ -141,10 +146,12 @@ If the counter name is a valid Python identifier, its value can be accessed dire
 Read-only; dictionnary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances.
 
 ## hasInvertedTable
+*New in Octgn 3*
 
 Read-only; a boolean value determining if the player has an inverted table. NOTE:Will return TRUE if the player is on the "inverted side" (side B)of a two-sided table. 
 
 ## isActivePlayer
+*New in Octgn 3*
 
 Read-only; a boolean value determining if it is the player's turn.
 
@@ -181,6 +188,7 @@ Returns a new couple (x,y) slightly offset with respect to the (x,y) input posit
 This method does a non-trivial work as it takes into account whether the table is two-sided, if y is in the inverted zone and the size of the cards.
 
 ## isTwoSided()
+*New in Octgn 3*
 
 Returns true if the table is two-sided. 
 
@@ -250,10 +258,12 @@ True if the card is face up, False otherwise.
 card.isFaceUp = not card.isFaceUp # Toggle the card face up / down
 
 ## isAlternateImage()
+*New in Octgn 3*
 
 Returns true if the alternate image is being displayed.
 
 ## switchImage()
+*New in Octgn 3*
 
 Swaps between the normal and alternate images of the card.
 
