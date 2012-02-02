@@ -109,6 +109,7 @@ Table variable representing the table. You should not overwrite its value.
 
 An array of type Player representing an unordered list of all players in the game. 
 
+
 # Player class
 
 The Player class provides dynamic properties to easily access game-defined piles and counters, e.g. me.library or me.life.
@@ -147,6 +148,7 @@ Read-only; a boolean value determining if the player has an inverted table. NOTE
 
 Read-only; a boolean value determining if it is the player's turn.
 
+
 # Group classes (all Table, Hand and Pile)
 
 Group classes behave like read-only collections. You can count the number of cards len(table), access a specific card me.library[3], take a slice me.hand[2:5] or iterate them for c in table.
@@ -162,6 +164,7 @@ Read-only; the owner of this group.
 ## random()
 
 Returns a random card inside the group, or None if the group is empty.
+
 
 # Table class
 
@@ -185,9 +188,11 @@ Returns true if the table is two-sided.
 
 Returns true if the table is inverted at the y coordinated specified. 
 
+
 # Hand class
 
 Hand doesn't add anything to Group.
+
 
 # Pile class
 
@@ -208,6 +213,7 @@ See top for examples.
 ## shuffle()
 
 Securely shuffles the pile. 
+
 
 # Card class
 
