@@ -45,6 +45,18 @@ Writes message in the chat log of the local player only. See also notify.
 Returns a random number between min and max inclusive.
 This method is generally better than Python's built-in functions because it is distributed. Other players can check that you don't cheat while choosing the number.
 
+## webRead(url)
+
+Returns the contents of a web page at the specified url.
+
+The purpose is for script developers to call a text file on a webpage with the latest version of the script, so they can tell the user there is a new script available.
+
+There are other uses for this, but this is why it was created. 
+
+## openUrl(url)
+
+Opens the user's default web browser to the specified url.  It asks the user's permission first.
+
 ## confirm(message)
 
 Asks the user a confirmation, displaying message in a dialog box.
@@ -78,11 +90,24 @@ Returns a couple (card, quantity) or (None, 0) if the user doesn't choose any ca
       if quantity == 0: return
       table.create(card, x, y, quantity)
 
+## version
+
+Returns the current version of OCTGN
+
+## gameVersion
+
+Returns the current version of the game definition. 
+
 ## me
 Player variable representing the local player. You should not overwrite its value.
-table
+
+## table
 
 Table variable representing the table. You should not overwrite its value.
+
+## players
+
+An array of type Player representing an unordered list of all players in the game. 
 
 # Player class
 
@@ -93,6 +118,10 @@ Note that the hand is a regular property, hence it IS case-sensitive. Always use
 ## name
 
 Read-only; nickname of this player.
+
+## color
+
+Read-only; a string representing the color assigned to the player. Returns a color formated in html notation: #000000. 
 
 ## hand
 
@@ -109,6 +138,14 @@ If the counter name is a valid Python identifier, its value can be accessed dire
 ## piles
 
 Read-only; dictionnary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances.
+
+## hasInvertedTable
+
+Read-only; a boolean value determining if the player has an inverted table. NOTE:Will return TRUE if the player is on the "inverted side" (side B)of a two-sided table. 
+
+## isActivePlayer
+
+Read-only; a boolean value determining if it is the player's turn.
 
 # Group classes (all Table, Hand and Pile)
 
@@ -140,6 +177,14 @@ This method returns the newly created cards for further manipulation by the scri
 Returns a new couple (x,y) slightly offset with respect to the (x,y) input position.
 This method does a non-trivial work as it takes into account whether the table is two-sided, if y is in the inverted zone and the size of the cards.
 
+## isTwoSided()
+
+Returns true if the table is two-sided. 
+
+## isInverted(y)
+
+Returns true if the table is inverted at the y coordinated specified. 
+
 # Hand class
 
 Hand doesn't add anything to Group.
@@ -159,6 +204,10 @@ Otherwise returns an array with the top count cards (as much as possible).
 If count is None returns the bottom card of the pile, or None if the pile is empty.
 Otherwise returns an array with the bottom count cards (as much as possible).
 See top for examples.
+
+## shuffle()
+
+Securely shuffles the pile. 
 
 # Card class
 
@@ -194,6 +243,16 @@ Read-only; the group this card is currently in. Note: use moveTo() or moveToTabl
 True if the card is face up, False otherwise.
 card.isFaceUp = not card.isFaceUp # Toggle the card face up / down
 
+## isAlternateImage()
+
+Returns true if the alternate image is being displayed.
+
+## switchImage()
+
+Swaps between the normal and alternate images of the card.
+
+NOTE: isAlternateImage() and switchImage() checks the set definition for an alternate image. For example, if "cardA.jpg" is the filename for the card, its alternate image must be indicated by the filename "cardA.b.jpg". 
+
 ## orientation
 
 One of the four constants Rot0, Rot90, Rot180 and Rot270. Note that those constants combine: Rot270 = Rot180 | Rot90.
@@ -212,6 +271,26 @@ It is advised to declare constants to ease using this property.
       position
 
 Read-only; couple (x, y) indicating the card's position on table. Use moveToTable(x,y) to move the card.
+
+## position
+
+Read-only; couple (x, y) indicating the card's position on table. Use moveToTable(x,y) to move the card.
+
+## sendToBack()
+
+Only works on table. Sends the card behind all other cards on the table.
+
+## sendToFront()
+
+Only works on table. Sends the card on top of all other cards on the table.
+
+## getIndex()
+
+Gets the index of the card in the pile or group. index is an integer value >=0. NOTE: This can change after getting the index if a card is moved, added or removed from the table in any fashion.
+
+## setIndex(index)
+
+Only works on table. Moves the card to index index. Index is the z coordinate of the card, or how far from the top the card is located. 0 is the bottom of all cards. 
 
 ## markers
 
@@ -251,6 +330,6 @@ This read-only property contains the player targeting this card, or None if the 
 
 Static method; returns the card width as defined by the game.
 
-##height()
+## height()
 
 Static method; returns the card height as defined by the game.
