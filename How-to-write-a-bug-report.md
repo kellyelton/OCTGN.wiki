@@ -1,4 +1,4 @@
-This is whole-sale stolen from: http://www.chiark.greenend.org.uk/~sgtatham/bugs.html but shortened. 
+This is whole-sale stolen from: http://www.chiark.greenend.org.uk/~sgtatham/bugs.html and formatted a bit. 
 
 # Introduction
 
