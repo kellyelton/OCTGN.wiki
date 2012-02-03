@@ -3,11 +3,10 @@ This is the OCTGN development wiki.  The content here was pulled from "jods" ini
 This place is mainly community-driven, so please contribute everything you know! The OCTGN team will try to keep these pages correct and accurate. 
 
 # General
-* Planning: https://trello.com/board/octgn-v3-0-0-x/4efffbacce6a25c1792b8ee2
 * Licensing: [[License]]
-* All Pages: [[All Pages]]
 
 # Creating game modules
+
 * [[Open Packaging Conventions]]
 * [[Scripting in Python]]
 * [[Game definition]] ([[o8g]])
