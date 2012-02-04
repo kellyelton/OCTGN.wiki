@@ -50,16 +50,16 @@ This method is generally better than Python's built-in functions because it is d
 ## webRead(url)
 *New in Octgn 3*
 
-Returns the contents of a web page at the specified url.
+This method reads the contents of a web page at the specified url and returns a tuple (contents, code), where code is HTTP status code for that page (404, 403, 500 and 200 are currently supported). 
 
-The purpose is for script developers to call a text file on a webpage with the latest version of the script, so they can tell the user there is a new script available.
+The intended purpose of this method was to allow python to read .txt files created by the game developer, to allow more dynamic scripting without having to force game definition updates.  There may be many other uses as well.
 
-There are other uses for this, but this is why it was created. 
+NOTE: this function should primarily be used to read .txt files, any other file types may not work as intended.
 
 ## openUrl(url)
 *New in Octgn 3*
 
-Opens the user's default web browser to the specified url.  It asks the user's permission first.
+Opens the user's default web browser to the specified URL.  It asks the user's permission first to allow for URL verification.  Please be responsible when using this method.
 
 ## confirm(message)
 
@@ -69,7 +69,7 @@ Returns True if the user answers Yes, False otherwise.
 ## askInteger(question, defaultAnswer)
 
 Shows a dialog box with question and defaultAnswer. The user must provide a positive integer.
-Returns the provided integer, or None if the user doesn't answer the question.
+Returns the provided integer, or None if the user closes the window instead.
 
       count = askInteger("Draw how many cards?", 7)
       if count == None: return
@@ -78,7 +78,7 @@ Returns the provided integer, or None if the user doesn't answer the question.
 ## askMarker()
 
 Shows a dialog box so that the user can choose a marker type and quantity.
-Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any marker.
+Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any marker (closes the window).
 
       marker, qty = askMarker()
       if qty == 0: return
@@ -88,7 +88,7 @@ Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any 
 
 Shows a dialog so that the user can choose a card type and quantity.
 restriction limits the choice of cards available. Valid syntax is "[property name]", "'string constants'", "numbers", common operators "+, -, *, /, >, >=, <, <=, <>, =" and logic operators "and, or, not".
-Returns a couple (card, quantity) or (None, 0) if the user doesn't choose any card.
+Returns a couple (card, quantity) or (None, 0) if the user doesn't choose any card (closes the window).
 
       card, quantity = askCard("[Rarity] = 'Token'")
       if quantity == 0: return
@@ -97,12 +97,12 @@ Returns a couple (card, quantity) or (None, 0) if the user doesn't choose any ca
 ## version
 *New in Octgn 3*
 
-Returns the current version of OCTGN
+Returns the version of OCTGN that the user is using.
 
 ## gameVersion
 *New in Octgn 3*
 
-Returns the current version of the game definition. 
+Returns the version of the game definition that the user is using. 
 
 ## me
 Player variable representing the local player. You should not overwrite its value.
