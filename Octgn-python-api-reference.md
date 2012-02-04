@@ -180,9 +180,9 @@ Returns a random card inside the group, or None if the group is empty.
 ## create(model, x, y, quantity = 1, persist = False)
 
 Creates quantity new cards on the table, at position (x, y).
-If persist is False, the cards are destroyed when they leave the table.
+If persist is False, the cards vanish when they leave the table.
 Each card created is of type given by model, which is a guid (as string). You can either pass a constant, or ask the user to choose such a guid by using askCard().
-This method returns the newly created cards for further manipulation by the script. If quantity is 1 the card is directly returned. Otherwise an array of Card is returned.
+This method returns the newly created cards for further manipulation by the script. If quantity is 1 the card is directly returned. Otherwise an array of Card is returned. If the model/guid doesn't exist in the database, this method will return None instead.
 
 ## offset(x,y)
 
