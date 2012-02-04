@@ -129,7 +129,9 @@ Read-only; nickname of this player.
 ## color
 *New in Octgn 3*
 
-Read-only; a string representing the color assigned to the player. Returns a color formated in html notation: #000000. 
+Read-only; a string representing the color assigned to the player. Returns a color formated in html notation: #000000.
+
+LIMITATION: The colors assigned to each player are generated locally, and are not yet synchronized across the server.  PlayerA.color may return different values for each player on the table, for example.
 
 ## hand
 
