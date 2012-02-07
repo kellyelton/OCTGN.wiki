@@ -1,4 +1,21 @@
-#Python API
+  **Global**|**Player**|**Group**|**Table**|**Pile**|**Card**|**Card**
+  ----| ---|--- | --- | ---| --- | ---
+mute()|name|name|create()|top()|model|getIndex()
+notify()|color|player|offset()|bottom()|name|setIndex()
+whisper()|hand|random()|isTwoSided()|shuffle()|properties|markers
+rnd()|counters||isInverted()||owner|moveTo()
+webRead()|piles||||controller|moveToBottom()
+openUrl()|hasInvertedTable()||||group|moveToTable
+confirm()|isActivePlayer()||||isFaceUp|select()
+askInteger()|||||isAlternateImage()|target()
+askMarker()|||||switchImage()|targetedBy
+askCard()|||||orientaion|width()
+version()|||||highlight|height()
+gameVersion()|||||position|
+||||||sendtoBack()|
+||||||sendToFront()|
+
+
 
 # Important Guidelines
 
@@ -149,7 +166,7 @@ If the counter name is a valid Python identifier, its value can be accessed dire
 
 Read-only; dictionnary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances.
 
-## hasInvertedTable
+## hasInvertedTable()
 *New in Octgn 3*
 
 Read-only; a boolean value determining if the player has an inverted table. NOTE:Will return TRUE if the player is on the "inverted side" (side B)of a two-sided table. 
