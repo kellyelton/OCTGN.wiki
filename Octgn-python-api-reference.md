@@ -1,19 +1,19 @@
   **Global**|**Player**|**Group**|**Table**|**Pile**|**Card**|**Card**
   ----| ---|--- | --- | ---| --- | ---
-mute()|name|name|create()|top()|model|getIndex()
-notify()|color|player|offset()|bottom()|name|setIndex()
-whisper()|hand|random()|isTwoSided()|shuffle()|properties|markers
-rnd()|counters||isInverted()||owner|moveTo()
-webRead()|piles||||controller|moveToBottom()
-openUrl()|hasInvertedTable()||||group|moveToTable
-confirm()|isActivePlayer()||||isFaceUp|select()
-askInteger()|||||isAlternateImage()|target()
-askMarker()|||||switchImage()|targetedBy
-askCard()|||||orientaion|width()
-version()|||||highlight|height()
-gameVersion()|||||position|
-||||||sendtoBack()|
-||||||sendToFront()|
+<a href="#global_mute">mute()</a>|<a href="#player_name">name</a>|<a href="#group_name">name</a>|<a href="#table_create">create()</a>|<a href="#pile_top">top()</a>|<a href="#card_model">model</a>|<a href="#card_getIndex">getIndex()</a>
+<a href="#global_notify">notify()</a>|<a href="#player_color">color</a>|<a href="#group_player">player</a>|<a href="#table_offset">offset()</a>|<a href="#pile_bottom">bottom()</a>|<a href="#card_name">name</a>|<a href="#card_setIndex">setIndex()</a>
+<a href="#global_whisper">whisper()</a>|<a href="#player_hand">hand</a>|<a href="#group_random">random()</a>|<a href="#table_isTwoSided">isTwoSided()</a>|<a href="#pile_shuffle">shuffle()</a>|<a href="#card_properties">properties</a>|<a href="#card_markers">markers</a>
+<a href="#global_rnd">rnd()</a>|<a href="#player_counters">counters</a>||<a href="#table_isInverted">isInverted()</a>||<a href="#card_owner">owner</a>|<a href="#card_moveTo">moveTo()</a>
+<a href="#global_webRead">webRead()</a>|<a href="#player_piles">piles</a>||||<a href="#card_controller">controller</a>|<a href="#card_moveToBottom">moveToBottom()</a>
+<a href="#global_openUrl">openUrl()</a>|<a href="#player_hasInvertedTable">hasInvertedTable()</a>||||<a href="#card_group">group</a>|<a href="#card_moveToTable">moveToTable</a>
+<a href="#global_confirm">confirm()</a>|<a href="#player_isActivePlayer">isActivePlayer()</a>||||<a href="#card_isFaceUp">isFaceUp</a>|<a href="#card_select">select()</a>
+<a href="#global_askInteger">askInteger()</a>|||||<a href="#card_isAlternateImage">isAlternateImage()</a>|<a href="#card_target">target()</a>
+<a href="#global_askMarker">askMarker()</a>|||||<a href="#card_switchImage">switchImage()</a>|<a href="#card_targetedBy">targetedBy</a>
+<a href="#global_askCard">askCard()</a>|||||<a href="#card_orientation">orientaion</a>|<a href="#card_width">width()</a>
+<a href="#global_version">version()</a>|||||<a href="#card_highlight">highlight</a>|<a href="#card_height">height()</a>
+<a href="#global_gameVersion">gameVersion()</a>|||||<a href="#card_position">position</a>|
+||||||<a href="#card_sendToBack">sendtoBack()</a>|
+||||||<a href="#card_sendToFront">sendToFront()</a>|
 
 
 
@@ -40,7 +40,7 @@ The expression above: re.search(r'\bLand\b', card.type) checks whether the word 
 
 # Global functions
 
-## mute()
+## <a name="global_mute">mute()</a>
 
 Stops OCTGN from automatically logging messages. This only applies to the context of the executed action and OCTGN is automatically "unmuted" when it ends.
 If you want to "unmute" during the execution of the action, mute() returns a context manager usable in with statement:
@@ -48,23 +48,23 @@ If you want to "unmute" during the execution of the action, mute() returns a con
         pass # Here OCTGN is muted
       pass # Here it isn't
 
-## notify(message)
+## <a name="global_notify">notify(message)</a>
 
 Writes message in the chat log.
 If you use the built-in format function to create your message, Players are automatically replaced by their nicknames and Cards are replaced by their name, in a "hoverable" way.
 
       notify("{} plays {}".format(me, card))
 
-## whisper(message)
+## <a name="global_whisper">whisper(message)</a>
 
 Writes message in the chat log of the local player only. See also notify.
 
-## rnd(min, max)
+## <a name="global_rnd">rnd(min, max)</a>
 
 Returns a random number between min and max inclusive.
 This method is generally better than Python's built-in functions because it is distributed. Other players can check that you don't cheat while choosing the number.
 
-## webRead(url)
+## <a name="global_webRead">webRead(url)</a>
 *New in Octgn 3*
 
 This method reads the contents of a web page at the specified url and returns a tuple (contents, code), where code is HTTP status code for that page (404, 403, 500 and 200 are currently supported). 
@@ -73,17 +73,17 @@ The intended purpose of this method was to allow python to read .txt files creat
 
 NOTE: this function should primarily be used to read .txt files, any other file types may not work as intended.
 
-## openUrl(url)
+## <a name="global_openUrl">openUrl(url)</a>
 *New in Octgn 3*
 
 Opens the user's default web browser to the specified URL.  It asks the user's permission first to allow for URL verification.  Please be responsible when using this method.
 
-## confirm(message)
+## <a name="global_confirm">confirm(message)</a>
 
 Asks the user a confirmation, displaying message in a dialog box.
 Returns True if the user answers Yes, False otherwise.
 
-## askInteger(question, defaultAnswer)
+## <a name="global_askInteger">askInteger(question, defaultAnswer)</a>
 
 Shows a dialog box with question and defaultAnswer. The user must provide a positive integer.
 Returns the provided integer, or None if the user closes the window instead.
@@ -92,7 +92,7 @@ Returns the provided integer, or None if the user closes the window instead.
       if count == None: return
       for c in me.library.top(count): c.moveTo(me.hand)
 
-## askMarker()
+## <a name="global_askMarker">askMarker()</a>
 
 Shows a dialog box so that the user can choose a marker type and quantity.
 Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any marker (closes the window).
@@ -101,7 +101,7 @@ Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any 
       if qty == 0: return
       card[marker] += qty
 
-## askCard(restriction = None)
+## <a name="global_askCard">askCard(restriction = None)</a>
 
 Shows a dialog so that the user can choose a card type and quantity.
 restriction limits the choice of cards available. Valid syntax is "[property name]", "'string constants'", "numbers", common operators "+, -, *, /, >, >=, <, <=, <>, =" and logic operators "and, or, not".
@@ -111,12 +111,12 @@ Returns a couple (card, quantity) or (None, 0) if the user doesn't choose any ca
       if quantity == 0: return
       table.create(card, x, y, quantity)
 
-## version
+## <a name="global_version">version</a>
 *New in Octgn 3*
 
 Returns the version of OCTGN that the user is using.
 
-## gameVersion
+## <a name="global_gameVersion">gameVersion</a>
 *New in Octgn 3*
 
 Returns the version of the game definition that the user is using. 
@@ -139,22 +139,22 @@ The Player class provides dynamic properties to easily access game-defined piles
 Those dynamic properties are case-insensitive. If the pile or counter name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: me.piles["Exiled Zone"] or me.counters["Victory Points"] .
 Note that the hand is a regular property, hence it IS case-sensitive. Always use: me.hand.
 
-## name
+## <a name="player_name">name</a>
 
 Read-only; nickname of this player.
 
-## color
+## <a name="player_color">color</a>
 *New in Octgn 3*
 
 Read-only; a string representing the color assigned to the player. Returns a color formated in html notation: #000000.
 
 LIMITATION: The colors assigned to each player are generated locally, and are not yet synchronized across the server.  PlayerA.color may return different values for each player on the table, for example.
 
-## hand
+## <a name="player_hand">hand</hand>
 
 Read-only; instance of Hand, or None if this game doesn't use hands.
 
-## counters
+## <a name="player_counters">counters</a>
 
 Read-only; dictionnary containing this player's counters. Keys are names (case-insensitive); Values are Counter object, that have two properties: name and value (settable).
 If the counter name is a valid Python identifier, its value can be accessed directly from the Player object.
@@ -162,16 +162,16 @@ If the counter name is a valid Python identifier, its value can be accessed dire
       me.life = 10
       me.counters['Poison'].value += 1
 
-## piles
+## <a name="player_piles">piles</a>
 
 Read-only; dictionnary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances.
 
-## hasInvertedTable()
+## <a name="player_hasInvertedTable">hasInvertedTable()</a>
 *New in Octgn 3*
 
 Read-only; a boolean value determining if the player has an inverted table. NOTE:Will return TRUE if the player is on the "inverted side" (side B)of a two-sided table. 
 
-## isActivePlayer
+## <a name="player_isActivePlayer">isActivePlayer</a>
 *New in Octgn 3*
 
 Read-only; a boolean value determining if it is the player's turn.
@@ -182,38 +182,38 @@ Read-only; a boolean value determining if it is the player's turn.
 Group classes behave like read-only collections. You can count the number of cards len(table), access a specific card me.library[3], take a slice me.hand[2:5] or iterate them for c in table.
 Note that you can't modify this collection directly, use card.moveTo() and card.moveToTable instead.
 
-## name
+## <a name="group_name">name</a>
 Read-only; the name of this group.
 
-## player
+## <a name="group_player">player</a>
 
 Read-only; the owner of this group.
 
-## random()
+## <a name="group_random">random()</a>
 
 Returns a random card inside the group, or None if the group is empty.
 
 
 # Table class
 
-## create(model, x, y, quantity = 1, persist = False)
+## <a name="table_create">create(model, x, y, quantity = 1, persist = False)</a>
 
 Creates quantity new cards on the table, at position (x, y).
 If persist is False, the cards vanish when they leave the table.
 Each card created is of type given by model, which is a guid (as string). You can either pass a constant, or ask the user to choose such a guid by using askCard().
 This method returns the newly created cards for further manipulation by the script. If quantity is 1 the card is directly returned. Otherwise an array of Card is returned. If the model/guid doesn't exist in the database, this method will return None instead.
 
-## offset(x,y)
+## <a name="table_offset">offset(x,y)</a>
 
 Returns a new couple (x,y) slightly offset with respect to the (x,y) input position.
 This method does a non-trivial work as it takes into account whether the table is two-sided, if y is in the inverted zone and the size of the cards.
 
-## isTwoSided()
+## <a name="table_isTwoSided">isTwoSided()</a>
 *New in Octgn 3*
 
 Returns true if the table is two-sided. 
 
-## isInverted(y)
+## <a name="table_isInverted">isInverted(y)</a>
 
 Returns true if the table is inverted at the y coordinated specified. 
 
@@ -225,7 +225,7 @@ Hand doesn't add anything to Group.
 
 # Pile class
 
-## top(count = None)
+## <a name="pile_top">top(count = None)</a>
 
 If count is None returns the top card of the pile, or None if the pile is empty.
 Otherwise returns an array with the top count cards (as much as possible).
@@ -233,13 +233,13 @@ Otherwise returns an array with the top count cards (as much as possible).
       me.library.top().moveTo(me.hand)
       for c in me.library.top(10): c.moveTo(me.graveyard)
 
-## bottom(count = None)
+## <a name="pile_bottom">bottom(count = None)</a>
 
 If count is None returns the bottom card of the pile, or None if the pile is empty.
 Otherwise returns an array with the bottom count cards (as much as possible).
 See top for examples.
 
-## shuffle()
+## <a name="pile_shuffle">shuffle()</a>
 
 Securely shuffles the pile. 
 
@@ -249,48 +249,48 @@ Securely shuffles the pile.
 The Card class provides dynamic properties to easily access game-defined properties, e.g. card.type or card.power.
 Those dynamic properties are case-insensitive. If the property name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: card.properties["White Magic"].
 
-## model
+## <a name="card_model">model</a>
 
 Read-only; returns the GUID (as a string) of the card type.
 
-## name
+## <a name="card_name">name</a>
 
 Read-only; returns the name of the card.
 
-## properties
+## <a name="card_properties">properties</a>
 
 Read-only; dictionnary of custom properties as defined by the game. Keys are property names (case-insensitive); Values are actual properties values.
 
-## owner
+## <a name="card_owner">owner</a>
 
 Read-only; player who owns that card.
 
-## controller
+## <a name="card_controller">controller</a>
 
 Read-only; player who currently controls that card.
 
-## group
+## <a name="card_group">group</a>
 
 Read-only; the group this card is currently in. Note: use moveTo() or moveToTable to change group.
 
-## isFaceUp
+## <a name="card_isFaceUp">isFaceUp</a>
 
 True if the card is face up, False otherwise.
 card.isFaceUp = not card.isFaceUp # Toggle the card face up / down
 
-## isAlternateImage()
+## <a name="card_isAlternateImage">isAlternateImage()</a>
 *New in Octgn 3*
 
 Returns true if the alternate image is being displayed.
 
-## switchImage()
+## <a name="card_switchImage">switchImage()</a>
 *New in Octgn 3*
 
 Swaps between the normal and alternate images of the card.
 
 NOTE: isAlternateImage() and switchImage() checks the set definition for an alternate image. For example, if "cardA.jpg" is the filename for the card, its alternate image must be indicated by the filename "cardA.b.jpg". 
 
-## orientation
+## <a name="card_orientation">orientation</a>
 
 One of the four constants Rot0, Rot90, Rot180 and Rot270. Note that those constants combine: Rot270 = Rot180 | Rot90.
       card.orientation = Rot90 # Set orientation
@@ -298,7 +298,7 @@ One of the four constants Rot0, Rot90, Rot180 and Rot270. Note that those consta
       card.orientation |= Rot180 # Flip card
       card.orientation &= ~Rot180 # Unflip card
 
-## highlight
+## <a name="card_highlight">highlight</a>
 
 Read or write a color in format "#rrggbb" (hex) which is used to highlight the card, or None.
 It is advised to declare constants to ease using this property.
@@ -307,29 +307,27 @@ It is advised to declare constants to ease using this property.
       card.highlight = AttackColor
       position
 
-Read-only; couple (x, y) indicating the card's position on table. Use moveToTable(x,y) to move the card.
-
-## position
+## <a name="card_position">position</a>
 
 Read-only; couple (x, y) indicating the card's position on table. Use moveToTable(x,y) to move the card.
 
-## sendToBack()
+## <a name="card_sendToBack">sendToBack()</a>
 
 Only works on table. Sends the card behind all other cards on the table.
 
-## sendToFront()
+## <a name="card_sendToFront">sendToFront()</a>
 
 Only works on table. Sends the card on top of all other cards on the table.
 
-## getIndex()
+## <a name="card_getIndex">getIndex()</a>
 
 Gets the index of the card in the pile or group. index is an integer value >=0. NOTE: This can change after getting the index if a card is moved, added or removed from the table in any fashion.
 
-## setIndex(index)
+## <a name="card_setIndex">setIndex(index)</a>
 
 Only works on table. Moves the card to index index. Index is the z coordinate of the card, or how far from the top the card is located. 0 is the bottom of all cards. 
 
-## markers
+## <a name="card_markers">markers</a>
 
 Read-only; dictionnary containing all markers set on the card. Keys are couple (name, guid); Values are quantity (can be set).
 To create a key you can either use askMarker() or create a constant.
@@ -337,36 +335,36 @@ To create a key you can either use askMarker() or create a constant.
       ChargeMarker = ("Charge", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
       card.markers[ChargeMarker] += 1
 
-## moveTo(group, index = None)
+## <a name="card_moveTo">moveTo(group, index = None)</a>
 
 Move the card to group or change index inside group.
 If index is None the card is moved to the top of piles, and to the end of hands.
 
-## moveToBottom(pile)
+## <a name="card_moveToBottom">moveToBottom(pile)</a>
 
 Move the card to the bottom of pile.
 
-## moveToTable(x, y, faceDown = False)
+## <a name="card_moveToTable">moveToTable(x, y, faceDown = False)</a>
 
 Move the card to / on the table at position (x, y).
 faceDown can be used to move a card to the table face down.
 
-## select()
+## <a name="card_select">select()</a>
 
 Adds the card to current selection.
 
-## target(active = True)
+## <a name="card_target">target(active = True)</a>
 
 Targets the card. If active is False remove all targets from the card.
 
-## targetedBy
+## <a name="card_targetedBy">targetedBy</a>
 
 This read-only property contains the player targeting this card, or None if the card is not targeted.
 
-## width()
+## <a name="card_width">width()</a>
 
 Static method; returns the card width as defined by the game.
 
-## height()
+## <a name="card_height">height()</a>
 
 Static method; returns the card height as defined by the game.
