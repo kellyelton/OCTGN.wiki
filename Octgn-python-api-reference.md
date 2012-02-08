@@ -346,8 +346,11 @@ Move the card to the bottom of pile.
 
 ## <a name="card_moveToTable">moveToTable(x, y, faceDown = False)</a>
 
-Move the card to / on the table at position (x, y).
+Move the card to the table at position (x, y).
 faceDown can be used to move a card to the table face down.
+
+       #moves the card facedown to the table at (300,-150).
+       card.moveToTable(300,-150,True)
 
 ## <a name="card_select">select()</a>
 
