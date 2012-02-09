@@ -4,7 +4,7 @@
 <a href="#global_notify">notify()</a>|<a href="#player_color">color</a>|<a href="#group_player">player</a>|<a href="#table_offset">offset()</a>|<a href="#pile_bottom">bottom()</a>|<a href="#card_name">name</a>|<a href="#card_setIndex">setIndex()</a>
 <a href="#global_whisper">whisper()</a>|<a href="#player_hand">hand</a>|<a href="#group_random">random()</a>|<a href="#table_isTwoSided">isTwoSided()</a>|<a href="#pile_shuffle">shuffle()</a>|<a href="#card_properties">properties</a>|<a href="#card_markers">markers</a>
 <a href="#global_rnd">rnd()</a>|<a href="#player_counters">counters</a>||<a href="#table_isInverted">isInverted()</a>||<a href="#card_owner">owner</a>|<a href="#card_moveTo">moveTo()</a>
-<a href="#global_webRead">webRead()</a>|<a href="#player_piles">piles</a>||||<a href="#card_controller">controller</a>|<a href="#card_moveToBottom">moveToBottom()</a>
+<a href="#global_webRead">webRead()</a>**|<a href="#player_piles">piles</a>||||<a href="#card_controller">controller</a>|<a href="#card_moveToBottom">moveToBottom()</a>
 <a href="#global_openUrl">openUrl()</a>|<a href="#player_hasInvertedTable">hasInvertedTable()</a>||||<a href="#card_group">group</a>|<a href="#card_moveToTable">moveToTable</a>
 <a href="#global_confirm">confirm()</a>|<a href="#player_isActivePlayer">isActivePlayer()</a>||||<a href="#card_isFaceUp">isFaceUp</a>|<a href="#card_select">select()</a>
 <a href="#global_askInteger">askInteger()</a>|||||<a href="#card_isAlternateImage">isAlternateImage()</a>|<a href="#card_target">target()</a>
@@ -14,7 +14,7 @@
 <a href="#global_gameVersion">gameVersion()</a>|||||<a href="#card_position">position</a>|
 ||||||<a href="#card_sendToBack">sendtoBack()</a>|
 ||||||<a href="#card_sendToFront">sendToFront()</a>|
-
+** denotes new in Octgn 3
 
 
 # Important Guidelines
