@@ -7,13 +7,13 @@
 <a href="#global_webRead">webRead()</a>**|<a href="#player_piles">piles</a>||||<a href="#card_controller">controller</a>|<a href="#card_moveToBottom">moveToBottom()</a>
 <a href="#global_openUrl">openUrl()</a>|<a href="#player_hasInvertedTable">hasInvertedTable()</a>||||<a href="#card_group">group</a>|<a href="#card_moveToTable">moveToTable</a>
 <a href="#global_confirm">confirm()</a>|<a href="#player_isActivePlayer">isActivePlayer()</a>||||<a href="#card_isFaceUp">isFaceUp</a>|<a href="#card_select">select()</a>
-<a href="#global_askInteger">askInteger()</a>|||||<a href="#card_isAlternateImage">isAlternateImage()</a>|<a href="#card_target">target()</a>
-<a href="#global_askMarker">askMarker()</a>|||||<a href="#card_switchImage">switchImage()</a>|<a href="#card_targetedBy">targetedBy</a>
+<a href="#global_askInteger">askInteger()</a>|<a href="#player_getGlobalVariable">getGlobalVariable()</a>||||<a href="#card_isAlternateImage">isAlternateImage()</a>|<a href="#card_target">target()</a>
+<a href="#global_askMarker">askMarker()</a>|<a href="#player_setGlobalVariable">setGlobalVariable()</a>||||<a href="#card_switchImage">switchImage()</a>|<a href="#card_targetedBy">targetedBy</a>
 <a href="#global_askCard">askCard()</a>|||||<a href="#card_orientation">orientaion</a>|<a href="#card_width">width()</a>
 <a href="#global_version">version()</a>|||||<a href="#card_highlight">highlight</a>|<a href="#card_height">height()</a>
 <a href="#global_gameVersion">gameVersion()</a>|||||<a href="#card_position">position</a>|
-||||||<a href="#card_sendToBack">sendtoBack()</a>|
-||||||<a href="#card_sendToFront">sendToFront()</a>|
+<a href="#global_getGlobalVariable">getGlobalVariable()</a>||||||<a href="#card_sendToBack">sendtoBack()</a>|
+<a href="#global_setGlobalVariable">setGlobalVariable()</a>||||||<a href="#card_sendToFront">sendToFront()</a>|
 ** denotes new in Octgn 3
 
 
@@ -121,6 +121,16 @@ Returns the version of OCTGN that the user is using.
 
 Returns the version of the game definition that the user is using. 
 
+## <a name="global_getGlobalVariable">getGlobalVariable(variable)</a>
+*New in Octgn 3*
+
+returns the variable stored in the server's globalVariables.
+
+## <a name="global_setGlobalVariable">setGlobalVariable(variable, value)</a>
+*New in Octgn 3*
+
+stores the value into the variable defined in the server's globalVariables.
+
 ## me
 Player variable representing the local player. You should not overwrite its value.
 
@@ -176,6 +186,20 @@ Read-only; a boolean value determining if the player has an inverted table. NOTE
 
 Read-only; a boolean value determining if it is the player's turn.
 
+## <a name="player_getGlobalVariable">getGlobalVariable(variable)</a>
+*New in Octgn 3*
+
+returns the variable stored in the player class's globalVariables. Python can read the variable stored by any player via:
+
+    player.getGlobalVariable(variable)
+
+## <a name="player_setGlobalVariable">setGlobalVariable(variable, value)</a>
+*New in Octgn 3*
+
+stores the value into the variable defined in the player class's globalVariables.
+NOTE: You can only store or modify variables in your own class, i.e.
+
+    me.setGlobalVariable(variable, value)
 
 # Group classes (all Table, Hand and Pile)
 
