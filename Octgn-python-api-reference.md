@@ -125,11 +125,13 @@ Returns the version of the game definition that the user is using.
 *New in Octgn 3*
 
 returns the variable stored in the server's globalVariables.
+NOTE: The global variables are stored as strings and must be converted to the data type you require (int, dict, list, etc.) after calling this function.
 
 ## <a name="global_setGlobalVariable">setGlobalVariable(variable, value)</a>
 *New in Octgn 3*
 
 stores the value into the variable defined in the server's globalVariables.
+NOTE: setGlobalVariable stores the variable as a string.
 
 ## me
 Player variable representing the local player. You should not overwrite its value.
@@ -193,10 +195,13 @@ returns the variable stored in the player class's globalVariables. Python can re
 
     player.getGlobalVariable(variable)
 
+NOTE: The global variables are stored as strings and must be converted to the data type you require (int, dict, list, etc.) after calling this function.
+
 ## <a name="player_setGlobalVariable">setGlobalVariable(variable, value)</a>
 *New in Octgn 3*
 
 stores the value into the variable defined in the player class's globalVariables.
+NOTE: setGlobalVariable stores the variable as as string.
 NOTE: You can only store or modify variables in your own class, i.e.
 
     me.setGlobalVariable(variable, value)
