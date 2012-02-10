@@ -35,7 +35,9 @@ Python has nice comprehensions to select objects. Here's a way to get all Land c
                     and re.search(r'\bLand\b', card.type))
 
 re is the Regular Expression engine built-into Python, which is very useful to perform text matching. You need to import it first:
-import re
+
+    import re
+
 The expression above: re.search(r'\bLand\b', card.type) checks whether the word 'Land' (\b are marking word boundaries in a RegExp) appears into card.type.
 
 # Global functions
@@ -125,12 +127,14 @@ Returns the version of the game definition that the user is using.
 *New in Octgn 3*
 
 returns the variable stored in the server's globalVariables.
+
 NOTE: The global variables are stored as strings and must be converted to the data type you require (int, dict, list, etc.) after calling this function.
 
 ## <a name="global_setGlobalVariable">setGlobalVariable(variable, value)</a>
 *New in Octgn 3*
 
 stores the value into the variable defined in the server's globalVariables.
+
 NOTE: setGlobalVariable stores the variable as a string.
 
 ## me
@@ -148,8 +152,7 @@ An array of type Player representing an unordered list of all players in the gam
 # Player class
 
 The Player class provides dynamic properties to easily access game-defined piles and counters, e.g. me.library or me.life.
-Those dynamic properties are case-insensitive. If the pile or counter name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: me.piles["Exiled Zone"] or me.counters["Victory Points"] .
-Note that the hand is a regular property, hence it IS case-sensitive. Always use: me.hand.
+Those dynamic properties are case-insensitive. If the pile or counter name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: me.piles["Exiled Zone"] or me.counters["Victory Points"] . Note that the hand is a regular property, hence it IS case-sensitive. Always use: me.hand.
 
 ## <a name="player_name">name</a>
 
@@ -181,7 +184,9 @@ Read-only; dictionnary containing this player's piles. Keys are names (case-inse
 ## <a name="player_hasInvertedTable">hasInvertedTable()</a>
 *New in Octgn 3*
 
-Read-only; a boolean value determining if the player has an inverted table. NOTE:Will return TRUE if the player is on the "inverted side" (side B)of a two-sided table. 
+Read-only; a boolean value determining if the player has an inverted table. 
+
+NOTE:Will return TRUE if the player is on the "inverted side" (side B)of a two-sided table. 
 
 ## <a name="player_isActivePlayer">isActivePlayer</a>
 *New in Octgn 3*
@@ -201,7 +206,9 @@ NOTE: The global variables are stored as strings and must be converted to the da
 *New in Octgn 3*
 
 stores the value into the variable defined in the player class's globalVariables.
+
 NOTE: setGlobalVariable stores the variable as as string.
+
 NOTE: You can only store or modify variables in your own class, i.e.
 
     me.setGlobalVariable(variable, value)
@@ -209,6 +216,7 @@ NOTE: You can only store or modify variables in your own class, i.e.
 # Group classes (all Table, Hand and Pile)
 
 Group classes behave like read-only collections. You can count the number of cards len(table), access a specific card me.library[3], take a slice me.hand[2:5] or iterate them for c in table.
+
 Note that you can't modify this collection directly, use card.moveTo() and card.moveToTable instead.
 
 ## <a name="group_name">name</a>
@@ -300,7 +308,9 @@ Read-only; player who currently controls that card.
 
 ## <a name="card_group">group</a>
 
-Read-only; the group this card is currently in. Note: use moveTo() or moveToTable to change group.
+Read-only; the group this card is currently in. 
+
+Note: use moveTo() or moveToTable to change group.
 
 ## <a name="card_isFaceUp">isFaceUp</a>
 
@@ -350,7 +360,9 @@ Only works on table. Sends the card on top of all other cards on the table.
 
 ## <a name="card_getIndex">getIndex()</a>
 
-Gets the index of the card in the pile or group. index is an integer value >=0. NOTE: This can change after getting the index if a card is moved, added or removed from the table in any fashion.
+Gets the index of the card in the pile or group. index is an integer value >=0.
+
+NOTE: This can change after getting the index if a card is moved, added or removed from the table in any fashion.
 
 ## <a name="card_setIndex">setIndex(index)</a>
 
