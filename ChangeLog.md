@@ -21,7 +21,7 @@
  * Card.proprties can now be seen in python when player is peeking at card 
  * Python errors are now caught and shown in chat log.
  * Games are now checked at startup for any xml or python errors.
- * Added Global Variables (see Python API wiki):<br/>
+ * Added Global Variables (see [[Octgn python api reference]]):<br/>
         `player.getGlobalVariable(variableName)`<br/>
         `player.setGlobalVariable(variableName,value)`<br/>
         `getGlobalVariable(variableName)`<br/>
