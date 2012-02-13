@@ -13,7 +13,7 @@
  * Fix for FilterControl
  * Fixed: Double clicking anywhere on card grid adds the selected card to the deck.
 * Play Window:
- * Game defs can now 
+ * Game defs can now show a rules.txt to show game rules
  * Fixed visibility problem when loading 2 sections into same group 
 * Python:
  * Fixed: isActivePlayer fails when no player is active.
