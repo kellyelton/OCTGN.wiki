@@ -405,6 +405,9 @@ Targets the card. If active is False remove all targets from the card.
 
 This read-only property contains the player targeting this card, or None if the card is not targeted.
 
+      if card.targetedBy == me:
+        card.markers[ChargeMarker] += 1
+
 ## <a name="card_width">width()</a>
 
 Static method; returns the card width as defined by the game.
