@@ -3,7 +3,7 @@ OCTGN data access has been put in an assembly that you may use in your own .NET 
 # Required files
 
 * Octgn.Data.dll the data access .NET assembly.
-* VistaDB.NET20.dll the database component used by previous assembly (VistaDB).
+* VistaDB.NET20.dll the database component used by previous assembly (VistaDB). <Note: This is changing soon. A new dll will be needed to access the new database (probably SQLite3)>
 
 # How to use
 
