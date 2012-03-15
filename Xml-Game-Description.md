@@ -2,16 +2,16 @@ The game description is expressed in XML. The corresponding XML schema definitio
 
 # File Structure
 
-* Scripts Declaration
-* Global Variables Declaration
-* Card Definition
-* Table Definition
-* Player Definition
-* Shared Objects Definition
-* Deck Definition
-* Shared Deck Definition
+* <a href="#scripts">Scripts Declaration</a>
+* <a href="#vars">Global Variables Declaration</a>
+* <a href="#card">Card Definition</a>
+* <a href="#table">Table Definition</a>
+* <a href="#player">Player Definition</a>
+* <a href="#sharedobjects">Shared Objects Definition</a>
+* <a href="#deck">Deck Definition</a>
+* <a href="#shareddeck">Shared Deck Definition</a>
 
-# Scripts Declaration
+# <a name="scripts">Scripts Declaration</a>
 
 One can load several Python files. Function that are declared inside those files can then be used by game actions (see Action Definition).
 
@@ -23,7 +23,7 @@ A relationship to a Python script should have the http://schemas.octgn.org/scrip
 
         <Relationship Target="/scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
 
-# Global Variables Declaration
+# <a name="vars">Global Variables Declaration</a>
 
 This is used to assign initial conditions to the global variables are readable and writable by all players.  The variables are referenced in globalvariable tags, and are written as such:
 
@@ -33,7 +33,7 @@ This is used to assign initial conditions to the global variables are readable a
 
 NOTE: The global variables are always stored as a string, and must be converted via python if you wish to treat them as another variable type such as a dictionary.
 
-# Card Definition
+# <a name="card">Card Definition</a>
 
 The <card> tag defines the appearance and content fields of the game cards. The following attributes are available:
 
@@ -62,7 +62,7 @@ The following are know not to work:
 
 * Bool / Boolean
 
-# Table Definition
+# <a name="table">Table Definition</a>
 
 The table tag defines the characteristics of the virtual card table and the actions that are available from it. The following attributes are available:
 
@@ -75,7 +75,7 @@ The table tag defines the characteristics of the virtual card table and the acti
 Defining the Group and Card actions is explained in the Action Definition article.
 
 
-# Player Definition
+# <a name="player">Player Definition</a>
 
 The tag defines the Hand, Counters, player-specific Global Variables and Groups available to each individual player. 
 For details on Counter definitions, consult the Counter Definition article.
@@ -89,17 +89,17 @@ It also accepts the following attribute:
 
 * summary which describes the key indicators displayed inside the player tabs. Text is free, but {#name} placeholders are replaced by either the card count or the counter value of the corresponding object. E.g. for the classic MtG game, {#Life}/{#Hand} would display 20/7 (if the Life counter and the Hand group are defined).
 
-# Shared Objects Definitions
+# <a name="sharedobjects">Shared Objects Definitions</a>
 
 The <shared> tag defines common elements all players share among each other. It contains Counter Definitions and Group Definitions.
 
-# Deck Definition
+# <a name="deck">Deck Definition</a>
 
 The <deck> tag defines the deck format. It consists of one or more <section> child-tags that structure the deck into multiple parts like "Main Deck" and "Side Deck". The <section> tags require the following attributes:
 
 * name (The name of the deck section.)
 * group (The name of the group into which the sections should be moved when a deck is loaded.)
 
-# Shared Deck Definition
+# <a name="shareddeck">Shared Deck Definition</a>
 
 The <sharedDeck> tag uses exactly the same format as the <deck> tag.
