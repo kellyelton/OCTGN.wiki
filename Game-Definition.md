@@ -17,7 +17,7 @@ A typical [[OPC]] [Content_Types.xml] for an OCTGN game definition looks like th
         <Default Extension="wdp" ContentType="image/vnd.ms-photo" />
         <Default Extension="xml" ContentType="text/xml" />
         <Default Extension="o8d" ContentType="octgn/deck" />
-        <Default Extension="py" ContentType="text/x-python" />
+        <Default Ext``ension="py" ContentType="text/x-python" />
         <Default Extension="txt" ContentType="text/plain" />
       </Types>
 
@@ -57,3 +57,17 @@ Further folders to structure the contents are possible but not required. Often m
      |
      + scripts
      . + actions.py
+
+# Game Rules
+
+The Game Definition can define a plain text document to serve as the "Game Rules".  This is a specialized button that appears under the "Help" tab of the in-game ribbon.  To include a link to the Game Rules document in a game definition, you must add the following lines:
+
+Under [Content_Types].xml :
+
+    <Default Extension="txt" ContentType="text/plain" /> 
+
+Under _rels/{gamename}.xml.rels :
+
+    <Relationship Target="/rules.txt" Id="rul" Type="http://schemas.octgn.org/game/rules" /> 
+
+NOTE: The target text document can be any filename, just make sure it matches the name of the text file!
