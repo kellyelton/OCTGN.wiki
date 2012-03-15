@@ -18,6 +18,7 @@ A typical [[OPC]] [Content_Types.xml] for an OCTGN game definition looks like th
         <Default Extension="xml" ContentType="text/xml" />
         <Default Extension="o8d" ContentType="octgn/deck" />
         <Default Extension="py" ContentType="text/x-python" />
+        <Default Extension="txt" ContentType="text/plain" />
       </Types>
 
 
