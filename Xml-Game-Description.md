@@ -13,7 +13,7 @@ The game description is expressed in XML. The corresponding XML schema definitio
 
 # <a name="scripts">Scripts Declaration</a>
 
-One can load several Python files. Function that are declared inside those files can then be used by game actions (see Action Definition).
+One can load several Python files. Function that are declared inside those files can then be used by game actions (see [Action Definition](Action-Definition)).
 
 Scripts are referenced inside a scripts tag, which contains a collection of script tags. Each tag has the following attributes:
 
@@ -43,7 +43,7 @@ The <card> tag defines the appearance and content fields of the game cards. The 
 * height (The height in mm of the card)
 * cornerRadius (The rounded corners radius of the card, in mm. Optional and defaults to 0 - square corners)
 
-The content fields which contain information like cost to play, rules, power or anything else the game needs are defined by tags. A field "name" is always implicitly defined by OCTGN. The following attributes are available:
+The content fields which contain information like cost to play, rules, rarity, or anything else the game needs are defined by tags. A field "name" is always implicitly defined by OCTGN. The following attributes are available:
 
 * name (The name of the property. ie "Cost", "Rules" etc...)
 * type (The data type of the property. Known values are "String" and "Integer".
@@ -55,7 +55,6 @@ The content fields which contain information like cost to play, rules, power or 
 The following are known to work:
 
 * String
-* Char (jods: deprecated since 0.7.3, use String instead. Support is going to be completely removed.)
 * Integer
 
 The following are know not to work:
@@ -72,26 +71,26 @@ The table tag defines the characteristics of the virtual card table and the acti
 * height (The height of the group in mm.)
 * hidden (When true, this property should never be displayed to the user. Isn't 100% working right now, e.g. it still appears in the deck builder.)
 
-Defining the Group and Card actions is explained in the Action Definition article.
+Defining the Group and Card actions is explained in the [Action Definition](Action-Definition) article.
 
 
 # <a name="player">Player Definition</a>
 
 The tag defines the Hand, Counters, player-specific Global Variables and Groups available to each individual player. 
-For details on Counter definitions, consult the Counter Definition article.
+For details on Counter definitions, consult the [Counter Definition](Counter-Definition)article.
 
 The player specific Global Variables are used to set initial values to the player's personal set of global variables.  These are writable only by the player but are still readable to other players.  They are defined as such:
 
     <globalvariable name="standing" value="1" /> 
 
-The details on the Hand and Group definitions are explained in the Group Definition article.
+The details on the Hand and Group definitions are explained in the [Group Definition](Group-Definition) article.
 It also accepts the following attribute:
 
 * summary which describes the key indicators displayed inside the player tabs. Text is free, but {#name} placeholders are replaced by either the card count or the counter value of the corresponding object. E.g. for the classic MtG game, {#Life}/{#Hand} would display 20/7 (if the Life counter and the Hand group are defined).
 
 # <a name="sharedobjects">Shared Objects Definitions</a>
 
-The <shared> tag defines common elements all players share among each other. It contains Counter Definitions and Group Definitions.
+The <shared> tag defines common elements all players share among each other. It contains [Counter Definition](Counter-Definition) and [Group Definition](Group-Definition).
 
 # <a name="deck">Deck Definition</a>
 
