@@ -13,7 +13,7 @@ The tag defines the properties of a Group of cards and the actions that can be e
 * width (The width of the group in mm.)
 * height (The height of the group in mm.)
 
-Defining the Group and Card actions is explained in the Action Definition article.
+Defining the Group and Card actions is explained in the [Action Definition](Action-Definition) article.
 
 # Visibility Degrees
 
@@ -24,7 +24,7 @@ Defining the Group and Card actions is explained in the Action Definition articl
 
 # Example
 
-These are some example groups like a "Blue Moon" game module might define them.
+These are some example groups like a "Blue Moon" game definition might define them.
 
      <hand name="Hand" visibility="me" ordered="false" width="63" height="88" icon="r07"></hand>
      <group name="Draw Stack" visibility="none" width="63" height="88" icon="r09"></group>
