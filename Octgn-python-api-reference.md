@@ -378,14 +378,15 @@ To create a new key (adding a new marker to the card) you can either use askMark
       card.markers[ChargeMarker] += 1
 
 The GUIDs for OCTGN's internal markers are "00000000-0000-0000-0000-00000000000#" where # is:
-1 - white
-2 - blue
-3 - black
-4 - red
-5 - green
-6 - orange
-7 - brown
-8 - yellow
+
+      1 - white
+      2 - blue
+      3 - black
+      4 - red
+      5 - green
+      6 - orange
+      7 - brown
+      8 - yellow
 
 ## <a name="card_moveTo">moveTo(group, index = None)</a>
 
