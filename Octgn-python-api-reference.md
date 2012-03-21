@@ -101,7 +101,7 @@ Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any 
 
       marker, qty = askMarker()
       if qty == 0: return
-      card[marker] += qty
+      card.markers[marker] += qty
 
 ## <a name="global_askCard">askCard(restriction = None)</a>
 
