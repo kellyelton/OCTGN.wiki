@@ -370,11 +370,22 @@ Only works on table. Moves the card to index index. Index is the z coordinate of
 
 ## <a name="card_markers">markers</a>
 
-Read-only; dictionnary containing all markers set on the card. Keys are couple (name, guid); Values are quantity (can be set).
-To create a key you can either use askMarker() or create a constant.
+Read-only; a dictionary containing all markers set on the card, and the quantity associated with them.
+Keys are a couple ("name", "guid") used to identify the specific marker; Values are the quantity of markers (can be set).
+To create a new key (adding a new marker to the card) you can either use askMarker() or create a constant.
 
       ChargeMarker = ("Charge", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
       card.markers[ChargeMarker] += 1
+
+The GUIDs for OCTGN's internal markers are "00000000-0000-0000-0000-00000000000#" where # is:
+1 - white
+2 - blue
+3 - black
+4 - red
+5 - green
+6 - orange
+7 - brown
+8 - yellow
 
 ## <a name="card_moveTo">moveTo(group, index = None)</a>
 
