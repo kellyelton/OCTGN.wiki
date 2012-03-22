@@ -48,7 +48,7 @@ The content fields which contain information like cost to play, rules, rarity, o
 * name (The name of the property. ie "Cost", "Rules" etc...)
 * type (The data type of the property. Known values are "String" and "Integer".
 * ignoreText (Boolean: true/false, defaults to false and applies only to String types. Indicates whether this field is ignored when during non-specific searches, e.g. filter inside a group window.)
-* textKind (FreeText (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. FreeText is any text; Tokens means that the property contains space-separated values (e.g. creature type may be "Human Soldier", or color may be "Red White"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
+* textKind (FreeText (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. FreeText is any text; Tokens means that the property contains space-separated values (e.g. card type may be "Beastfolk Warrior", or color may be "Blue Yellow"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
 
 # Property Data Types
 
@@ -60,6 +60,7 @@ The following are known to work:
 The following are know not to work:
 
 * Bool / Boolean
+* Char
 
 # <a name="table">Table Definition</a>
 
@@ -86,7 +87,7 @@ The player specific Global Variables are used to set initial values to the playe
 The details on the Hand and Group definitions are explained in the [Group Definition](Group-Definition) article.
 It also accepts the following attribute:
 
-* summary which describes the key indicators displayed inside the player tabs. Text is free, but {#name} placeholders are replaced by either the card count or the counter value of the corresponding object. E.g. for the classic MtG game, {#Life}/{#Hand} would display 20/7 (if the Life counter and the Hand group are defined).
+* summary which describes the key indicators displayed inside the player tabs. Text is free, but {#name} placeholders are replaced by either the card count or the counter value of the corresponding object. E.g. {#Score}/{#Hand} may display 5/2 meaning a score of 5 and a hand count of 2 (if the Score counter and the Hand group are defined).
 
 # <a name="sharedobjects">Shared Objects Definitions</a>
 
