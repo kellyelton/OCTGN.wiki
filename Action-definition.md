@@ -35,15 +35,15 @@ Here's an example of a correct table action:
 
 For a Card Action, let's consider execute first. OCTGN will call the function with the card as first parameter. Again if it's on the table, optional x,y parameters are passed in addition to the card:
 
-     def tap(card, x = 0, y = 0):
+     def rotate(card, x = 0, y = 0):
        mute()
        card.orientation ^= Rot90
        if card.orientation & Rot90 == Rot90:
-         notify('{} taps {}'.format(me, card))
+         notify('{} turns {} sideways'.format(me, card))
        else:
-         notify('{} untaps {}'.format(me, card))
+         notify('{} turns {} upright'.format(me, card))
      
-     <cardaction menu="Tap" shortcut="ctrl+T" default="true" execute="tap" />
+     <cardaction menu="Rotate Card" shortcut="ctrl+T" default="true" execute="rotate" />
 
 An action may be executed on several cards at the same time, in the case of a multiple selection. In this situation, OCTGN calls the execute function once for each card in the selection.
 This is usually the most convenient way to write a function because you don't have to iterate the cards in the selection. But sometimes you need more control over the selection. Maybe...
