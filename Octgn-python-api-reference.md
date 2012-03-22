@@ -92,7 +92,7 @@ Returns the provided integer, or None if the user closes the window instead.
 
       count = askInteger("Draw how many cards?", 7)
       if count == None: return
-      for c in me.library.top(count): c.moveTo(me.hand)
+      for c in me.Deck.top(count): c.moveTo(me.hand)
 
 ## <a name="global_askMarker">askMarker()</a>
 
