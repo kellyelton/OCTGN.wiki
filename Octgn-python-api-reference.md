@@ -38,7 +38,7 @@ re is the Regular Expression engine built-into Python, which is very useful to p
 
     import re
 
-The expression above: re.search(r'\bLand\b', card.type) checks whether the word 'Land' (\b are marking word boundaries in a RegExp) appears into card.type.
+The expression above: re.search(r'\bHero\b', card.type) checks whether the word 'Hero' (\b are marking word boundaries in a RegExp) appears into card.type.
 
 # Global functions
 
@@ -55,7 +55,7 @@ If you want to "unmute" during the execution of the action, mute() returns a con
 Writes message in the chat log.
 If you use the built-in format function to create your message, Players are automatically replaced by their nicknames and Cards are replaced by their name, in a "hoverable" way.
 
-      notify("{} plays {}".format(me, card))
+      notify("{} plays {} from his hand.".format(me, card))
 
 ## <a name="global_whisper">whisper(message)</a>
 
@@ -151,8 +151,8 @@ An array of type Player representing an unordered list of all players in the gam
 
 # Player class
 
-The Player class provides dynamic properties to easily access game-defined piles and counters, e.g. me.library or me.life.
-Those dynamic properties are case-insensitive. If the pile or counter name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: me.piles["Exiled Zone"] or me.counters["Victory Points"] . Note that the hand is a regular property, hence it IS case-sensitive. Always use: me.hand.
+The Player class provides dynamic properties to easily access game-defined piles and counters, e.g. me.Deck or me.Score.
+Those dynamic properties are case-insensitive. If the pile or counter name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: me.piles["Discard Pile"] or me.counters["Victory Points"] . Note that the hand is a regular property, hence it IS case-sensitive. Always use: me.hand.
 
 ## <a name="player_name">name</a>
 
@@ -163,8 +163,6 @@ Read-only; nickname of this player.
 
 Read-only; a string representing the color assigned to the player. Returns a color formated in html notation: #000000.
 
-LIMITATION: The colors assigned to each player are generated locally, and are not yet synchronized across the server.  PlayerA.color may return different values for each player on the table, for example.
-
 ## <a name="player_hand">hand</hand>
 
 Read-only; instance of Hand, or None if this game doesn't use hands.
@@ -174,8 +172,8 @@ Read-only; instance of Hand, or None if this game doesn't use hands.
 Read-only; dictionnary containing this player's counters. Keys are names (case-insensitive); Values are Counter object, that have two properties: name and value (settable).
 If the counter name is a valid Python identifier, its value can be accessed directly from the Player object.
 
-      me.life = 10
-      me.counters['Poison'].value += 1
+      me.Score = 10
+      me.counters['Score'].value += 1
 
 ## <a name="player_piles">piles</a>
 
@@ -215,7 +213,7 @@ NOTE: You can only store or modify variables in your own class, i.e.
 
 # Group classes (all Table, Hand and Pile)
 
-Group classes behave like read-only collections. You can count the number of cards len(table), access a specific card me.library[3], take a slice me.hand[2:5] or iterate them for c in table.
+Group classes behave like read-only collections. You can count the number of cards len(table), access a specific card me.Deck[3], take a slice me.hand[2:5] or iterate them for c in table.
 
 Note that you can't modify this collection directly, use card.moveTo() and card.moveToTable instead.
 
@@ -267,14 +265,14 @@ Hand doesn't add anything to Group.
 If count is None returns the top card of the pile, or None if the pile is empty.
 Otherwise returns an array with the top count cards (as much as possible).
 
-      me.library.top().moveTo(me.hand)
-      for c in me.library.top(10): c.moveTo(me.graveyard)
+      me.Deck.top().moveTo(me.hand)
+      for c in me.Deck.top(10): c.moveTo(me.Discard)
 
 ## <a name="pile_bottom">bottom(count = None)</a>
 
 If count is None returns the bottom card of the pile, or None if the pile is empty.
 Otherwise returns an array with the bottom count cards (as much as possible).
-See top for examples.
+See "Top" for examples.
 
 ## <a name="pile_shuffle">shuffle()</a>
 
@@ -283,7 +281,7 @@ Securely shuffles the pile.
 
 # Card class
 
-The Card class provides dynamic properties to easily access game-defined properties, e.g. card.type or card.power.
+The Card class provides dynamic properties to easily access game-defined properties, e.g. card.Type or card.Cost.
 Those dynamic properties are case-insensitive. If the property name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: card.properties["White Magic"].
 
 ## <a name="card_model">model</a>
@@ -374,8 +372,8 @@ Read-only; a dictionary containing all markers set on the card, and the quantity
 Keys are a couple ("name", "guid") used to identify the specific marker; Values are the quantity of markers (can be set).
 To create a new key (adding a new marker to the card) you can either use askMarker() or create a constant.
 
-      ChargeMarker = ("Charge", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
-      card.markers[ChargeMarker] += 1
+      DamageMarker = ("Damage", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
+      card.markers[DamageMarker] += 1
 
 The GUIDs for OCTGN's internal markers are "00000000-0000-0000-0000-00000000000#" where # is:
 
