@@ -66,7 +66,7 @@ Under [Content_Types].xml :
 
     <Default Extension="txt" ContentType="text/plain" /> 
 
-Under _rels/{gamename}.xml.rels :
+Under _rels/.rels :
 
     <Relationship Target="/rules.txt" Id="rul" Type="http://schemas.octgn.org/game/rules" /> 
 
