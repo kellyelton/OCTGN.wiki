@@ -26,3 +26,4 @@
         `player.setGlobalVariable(variableName,value)`<br/>
         `getGlobalVariable(variableName)`<br/>
         `setGlobalVariable(variableName,value)`<br/>`
+ * Added functionality to handle alternate versions of cards (see [SwitchWithAlternate_API](https://github.com/MagnusVortex/Standard-Playing-Cards---OCTGN/blob/Alternate/SwitchWithAlternate_README.txt))
