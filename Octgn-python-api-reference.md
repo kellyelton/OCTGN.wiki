@@ -12,8 +12,8 @@
 <a href="#global_askCard">askCard()</a>|||||<a href="#card_orientation">orientaion</a>|<a href="#card_width">width()</a>
 <a href="#global_version">version()</a>**|||||<a href="#card_highlight">highlight</a>|<a href="#card_height">height()</a>
 <a href="#global_gameVersion">gameVersion()</a>**|||||<a href="#card_position">position</a>|
-<a href="#global_getGlobalVariable">getGlobalVariable()</a>**||||||<a href="#card_sendToBack">sendtoBack()</a>|
-<a href="#global_setGlobalVariable">setGlobalVariable()</a>**||||||<a href="#card_sendToFront">sendToFront()</a>|
+<a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_switchWithAlternate">switchWithAlternate()</a>|<a href="#card_sendToBack">sendtoBack()</a>|
+<a href="#global_setGlobalVariable">setGlobalVariable()</a>**|||||<a href="#card_isAlternate">isAlternate()</a>|<a href="#card_sendToFront">sendToFront()</a>|
 ** denotes new in Octgn 3
 
 
@@ -425,3 +425,11 @@ Static method; returns the card width as defined by the game.
 ## <a name="card_height">height()</a>
 
 Static method; returns the card height as defined by the game.
+
+## <a name="card_switchWithAlternate">switchWithAlternate()</a>
+
+This will switch a card with some predefined alternate version. Please see the [SwitchWithAlternate README](https://github.com/MagnusVortex/Standard-Playing-Cards---OCTGN/blob/Alternate/SwitchWithAlternate_README.txt) for more details.
+
+## <a name="card_isAlternate">isAlternate()</a>
+
+This will return false, unless a card has been through one or more switchWithAlternate() calls, and is not currently the original version. Please see the [SwitchWithAlternate README] (https://github.com/MagnusVortex/Standard-Playing-Cards---OCTGN/blob/Alternate/SwitchWithAlternate_README.txt) for more details.
