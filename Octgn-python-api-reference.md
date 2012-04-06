@@ -12,8 +12,8 @@
 <a href="#global_askCard">askCard()</a>|||||<a href="#card_orientation">orientaion</a>|<a href="#card_width">width()</a>
 <a href="#global_version">version()</a>**|||||<a href="#card_highlight">highlight</a>|<a href="#card_height">height()</a>
 <a href="#global_gameVersion">gameVersion()</a>**|||||<a href="#card_position">position</a>|
-<a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_switchWithAlternate">switchWithAlternate()</a>|<a href="#card_sendToBack">sendtoBack()</a>|
-<a href="#global_setGlobalVariable">setGlobalVariable()</a>**|||||<a href="#card_isAlternate">isAlternate()</a>|<a href="#card_sendToFront">sendToFront()</a>|
+<a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_switchWithAlternate">switchWithAlternate()</a>**|<a href="#card_sendToBack">sendtoBack()</a>|
+<a href="#global_setGlobalVariable">setGlobalVariable()</a>**|||||<a href="#card_isAlternate">isAlternate()</a>**|<a href="#card_sendToFront">sendToFront()</a>|
 ** denotes new in Octgn 3
 
 
