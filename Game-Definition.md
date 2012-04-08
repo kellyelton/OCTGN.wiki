@@ -71,3 +71,25 @@ Under _rels/.rels :
     <Relationship Target="/rules.txt" Id="rul" Type="http://schemas.octgn.org/game/rules" /> 
 
 NOTE: The target text document can be any filename, just make sure it matches the name of the text file!
+
+# Custom Properties
+
+The game definition can define custom properties for cards.
+
+Some temp notes:
+
+	17:30 <brine> I think ignoretext hides it from that little search box in the pile view windows
+
+	17:31 <brine> _maybe_ hides it from the deck editor columns, doubt it though
+
+	17:32 <brine> and textkind parses the value for the sealed deck editor
+
+	17:33 <brine> like if my subtype was Elf Warrior, it would split it apart for the check boxes
+
+	17:34 <brine> textKind (FreeText (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. FreeText is any text; Tokens means that the property contains space-separated values (e.g. card type may be "Beastfolk Warrior", or color may be "Blue Yellow"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
+
+	17:35 <brine> haven't had a chance to test and see if they still work properly
+
+	17:41 <brine> yeah still good
+
+	17:44 <brine> freetext properties are ignored in the sealed deck editor filter
