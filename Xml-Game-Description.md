@@ -54,8 +54,8 @@ The content fields which contain information like cost to play, rules, rarity, o
 
 The following are known to work:
 
-* String
-* Integer
+* String (Can hold any character)
+* Integer (Can only hold numeric characters)
 
 The following are know not to work:
 
