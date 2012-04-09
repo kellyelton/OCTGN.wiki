@@ -12,7 +12,7 @@ Everything is inside the Octgn.Data namespace.
 
 To start accessing OCTGN data, you must create a GamesRepository instance. 
 
-GamesRepository lets you install new games into the OCTGN repository, and browse the one already installed (GamesRepository.Games collection).
+GamesRepository lets you install new games into the OCTGN repository, and browse the one already installed.
 
 This collection contains Game instances, which expose important game properties (but not the whole definition, unfortunately). 
 
