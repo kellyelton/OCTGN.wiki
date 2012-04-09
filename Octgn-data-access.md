@@ -27,13 +27,13 @@ Example:
 // game was installed first.
 private void Button1_Click(object sender, RoutedEventArgs e)
 {
-GamesRepository repo = new Octgn.Data.GamesRepository();
-Game myGame = repo.Games[0]; 
-BitmapImage src = new BitmapImage();
-src.BeginInit();
-src.UriSource = myGame.GetCardBackUri();
-src.CacheOption = BitmapCacheOption.OnLoad;
-src.EndInit();
-Image1.Source = src;
+	GamesRepository repo = new Octgn.Data.GamesRepository();
+	Game myGame = repo.Games[0]; 
+	BitmapImage src = new BitmapImage();
+	src.BeginInit();
+	src.UriSource = myGame.GetCardBackUri();
+	src.CacheOption = BitmapCacheOption.OnLoad;
+	src.EndInit();
+	Image1.Source = src;
 }
 ```
