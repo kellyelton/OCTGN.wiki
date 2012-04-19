@@ -13,7 +13,9 @@ The tag defines a Counter by specifying the following attributes:
 
 These are some example counters like a "Blue Moon" game module might define them.
 
+```XML
      <counter name="Crystals" icon="r02" reset="false" />
      <counter name="Red Dragon" icon="r03" />
      <counter name="Green Dragon" icon="r04" />
      <counter name="Blue Dragon" icon="r05" default="0" />
+```
