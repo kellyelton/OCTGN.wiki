@@ -30,13 +30,17 @@ Avoid keeping references to cards in the game. Remember that between script exec
 
 Python has nice comprehensions to select objects. Here's a way to get all Land cards you control on the table:
 
+```python
       cards = (card for card in table
                     if card.controller == me
                     and re.search(r'\bLand\b', card.type))
+```
 
 re is the Regular Expression engine built-into Python, which is very useful to perform text matching. You need to import it first:
 
+```python
     import re
+```
 
 The expression above: re.search(r'\bHero\b', card.type) checks whether the word 'Hero' (\b are marking word boundaries in a RegExp) appears into card.type.
 
@@ -46,16 +50,21 @@ The expression above: re.search(r'\bHero\b', card.type) checks whether the word 
 
 Stops OCTGN from automatically logging messages. This only applies to the context of the executed action and OCTGN is automatically "unmuted" when it ends.
 If you want to "unmute" during the execution of the action, mute() returns a context manager usable in with statement:
+
+```python
       with mute()
         pass # Here OCTGN is muted
       pass # Here it isn't
+```
 
 ## <a name="global_notify">notify(message)</a>
 
 Writes message in the chat log.
 If you use the built-in format function to create your message, Players are automatically replaced by their nicknames and Cards are replaced by their name, in a "hoverable" way.
 
+```python
       notify("{} plays {} from his hand.".format(me, card))
+```
 
 ## <a name="global_whisper">whisper(message)</a>
 
@@ -90,18 +99,22 @@ Returns True if the user answers Yes, False otherwise.
 Shows a dialog box with question and defaultAnswer. The user must provide a positive integer.
 Returns the provided integer, or None if the user closes the window instead.
 
+```python
       count = askInteger("Draw how many cards?", 7)
       if count == None: return
       for c in me.Deck.top(count): c.moveTo(me.hand)
+```
 
 ## <a name="global_askMarker">askMarker()</a>
 
 Shows a dialog box so that the user can choose a marker type and quantity.
 Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any marker (closes the window).
 
+```python
       marker, qty = askMarker()
       if qty == 0: return
       card.markers[marker] += qty
+```
 
 ## <a name="global_askCard">askCard(restriction = None)</a>
 
@@ -109,9 +122,11 @@ Shows a dialog so that the user can choose a card type and quantity.
 restriction limits the choice of cards available. Valid syntax is "[property name]", "'string constants'", "numbers", common operators "+, -, *, /, >, >=, <, <=, <>, =" and logic operators "and, or, not".
 Returns a couple (card, quantity) or (None, 0) if the user doesn't choose any card (closes the window).
 
+```python
       card, quantity = askCard("[Rarity] = 'Token'")
       if quantity == 0: return
       table.create(card, x, y, quantity)
+```
 
 ## <a name="global_version">version</a>
 *New in Octgn 3*
@@ -172,8 +187,10 @@ Read-only; instance of Hand, or None if this game doesn't use hands.
 Read-only; dictionnary containing this player's counters. Keys are names (case-insensitive); Values are Counter object, that have two properties: name and value (settable).
 If the counter name is a valid Python identifier, its value can be accessed directly from the Player object.
 
+```python
       me.Score = 10
       me.counters['Score'].value += 1
+```
 
 ## <a name="player_piles">piles</a>
 
@@ -196,7 +213,9 @@ Read-only; a boolean value determining if it is the player's turn.
 
 returns the variable stored in the player class's globalVariables. Python can read the variable stored by any player via:
 
+```python
     player.getGlobalVariable(variable)
+```
 
 NOTE: The global variables are stored as strings and must be converted to the data type you require (int, dict, list, etc.) after calling this function.
 
@@ -209,7 +228,9 @@ NOTE: setGlobalVariable stores the variable as as string.
 
 NOTE: You can only store or modify variables in your own class, i.e.
 
+```python
     me.setGlobalVariable(variable, value)
+```
 
 # Group classes (all Table, Hand and Pile)
 
@@ -265,8 +286,10 @@ Hand doesn't add anything to Group.
 If count is None returns the top card of the pile, or None if the pile is empty.
 Otherwise returns an array with the top count cards (as much as possible).
 
+```python
       me.Deck.top().moveTo(me.hand)
       for c in me.Deck.top(10): c.moveTo(me.Discard)
+```
 
 ## <a name="pile_bottom">bottom(count = None)</a>
 
@@ -340,9 +363,11 @@ One of the four constants Rot0, Rot90, Rot180 and Rot270. Note that those consta
 Read or write a color in format "#rrggbb" (hex) which is used to highlight the card, or None.
 It is advised to declare constants to ease using this property.
 
+```python
       AttackColor = "#ff0000" # Red
       card.highlight = AttackColor
       position
+```
 
 ## <a name="card_position">position</a>
 
@@ -372,8 +397,10 @@ Read-only; a dictionary containing all markers set on the card, and the quantity
 Keys are a couple ("name", "guid") used to identify the specific marker; Values are the quantity of markers (can be set).
 To create a new key (adding a new marker to the card) you can either use askMarker() or create a constant.
 
+```python
       DamageMarker = ("Damage", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
       card.markers[DamageMarker] += 1
+```
 
 The GUIDs for OCTGN's internal markers are "00000000-0000-0000-0000-00000000000#" where # is:
 
@@ -400,8 +427,10 @@ Move the card to the bottom of pile.
 Move the card to the table at position (x, y).
 faceDown can be used to move a card to the table face down.
 
+```python
        #moves the card facedown to the table at (300,-150).
        card.moveToTable(300,-150,True)
+```
 
 ## <a name="card_select">select()</a>
 
