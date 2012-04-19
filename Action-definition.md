@@ -16,25 +16,32 @@ Each action should have either the execute attribute defined or the batchExecute
 For a Group Action, OCTGN will call the function specified and pass the group as its only parameter.
 Here's an example of a correct group function and the way the action is declared in XML:
 
+```C#
      def randomDiscard(group):
        mute()
        card = group.random()
        if card == None: return
        notify("{} randomly discards a card.".format(me))
        card.moveTo(me.graveyard)
-     
+```
+   
+```XML  
      <groupaction menu="Random Discard" shortcut="ctrl+D" execute="randomDiscard" />
+```
 
 If the group is the Table, the function may be passed the mouse coordinates where the action was invoked. Note that depending on how the action is invoked there may NOT be any coordinates, so you should declare these x,y parameters optional, with a default value (probably 0,0).
 Here's an example of a correct table action:
 
+```C#
      def token(group, x = 0, y = 0):
        card, quantity = askCard("[Rarity] = 'Token'")
        if quantity == 0: return
        table.create(card, x, y, quantity)
+```
 
 For a Card Action, let's consider execute first. OCTGN will call the function with the card as first parameter. Again if it's on the table, optional x,y parameters are passed in addition to the card:
 
+```C#
      def rotate(card, x = 0, y = 0):
        mute()
        card.orientation ^= Rot90
@@ -42,8 +49,11 @@ For a Card Action, let's consider execute first. OCTGN will call the function wi
          notify('{} turns {} sideways'.format(me, card))
        else:
          notify('{} turns {} upright'.format(me, card))
-     
+```
+   
+```XML  
      <cardaction menu="Rotate Card" shortcut="ctrl+T" default="true" execute="rotate" />
+```
 
 An action may be executed on several cards at the same time, in the case of a multiple selection. In this situation, OCTGN calls the execute function once for each card in the selection.
 This is usually the most convenient way to write a function because you don't have to iterate the cards in the selection. But sometimes you need more control over the selection. Maybe...
@@ -53,10 +63,14 @@ You want to ask for a choice once and apply it to all cards (E.g. choose a marke
 
 For those situations, batchExecute should be used instead of execute. OCTGN will call this only once, with an array of cards as the first parameter. For example:
 
+```C#
      def addMarker(cards, x = 0, y = 0):
        marker, quantity = askMarker()
        if quantity == 0: return
        for c in cards:
          c.markers[marker] += quantity
+```
      
+```XML
      <cardaction menu="Add Marker..." shortcut="ctrl+M" batchExecute="addMarker" />
+```
