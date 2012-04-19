@@ -50,9 +50,11 @@ Attributes:
 
 Example:
 
+```XML
       <controlled by="me">
           <all group="table" />
       </controlled>
+```
 
 # Owned by
 
@@ -62,9 +64,11 @@ by (The player. Currently there is no known way to reference a specific opponent
 
 Example:
 
+```XML
       <owned by="me">
           <all group="table" />
       </owned>
+```
  
 # Property
 
@@ -77,9 +81,11 @@ Attributes:
 
 Example:
 
+```XML
       <property name="Type" value="Creature">
           <all group="table" />
       </property>
+```
 
 # Orientation
 
@@ -96,9 +102,11 @@ The and tags selects only the face up (resp. down) cards from a collection of ca
 
 Example:
 
+```XML
      <facedown>
          <all group="table" />
      </facedown>
+```
 
 # Highlighted cards
 
