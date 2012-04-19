@@ -21,15 +21,19 @@ Scripts are referenced inside a scripts tag, which contains a collection of scri
 
 A relationship to a Python script should have the http://schemas.octgn.org/script type. Here's an example of a correct relationship:
 
+```XML
         <Relationship Target="/scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
+```
 
 # <a name="vars">Global Variables Declaration</a>
 
 This is used to assign initial conditions to the global variables are readable and writable by all players.  The variables are referenced in globalvariable tags, and are written as such:
 
+```XML
         <globalvariables>
             <globalvariable name="dealer" value="1" /> 
         </globalvariables>
+```
 
 NOTE: The global variables are always stored as a string, and must be converted via python if you wish to treat them as another variable type such as a dictionary.
 
@@ -70,7 +74,9 @@ For details on Counter definitions, consult the [Counter Definition](Counter-Def
 
 The player specific Global Variables are used to set initial values to the player's personal set of global variables.  These are writable only by the player but are still readable to other players.  They are defined as such:
 
+```XML
     <globalvariable name="standing" value="1" /> 
+```
 
 The details on the Hand and Group definitions are explained in the [Group Definition](Group-Definition) article.
 It also accepts the following attribute:
