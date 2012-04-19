@@ -26,5 +26,7 @@ Defining the Group and Card actions is explained in the [Action Definition](Acti
 
 These are some example groups like a "Blue Moon" game definition might define them.
 
+```XML
      <hand name="Hand" visibility="me" ordered="false" width="63" height="88" icon="r07"></hand>
      <group name="Draw Stack" visibility="none" width="63" height="88" icon="r09"></group>
+```
