@@ -8,7 +8,7 @@ The XML definition has relationships to various game media, e.g. card backs, ico
 
 A typical [[OPC]] [Content_Types.xml] for an OCTGN game definition looks like this:
 
-
+```XML
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
     <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
         <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
@@ -20,7 +20,7 @@ A typical [[OPC]] [Content_Types.xml] for an OCTGN game definition looks like th
         <Default Extension="py" ContentType="text/x-python" />
         <Default Extension="txt" ContentType="text/plain" />
       </Types>
-
+```
 
 # Files and Folders
 
@@ -64,13 +64,36 @@ The Game Definition can define a plain text document to serve as the "Game Rules
 
 Under [Content_Types].xml :
 
+```XML
     <Default Extension="txt" ContentType="text/plain" /> 
+```
 
 Under _rels/.rels :
 
+```XML
     <Relationship Target="/rules.txt" Id="rul" Type="http://schemas.octgn.org/game/rules" /> 
+```
 
 NOTE: The target text document can be any filename, just make sure it matches the name of the text file!
+
+# Custom Fonts
+
+You can add up to two custom fonts to include with your game definition. One font affects the context menu (right click menu) the other will affect the chat window. To do this include 1 or 2 fonts into the root of the definition directory. Both fonts need to be TrueType (file extension is .ttf). The context font can be named anything you want. The chat font _must_ be named chat.ttf. In order for the game to see these fonts you must do the following.
+
+Add these lines to the .rels:
+
+```XML
+  <Relationship Target="/Western-Regular.ttf" Id="fnt" Type="http://schemas.octgn.info/game/font" />
+  <Relationship Target="/chat.ttf" Id="fnt2" Type="http://schemas.octgn.info/game/font" />
+```
+
+The target of the first font can be anything. Second font has to be chat.ttf.
+
+Now we need to add the font mime type to the [Content_Types].xml file.
+
+```XML
+  <Default Extension="ttf" ContentType="application/x-font-ttf" />
+```
 
 # Custom Properties
 
