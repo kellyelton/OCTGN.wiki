@@ -78,22 +78,37 @@ NOTE: The target text document can be any filename, just make sure it matches th
 
 # Custom Fonts
 
-You can add up to two custom fonts to include with your game definition. One font affects the context menu (right click menu) the other will affect the chat window. To do this include 1 or 2 fonts into the root of the definition directory. Both fonts need to be TrueType (file extension is .ttf). The context font can be named anything you want. The chat font _must_ be named chat.ttf. In order for the game to see these fonts you must do the following.
+You can add up to two custom fonts to include with your game definition. One font affects the context menu (right click menu) the other will affect the chat window. To do this include 1 or 2 fonts into the root of the definition directory. Both fonts need to be TrueType (file extension is .ttf). Both fonts can be named anything you want. Preferably they should keep the original filename. In order for the game to see these fonts you must do the following.
 
 Add these lines to the .rels:
 
 ```XML
   <Relationship Target="/Western-Regular.ttf" Id="fnt" Type="http://schemas.octgn.info/game/font" />
-  <Relationship Target="/chat.ttf" Id="fnt2" Type="http://schemas.octgn.info/game/font" />
+  <Relationship Target="/visitor1.ttf" Id="chat" Type="http://schemas.octgn.info/game/font" />
 ```
 
-The target of the first font can be anything. Second font has to be chat.ttf.
+Whichever font is to be used for the chat window needs to have Id="Chat". The target
+names are the original font filenames.
 
 Now we need to add the font mime type to the [Content_Types].xml file.
 
 ```XML
   <Default Extension="ttf" ContentType="application/x-font-ttf" />
 ```
+
+Some fonts might only look correct in certain sizes. So specify a size you'll need to add two parameters to the main xml file. Both need to go in the _globalvariables_ element like so:
+
+```XML
+  <globalvariables> 
+    <globalvariable name="globaltags" value="{ }"/>
+    <globalvariable name="cattach" value="{ }"/>
+    <globalvariable name="smartmarker" value=""/>
+    <globalvariable name="fontsize" value="12"/>
+    <globalvariable name="chatsize" value="10"/>
+  </globalvariables>
+```
+
+Fontsize is the context menu and chatsize is for the chatwindow. 
 
 # Custom Properties
 
