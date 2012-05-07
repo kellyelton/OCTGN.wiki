@@ -8,7 +8,7 @@ The XML definition has relationships to various game media, e.g. card backs, ico
 
 A typical [[OPC]] [Content_Types.xml] for an OCTGN game definition looks like this:
 
-```XML
+```xml
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
     <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
         <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
@@ -64,13 +64,13 @@ The Game Definition can define a plain text document to serve as the "Game Rules
 
 Under [Content_Types].xml :
 
-```XML
+```xml
     <Default Extension="txt" ContentType="text/plain" /> 
 ```
 
 Under _rels/.rels :
 
-```XML
+```xml
     <Relationship Target="/rules.txt" Id="rul" Type="http://schemas.octgn.org/game/rules" /> 
 ```
 
@@ -82,7 +82,7 @@ You can add up to two custom fonts to include with your game definition. One fon
 
 Add these lines to the .rels:
 
-```XML
+```xml
   <Relationship Target="/Western-Regular.ttf" Id="fnt" Type="http://schemas.octgn.info/game/font" />
   <Relationship Target="/visitor1.ttf" Id="chat" Type="http://schemas.octgn.info/game/font" />
 ```
@@ -92,13 +92,13 @@ names are the original font filenames.
 
 Now we need to add the font mime type to the [Content_Types].xml file.
 
-```XML
+```xml
   <Default Extension="ttf" ContentType="application/x-font-ttf" />
 ```
 
 Some fonts might only look correct in certain sizes. So specify a size you'll need to add two parameters to the main xml file. Both need to go in the _globalvariables_ element like so:
 
-```XML
+```xml
   <globalvariables> 
     <globalvariable name="globaltags" value="{ }"/>
     <globalvariable name="cattach" value="{ }"/>
