@@ -107,9 +107,6 @@ Some fonts might only look correct in certain sizes. So specify a size you'll ne
 
 ```xml
   <globalvariables> 
-    <globalvariable name="globaltags" value="{ }"/>
-    <globalvariable name="cattach" value="{ }"/>
-    <globalvariable name="smartmarker" value=""/>
     <globalvariable name="fontsize" value="12"/>
     <globalvariable name="chatsize" value="10"/>
   </globalvariables>
