@@ -81,6 +81,7 @@ To add a window for Game Help (keyboard shortcuts, faq's, etc.):
 ```
 
 NOTE: The only change for adding a help document is the "Id" & "Target".
+
 NOTE: The target text document can be any filename, just make sure it matches the name of the text file!
 
 # Custom Fonts
