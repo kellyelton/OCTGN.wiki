@@ -58,9 +58,9 @@ Further folders to structure the contents are possible but not required. Often m
      + scripts
      . + actions.py
 
-# Game Rules
+# Game Rules & Help
 
-The Game Definition can define a plain text document to serve as the "Game Rules".  This is a specialized button that appears under the "Help" tab of the in-game ribbon.  To include a link to the Game Rules document in a game definition, you must add the following lines:
+The Game Definition can define a plain text document to serve as the "Game Rules" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.  To include a link to the Game Rules document in a game definition, you must add the following lines:
 
 Under [Content_Types].xml :
 
@@ -74,6 +74,13 @@ Under _rels/.rels :
     <Relationship Target="/rules.txt" Id="rul" Type="http://schemas.octgn.org/game/rules" /> 
 ```
 
+To add a window for Game Help (keyboard shortcuts, faq's, etc.):
+
+```xml
+    <Relationship Target="/help.txt" Id="hlp" Type="http://schemas.octgn.org/game/rules" /> 
+```
+
+NOTE: The only change for adding a help document is the "Id".
 NOTE: The target text document can be any filename, just make sure it matches the name of the text file!
 
 # Custom Fonts
