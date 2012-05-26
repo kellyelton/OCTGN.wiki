@@ -7,7 +7,8 @@ This place is mainly community-driven, so please contribute everything you know!
 
 # General
 
-* *Say Hi:* http://webchat.freenode.net/?channels=octgn (for those with IRC clients -> irc://irc.freenode.net/#octgn)
+* OCTGN general discussion & support chat: http://webchat.freenode.net/?channels=octgn     
+      (for those with IRC clients -> irc://irc.freenode.net/#octgn)
 * [[How to write a bug report]]
 * Licensing: [[License]]
 * View [[ChangeLog]] of OCTGN's update history
