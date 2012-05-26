@@ -3,7 +3,7 @@ This is the OCTGN development wiki.  The content here was pulled from "jods" ini
 This place is mainly community-driven, so please contribute everything you know! The OCTGN team will try to keep these pages correct and accurate. 
 
 # Getting Started
-* [[New User's Guide]]
+* [[New Users Guide]]
 
 # General
 
