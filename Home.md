@@ -18,7 +18,7 @@ This place is mainly community-driven, so please contribute everything you know!
 # Creating game modules
 
 * [[Open Packaging Conventions]]
-* [[Scripting in Python]]
+* [[Scripting in Python]] ([[Octgn python api reference]])
 * [[Game definition]] ([[o8g]])
 * [[Set definition]] ([[o8s]])
 * [[Deck file format]] ([[o8d]])
