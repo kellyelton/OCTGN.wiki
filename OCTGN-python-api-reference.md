@@ -75,14 +75,15 @@ Writes message in the chat log of the local player only. See also notify.
 Returns a random number between min and max inclusive.
 This method is generally better than Python's built-in functions because it is distributed. Other players can check that you don't cheat while choosing the number.
 
-## <a name="global_webRead">webRead(url)</a>
-*New in Octgn 3*
+## <a name="global_webRead">webRead(url, timeout)</a> *New in Octgn 3*
+
+NEW IN 3.0.1.25: a timeout period, in seconds, can now be included.
 
 This method reads the contents of a web page at the specified url and returns a tuple (contents, code), where code is HTTP status code for that page (404, 403, 500 and 200 are currently supported). 
 
-The intended purpose of this method was to allow python to read .txt files created by the game developer, to allow more dynamic scripting without having to force game definition updates.  There may be many other uses as well.
+The intended purpose of this method is to allow python to read .txt files hosted online, to allow more dynamic scripting without having to force game definition updates.  There may be many other uses as well.
 
-NOTE: this function should primarily be used to read .txt files, any other file types may not work as intended.
+NOTE:  Only .txt files are recommended to be used with webRead.
 
 ## <a name="global_openUrl">openUrl(url)</a>
 *New in Octgn 3*
