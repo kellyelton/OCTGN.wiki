@@ -77,7 +77,7 @@ This method is generally better than Python's built-in functions because it is d
 
 ## <a name="global_webRead">webRead(url, timeout)</a> *New in Octgn 3*
 
-NEW IN 3.0.1.25: a timeout period, in seconds, can now be included.
+NEW IN 3.0.1.25: a timeout period, in milliseconds, can now be included.
 
 This method reads the contents of a web page at the specified url and returns a tuple (contents, code), where code is HTTP status code for that page (404, 403, 500 and 200 are currently supported). 
 
