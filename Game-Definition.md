@@ -91,8 +91,8 @@ You can add up to two custom fonts to include with your game definition. One fon
 Add these lines to the .rels:
 
 ```xml
-  <Relationship Target="/Western-Regular.ttf" Id="fnt" Type="http://schemas.octgn.info/game/font" />
-  <Relationship Target="/visitor1.ttf" Id="chat" Type="http://schemas.octgn.info/game/font" />
+  <Relationship Target="/Western-Regular.ttf" Id="fnt" Type="http://schemas.octgn.org/game/font" />
+  <Relationship Target="/visitor1.ttf" Id="chat" Type="http://schemas.octgn.org/game/font" />
 ```
 
 Whichever font is to be used for the chat window needs to have Id="Chat". The target
