@@ -6,9 +6,9 @@ This place is mainly community-driven, so please contribute everything you know!
 * [[New Users Guide]]
 
 # Get Help
-* OCTGN general discussion & support chat: [http://webchat.freenode.net/?channels=octgn ](http://webchat.freenode.net/?channels=octgn )    
+* Q&A, we watch the tag OCTGN: [http://www.octgn.net/help/](http://www.octgn.net/help/)
+* OCTGN general discussion & support chat(it's usually better to use the above option, unless you're patient): [http://webchat.freenode.net/?channels=octgn ](http://webchat.freenode.net/?channels=octgn )
       (for those with IRC clients -> [irc://irc.freenode.net/#octgn](irc://irc.freenode.net/#octgn))
-* Q&A, we watch the tag OCTGN: [http://www.octgn.info/help/](http://www.octgn.info/help/)
 
 # General
 * [[How to write a bug report]]
