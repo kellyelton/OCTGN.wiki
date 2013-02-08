@@ -9,11 +9,12 @@
 <a href="#global_confirm">confirm()</a>|<a href="#player_isActivePlayer">isActivePlayer()</a>||||<a href="#card_isFaceUp">isFaceUp</a>|<a href="#card_select">select()</a>
 <a href="#global_askInteger">askInteger()</a>|<a href="#player_getGlobalVariable">getGlobalVariable()</a>**||||<a href="#card_isAlternateImage">isAlternateImage()</a>**|<a href="#card_target">target()</a>
 <a href="#global_askMarker">askMarker()</a>|<a href="#player_setGlobalVariable">setGlobalVariable()</a>**||||<a href="#card_switchImage">switchImage()</a>**|<a href="#card_targetedBy">targetedBy</a>
-<a href="#global_askCard">askCard()</a>|||||<a href="#card_orientation">orientaion</a>|<a href="#card_width">width()</a>
+<a href="#global_askCard">askCard()</a>|<a href="#player_setActivePlayer">setActivePlayer()</a>**||||<a href="#card_orientation">orientaion</a>|<a href="#card_width">width()</a>
 <a href="#global_version">version()</a>**|||||<a href="#card_highlight">highlight</a>|<a href="#card_height">height()</a>
 <a href="#global_gameVersion">gameVersion()</a>**|||||<a href="#card_position">position</a>|
 <a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_switchWithAlternate">switchWithAlternate()</a>**|<a href="#card_sendToBack">sendtoBack()</a>|
 <a href="#global_setGlobalVariable">setGlobalVariable()</a>**|||||<a href="#card_isAlternate">isAlternate()</a>**|<a href="#card_sendToFront">sendToFront()</a>|
+<a href="#global_turnCount">turnCount()**</a>**|||||<a href="#card_setController">setController()**</a>**|<a href="#card_peek">peek()</a>**|
 ** denotes new in Octgn 3
 
 
@@ -89,6 +90,11 @@ NOTE:  Only .txt files are recommended to be used with webRead.
 *New in Octgn 3*
 
 Opens the user's default web browser to the specified URL.  It asks the user's permission first to allow for URL verification.  Please be responsible when using this method.
+
+## <a name="global_turnCount">turnCount()</a>
+*New in Octgn 3*
+
+Read-only: Returns the current turn number as an integer (from the internal turn counter) 
 
 ## <a name="global_confirm">confirm(message)</a>
 
@@ -208,6 +214,11 @@ NOTE:Will return TRUE if the player is on the "inverted side" (side B)of a two-s
 *New in Octgn 3*
 
 Read-only; a boolean value determining if it is the player's turn.
+
+## <a name="player_setActivePlayer">setActivePlayer()</a>
+*New in Octgn 3*
+
+Will pass the turn to the indicated player.  This function works identically to clicking the green "end turn" buttons on the player tabs, and will do nothing if you try to pass to the player who is already the active player.
 
 ## <a name="player_getGlobalVariable">getGlobalVariable(variable)</a>
 *New in Octgn 3*
@@ -350,6 +361,20 @@ Returns true if the alternate image is being displayed.
 Swaps between the normal and alternate images of the card.
 
 NOTE: isAlternateImage() and switchImage() checks the set definition for an alternate image. For example, if "cardA.jpg" is the filename for the card, its alternate image must be indicated by the filename "cardA.b.jpg". 
+
+## <a name="card_peek">peek()</a>
+*New in Octgn 3*
+
+Reveals the identity of the card to the local player. This is identical to manually right-clicking and selecting "Peek at Card"
+
+## <a name="card_setController">setController(player)</a>
+*New in Octgn 3*
+
+This function combines these built-in right-click actions: "pass control to --> player", and "take control" depending on who the current controller of the card is.  Will do nothing if the specified player already controls the card.
+
+examples:
+- card.setController(me)   #will take control of the card
+- card.setController(players[1])   #will pass control to your opponent (in two-player games)
 
 ## <a name="card_orientation">orientation</a>
 
