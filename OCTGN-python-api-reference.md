@@ -14,7 +14,7 @@
 <a href="#global_gameVersion">gameVersion()</a>**|||||<a href="#card_position">position</a>|
 <a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_switchWithAlternate">switchWithAlternate()</a>**|<a href="#card_sendToBack">sendtoBack()</a>|
 <a href="#global_setGlobalVariable">setGlobalVariable()</a>**|||||<a href="#card_isAlternate">isAlternate()</a>**|<a href="#card_sendToFront">sendToFront()</a>|
-<a href="#global_turnCount">turnCount()**</a>**|||||<a href="#card_setController">setController()**</a>**|<a href="#card_peek">peek()</a>**|
+<a href="#global_turnNumber">turnNumber()**</a>**|||||<a href="#card_setController">setController()**</a>**|<a href="#card_peek">peek()</a>**|
 ** denotes new in Octgn 3
 
 
@@ -91,7 +91,7 @@ NOTE:  Only .txt files are recommended to be used with webRead.
 
 Opens the user's default web browser to the specified URL.  It asks the user's permission first to allow for URL verification.  Please be responsible when using this method.
 
-## <a name="global_turnCount">turnCount()</a>
+## <a name="global_turnNumber">turnNumber()</a>
 *New in Octgn 3*
 
 Read-only: Returns the current turn number as an integer (from the internal turn counter) 
