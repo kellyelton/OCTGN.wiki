@@ -29,16 +29,16 @@ OCTGN is a community-driven project, and there are many different people creatin
 
 ## Installing Game and Set Plugins
 
-Once you find the Game and Set Plugins for your game, you must install them into OCTGN's database.  To do this, log in and go to the Games tab.  You will see "Install Game" and "Install Sets" buttons that can add the files to OCTGN.
+Once you find the Game and Set Plugins for your game, you must install them into OCTGN's database.  To do this, go to the `Game Management` tab.  You will see `Install` under `Game Options` and `Install` under `Set Options`. You can use these to install games and sets into OCTGN.
 
 When you install a Game or Set Plugin, OCTGN will automatically copy the file from its original location and save them in OCTGN's directory.  By default, this is in C:/users/your_name/documents/octgn/.  After the file is installed successfully, you may delete the original file (usually your browser saves them to your downloads folder).
 
 ## Changing OCTGN's Directory
 
-Some games require a large amount of hard drive space for all the card images.  If you want to change the directory that OCTGN installs the Game/Set Plugins to, you may do so by returning to the log in screen, clicking the OCTGN tab, and selecting Options -> Set Data Directory.
+Some games require a large amount of hard drive space for all the card images.  If you want to change the directory that OCTGN installs the Game/Set Plugins to, you may do so by clicking `Options` and changing the `Data Directory` option. You will need to restart OCTGN for this to take affect.
 
 ## Finding Players
 
 OCTGN has a server that it automatically connects to when you log in.  Once logged in, all games are hosted through the network.  This makes it very easy to find games to connect to or to host your own.  OCTGN also provides a chat room that all players have access to, including friends lists and private messaging.
 
-OCTGN's server sometimes becomes unavailable.  If this is the case, it will not allow you to log in.  But don't fret!  You can still host games through direct IP connection like with OCTGN2.  In the log in screen, click the OCTGN tab on the top and select "Offline Play".  This will allow you to create local area network (LAN) games, or connect to another player via IP address.  NOTE: You may need to forward the ports on your router for this option to work.
+OCTGN's server sometimes becomes unavailable.  If this is the case, it will not allow you to log in.  But don't fret!  You can still host games through direct IP connection like with OCTGN2.  Click the `Custom Games` tab and click `Host`. Then make sure to check `Self Hosted Game`. Currently it listens only to port 5000. This will allow you to create local area network (LAN) games, or connect to another player via IP address.  NOTE: You may need to forward the ports on your router for this option to work.
