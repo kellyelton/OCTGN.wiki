@@ -220,6 +220,10 @@ Read-only; a boolean value determining if it is the player's turn.
 
 Will pass the turn to the indicated player.  This function works identically to clicking the green "end turn" buttons on the player tabs, and will do nothing if you try to pass to the player who is already the active player.
 
+NOTE: This function is used to PASS THE TURN only! You cannot use it to take control of the turn, so me.setActivePlayer() will NEVER DO ANYTHING!
+
+For 2 player games, always use players[1].setActivePlayer() to pass the turn to your opponent (who is always at the [1] index of the players list.
+
 ## <a name="player_getGlobalVariable">getGlobalVariable(variable)</a>
 *New in Octgn 3*
 
