@@ -1,46 +1,13 @@
-# Package contents
-
-The package relationships must link to the [[XML Game Description]]. The type of this relationship must be http://schemas.octgn.org/game/definition 
-
-The XML definition has relationships to various game media, e.g. card backs, icons, ...
-
-# Content Types
-
-A typical [[OPC]] [Content_Types.xml] for an OCTGN game definition looks like this:
-
-```xml
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-        <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
-        <Default Extension="png" ContentType="image/png" />
-        <Default Extension="jpg" ContentType="image/jpeg" />
-        <Default Extension="wdp" ContentType="image/vnd.ms-photo" />
-        <Default Extension="xml" ContentType="text/xml" />
-        <Default Extension="o8d" ContentType="octgn/deck" />
-        <Default Extension="py" ContentType="text/x-python" />
-        <Default Extension="txt" ContentType="text/plain" />
-      </Types>
-```
-
 # Files and Folders
 
-The o8g files must contain the following files and folders. When creating the archive it is important to select the files directly and not the folder they are located in. File names (and presumably folder names too) may not contain spaces
+The o8g files must contain the following files and folders. File names (and presumably folder names too) may not contain spaces.
 
-     + [Content_Types].xml
-     + .xml (XML game description)
-     + _rels
-     . + .rels
-     . + .xml.rels
+     + definition.xml (XML game description, must be all lowercase, and must use this name)
 
-Further folders to structure the contents are possible but not required. Often module creators define additional folders like "groups", "counters" and "cards" to hold the respective images. The contents of a "Blue Moon" game module might look like this:
+Further folders to structure the contents are required to add more files to your game. The only file allowed in the root of an o8g is `definition.xml`. Often module creators define additional folders like "groups", "counters" and "cards" to hold the respective images. The contents of a "Blue Moon" game module might look like this:
 
 
-     + [Content_Types].xml
-     + bluemoon.xml
-     + _rels
-     | + .rels
-     | + bluemoon.xml.rels
-     |
+     + definition.xml
      + cards
      | + back.png
      |
@@ -58,7 +25,7 @@ Further folders to structure the contents are possible but not required. Often m
      + scripts
      . + actions.py
 
-# Game Rules & Help
+# Game Rules & Help [Current implementation depreciated, please stay tuned for appropriate usage]
 
 The Game Definition can define a plain text document to serve as the "Game Rules" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.  To include a link to the Game Rules document in a game definition, you must add the following lines:
 
@@ -88,32 +55,14 @@ NOTE: The target text document can be any filename, just make sure it matches th
 
 You can add up to two custom fonts to include with your game definition. One font affects the context menu (right click menu) the other will affect the chat window. To do this include 1 or 2 fonts into the root of the definition directory. Both fonts need to be TrueType (file extension is .ttf). Both fonts can be named anything you want. Preferably they should keep the original filename. In order for the game to see these fonts you must do the following.
 
-Add these lines to the .rels:
+Add these lines to the `definition.xml` file:
 
 ```xml
-  <Relationship Target="/Western-Regular.ttf" Id="fnt" Type="http://schemas.octgn.org/game/font" />
-  <Relationship Target="/visitor1.ttf" Id="chat" Type="http://schemas.octgn.org/game/font" />
+  <fonts>
+    <font src="/fonts/Western-Regular.ttf" size="11" target="context" />
+    <font src="/fonts/Western-Regular.ttf" size="11" target="chat" />
+  </fonts>
 ```
-
-Whichever font is to be used for the chat window needs to have Id="Chat". The target
-names are the original font filenames.
-
-Now we need to add the font mime type to the [Content_Types].xml file.
-
-```xml
-  <Default Extension="ttf" ContentType="application/x-font-ttf" />
-```
-
-Some fonts might only look correct in certain sizes. So specify a size you'll need to add two parameters to the main xml file. Both need to go in the _globalvariables_ element like so:
-
-```xml
-  <globalvariables> 
-    <globalvariable name="fontsize" value="12"/>
-    <globalvariable name="chatsize" value="10"/>
-  </globalvariables>
-```
-
-Fontsize is the context menu and chatsize is for the chatwindow. 
 
 # Custom Properties
 
