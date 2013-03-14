@@ -103,15 +103,15 @@ It also accepts the following attribute:
 
 # <a name="sharedobjects">Shared Objects Definitions</a>
 
-The <shared> tag defines common elements all players share among each other. It contains [Counter Definition](Counter-Definition) and [Group Definition](Group-Definition).
+The &lt;shared&gt; tag defines common elements all players share among each other. It contains [Counter Definition](Counter-Definition) and [Group Definition](Group-Definition).
 
 # <a name="deck">Deck Definition</a>
 
-The <deck> tag defines the deck format. It consists of one or more <section> child-tags that structure the deck into multiple parts like "Main Deck" and "Side Deck". The <section> tags require the following attributes:
+The <deck> tag defines the deck format. It consists of one or more &lt;section&gt; child-tags that structure the deck into multiple parts like "Main Deck" and "Side Deck". The &lt;section&gt; tags require the following attributes:
 
 * name (The name of the deck section.)
 * group (The name of the group into which the sections should be moved when a deck is loaded.)
 
 # <a name="shareddeck">Shared Deck Definition</a>
 
-The <sharedDeck> tag uses exactly the same format as the <deck> tag.
+The &lt;sharedDeck&gt; tag uses exactly the same format as the &lt;deck&gt; tag.
