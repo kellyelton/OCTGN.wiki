@@ -1,5 +1,7 @@
 # Files and Folders
 
+Note: There is a tool that hasn't yet been released, but is inside of the octgn repo, called o8build. It will automatically pack a game into the proper packages for both manual installs and feeds. As soon as it is released we will update this wiki with a link, or you can build it yourself.
+
 The o8g files must contain the following files and folders. File names (and presumably folder names too) may not contain spaces.
 
      + definition.xml (XML game description, must be all lowercase, and must use this name)
