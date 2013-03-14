@@ -19,7 +19,7 @@ This place is mainly community-driven, so please contribute everything you know!
 
 * [[Scripting in Python]] ([[Octgn python api reference]])
 * [[Game definition]] ([[o8g]])
-* [[Set definition]] ([[o8s]])
+* [[Set definition]]
 * [[Card package]] ([[o8c]])
 * [[Deck file format]] ([[o8d]])
 * [[Patch file format]] ([[o8p]])
