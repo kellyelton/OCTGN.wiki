@@ -1,4 +1,4 @@
-Sets of cards (.[[o8s]]) are [[Open Packaging Conventions]] ([[OPC]]) containers.
+Set Definitions are simply xml files that define cards in a specific set of a game.
 
 Package contents
 
