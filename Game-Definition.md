@@ -3,6 +3,9 @@
 The o8g files must contain the following files and folders. File names (and presumably folder names too) may not contain spaces.
 
      + definition.xml (XML game description, must be all lowercase, and must use this name)
+     + Sets (Any sets you want to include in your game. It is best to include them all, as there is no built in way to install a set by itself.)
+     | + SetGuid (aka 2fd05c02-2f0e-4fc5-8201-e0a4a80e9951)
+       | + Set Files
 
 Further folders to structure the contents are required to add more files to your game. The only file allowed in the root of an o8g is `definition.xml`. Often module creators define additional folders like "groups", "counters" and "cards" to hold the respective images. The contents of a "Blue Moon" game module might look like this:
 
