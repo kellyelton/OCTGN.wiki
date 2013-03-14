@@ -1,1 +1,1 @@
-redirected to: https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn/Launcher/Game.xsd
+redirected to: https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Schemas/Game.xsd
