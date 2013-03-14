@@ -1,7 +1,10 @@
 The game description is expressed in XML. The corresponding XML schema definition is available here: [[game.xsd]]
 
+For a quick example of a def file, please check out [Dominoes definition](https://github.com/kellyelton/dominoes/blob/master/dominoes.o8g/definition.xml)
+
 # File Structure
 
+* <a href="#game">Game Declaration</a>
 * <a href="#scripts">Scripts Declaration</a>
 * <a href="#vars">Global Variables Declaration</a>
 * <a href="#card">Card Definition</a>
@@ -10,6 +13,21 @@ The game description is expressed in XML. The corresponding XML schema definitio
 * <a href="#sharedobjects">Shared Objects Definition</a>
 * <a href="#deck">Deck Definition</a>
 * <a href="#shareddeck">Shared Deck Definition</a>
+
+# <a name="game">Game Declaration</a>
+
+Every game must have a root xml element called `game`. These are the following attributes for `game`. **ALL** attributes are required.
+* `name` - This is the name of your game
+* `id` - This is a [Guid](http://www.guidgenerator.com/). Every game must have a unique guid id.
+* `octgnVersion` - This is the minimum version of OCTGN your game can run on. It can be denoted by `1.2.3` or `1.2.3.4`([More info on versioning](http://en.wikipedia.org/wiki/Software_versioning))
+* `version` - This is the version of your game. It is recommended that you increase the version number every time you put out a new release, otherwise it may no install properly. It can be denoted by `1.2.3` or `1.2.3.4`([More info on versioning](http://en.wikipedia.org/wiki/Software_versioning))
+* `markersize` - The size of your markers. 25 seems like a good default if you're not sure.
+* `setsurl` - This is a url where users can go to download [Card packages](Card package). 
+* `gameurl` - This is the main url for your game. If users want to download the latest version, get in contact with you, or anything else related to your game, this is the link they will use to do so.
+* `authors` - This is a comma separated list of authors of a game, for example `Joe, Jim`.
+* `description` - This is a short description of your game. This will give users a taste of what your game is about before they download it.
+* `tags` - This is a space separated list of tags that will help users find your game, for example `cards chicken`. If a user searches for either, your game will show up somewhere in the list.
+* `iconurl` - This is a url to an image file on the web, so that your game can have an associated icon. A good size is 64x64 or more, as long as it's square(preferably not to big, or whenever someone finds your game it may take awhile to download the image).
 
 # <a name="scripts">Scripts Declaration</a>
 
