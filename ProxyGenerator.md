@@ -7,6 +7,10 @@ Work in progress!
     <card id="red" filename="rcard.jpg">
       <!-- proxy image definition. id= its identifier so you can use multiple -->
       <!-- filename is what image is used as its basis -->
+      <multimatch>
+	<match id="firstfield" />
+        <match id="secondfield" />
+      </multimatch>
       <overlays><!-- here you put your various other images for making composite images. No limit on images to overlay -->
         <!-- overlays are optional -->
         <overlay filename="rpt.jpg"><!-- filename of the image to place in the image -->
@@ -52,6 +56,17 @@ preliminary xsd:
               <xs:element name="card" minOccurs="1" maxOccurs="unbounded">
                 <xs:complexType>
                   <xs:sequence>
+				    <xs:element name="multimatch" minOccurs="0" maxOccurs="1">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="match" minOccurs="1" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="id" type="xs:string" use="required" />
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
                     <xs:element name="overlays" minOccurs="0" maxOccurs="1">
                       <xs:complexType>
                         <xs:sequence>
@@ -112,14 +127,129 @@ preliminary xsd:
 </xs:schema>
 ```
 
+Game def mapping xsd excerpt
+```xml
+<xs:element name="proxygen" minOccurs="0" maxOccurs="1">
+          <xs:annotation>
+            <xs:documentation>
+              Defines the template and field mappings for the proxy generator.
+            </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="templatemapping" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                  <xs:documentation>
+                    Defines the template mapping.
+                  </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="templatemap" minOccurs="1" maxOccurs="unbounded">
+                      <xs:annotation>
+                        <xs:documentation>
+                          Defines which template will be selected.
+                        </xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute name="field" type="xs:string" use="required">
+                          <xs:annotation>
+                            <xs:documentation>
+                              The field in the game definition it will try to use to load a template.
+                            </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="defaulttemplate" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>
+                        The default template to use when it cannot match the field mapping to a template.
+                      </xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="usemultimatch" type="boolean" default="False">
+                    <xs:annotation>
+                      <xs:documentation>
+                        Use multi field matching True or False. Defaults to False when not explicitly set.
+                      </xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="mappings" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                  <xs:documentation>
+                    Defines the field mappings for inserting the field data from a card into the template placeholders.
+                  </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="mapping" minOccurs="1" maxOccurs="unbounded">
+                      <xs:annotation>
+                        <xs:documentation>
+                          Defines the field mapping.
+                        </xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute name="name" type="xs:string" use="required">
+                          <xs:annotation>
+                            <xs:documentation>
+                              Name of the field in the gamedefinition to load the data from.
+                            </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="mapto" type="xs:string" use="required">
+                          <xs:annotation>
+                            <xs:documentation>
+                              The field in template to load the data into.
+                            </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="definitionsrc" type="xs:string" use="required">
+              <xs:annotation>
+                <xs:documentation>
+                  The relative path to the template definition for the proxy generator.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+```
+
+example gamedef mapping
+```xml
+	<proxygen definitionsrc="proxy/proxydef.xml">
+		<templatemapping defaulttemplate="Red" usemultimatch="True">
+			<templatemap field="Color" />
+                        <templatemap field="Type" />
+		</templatemapping>
+		<mappings>
+			<mapping name="Name" mapto="Name" />
+			<mapping name="Rules" mapto="text" />
+			<mapping name="PT Box" mapto="specialbox1" />
+		</mappings>
+	</proxygen>
+```
+
 Sample xml
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <cardgenerator>
   <cards>
-    <card id="red" filename="rcard.jpg">
+    <card id="colorless" filename="proxy/ccard.jpg">
+	  <multimatch>
+	    <match id="firstfield" />
+	  </multimatch>
       <overlays>
-        <overlay filename="rpt.jpg">
+        <overlay filename="proxy/clpt.jpg">
           <location x="272" y="461" />
         </overlay>
       </overlays>
@@ -161,6 +291,11 @@ Sample xml
           <border color="#FFFFFF" size="2" />
           <block height="150" width="300" />
         </section>
+		<section id="PTBox">
+			<location x="300" y="470" />
+			<text color="#000000" size="15" />
+			<border color="#FFFFFF" size="2" />
+		</section>
       </sections>
     </card>
   </cards>
