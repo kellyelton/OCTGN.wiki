@@ -2,123 +2,207 @@ Work in progress!
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
-<cardgenerator>
-  <cards>
-    <card id="red" filename="rcard.jpg">
-      <!-- proxy image definition. id= its identifier so you can use multiple -->
-      <!-- filename is what image is used as its basis -->
-      <multimatch>
-	<match id="firstfield" />
-        <match id="secondfield" />
-      </multimatch>
-      <overlays><!-- here you put your various other images for making composite images. No limit on images to overlay -->
-        <!-- overlays are optional -->
-        <overlay filename="rpt.jpg"><!-- filename of the image to place in the image -->
-          <location x="272" y="461" /><!-- the x, y position of the image to be placed -->
-        </overlay>
-      </overlays>
-      <sections><!-- various text sections to be place on the image after composition. No limit on text sections -->
-        <section id="title"><!-- id= identifier to match up values to the right position -->
-          <location x="50" y="34" /><!-- x,y placing of the text -->
-          <text color="#000000" size="15" /><!-- color= html color to be used size= em size of the text -->
-          <border color="#FFFFFF" size="2" /><!-- color= html color for adding a border to the text size= em size of the border. Optional -->
-        </section>
-        <section id="text">
-          <location x="50" y="330" />
-          <text color="#000000" size="15" />
-          <border color="#FFFFFF" size="2" />
-          <block height="150" width="300" /><!-- block is used for the height and width of the area to apply text wrapping. Optional -->
-        </section>
-      </sections>
-    </card>
-  </cards>
-</cardgenerator>
+<templates>
+  <blocks>
+    <block type="overlay" id="colorlesstextbox" src="proxy/textbox/colorless.png">
+		<location x="0" y="0" />
+    </block>
+	<block type="overlay" id="colorlesstypeline" src="proxy/typeline/colorless.png">
+		<location x="0" y="0" />
+	</block>
+	<block type="overlay" id="colorlesspt" src="proxy/pt/colorless.png">
+		<location x="300" y="500" />
+	</block>
+	<block type="overlay" id="redtextbox" src="proxy/textbox/red.png">
+		<location x="0" y="0" />
+    </block>
+	<block type="overlay" id="redtypeline" src="proxy/typeline/red.png">
+		<location x="0" y="0" />
+	</block>
+	<block type="overlay" id="redpt" src="proxy/pt/red.png">
+		<location x="300" y="500" />
+	</block>
+    <block type="text" id="title">
+      <location x="40" y="34" />
+	  <text color="#000000" size="15" />
+	  <border color="#FFFFFF" size="2" />
+    </block>
+	<block type="text" id="cost">
+      <location x="295" y="34" />
+	  <text color="#000000" size="15" />
+	  <border color="#FFFFFF" size="2" />
+    </block>
+	<block type="text" id="cardtype">
+		<location x="40" y="300" />
+		<text color="#000000" size="15" />
+		<border color="#FFFFFF" size="2" />
+    </block>
+	<block type="text" id="text">
+      <location x="40" y="330" />
+	  <text color="#000000" size="15" />
+	  <border color="#FFFFFF" size="2" />
+	  <wordwrap height="150" width="300" />
+    </block>
+	<block type="text" id="PTBox">
+      <location x="300" y="470" />
+	  <text color="#000000" size="15" />
+	  <border color="#FFFFFF" size="2" />
+    </block>
+  </blocks>
+  <template src="proxy/border/colorless.png" default="True">
+    <matches>
+      <match name="Color" value="value" />
+      <match name="property2" value="value" />
+    </matches>
+    <overlayblocks>
+      <link block="colorlesstextbox" />
+      <link block="colorlesstypeline" />
+	  <link block="colorlesspt" />
+    </overlayblocks>
+    <textblocks>
+	  <link block="title">
+	   <property name="Name" />
+	  </link>
+	  <link block="cost">
+	   <property name="Cost" />
+	  </link>
+      <link block="cardtype" concentate=" - ">
+        <property name="Type" />
+		<property name="Subtype" />
+      </link>
+	  <link block="text">
+	   <property name="Rules" />
+	  </link>
+	  <link block="PTBox">
+	   <property name="PTBox" />
+	  </link>
+    </textblocks>
+  </template>
+  <template src="proxy/border/red.png">
+    <matches>
+      <match name="Color" value="Red" />
+	  <match name="Type" value="Creature" />
+    </matches>
+    <overlayblocks>
+      <link block="redtextbox" />
+      <link block="redtypeline" />
+	  <link block="redpt" />
+    </overlayblocks>
+    <textblocks>
+	  <link block="title">
+	   <property name="Name" />
+	  </link>
+	  <link block="cost">
+	   <property name="Cost" />
+	  </link>
+      <link block="cardtype" concentate=" - ">
+        <property name="Type" />
+		<property name="Subtype" />
+      </link>
+	  <link block="text">
+	   <property name="Rules" />
+	  </link>
+	  <link block="PTBox">
+	   <property name="PTBox" />
+	  </link>
+    </textblocks>
+  </template>
+</templates>
 ```
 
 
 preliminary xsd:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<xs:schema id="cardgenerator" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-  <xs:element name="location">
+<xs:schema id="templates" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <xs:element name="link">
     <xs:complexType>
-      <xs:attribute name="x" type="xs:integer" default="0" />
-      <xs:attribute name="y" type="xs:integer" default="0" />
+      <xs:sequence>
+        <xs:element name="property" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="name" type="xs:string" use="required" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="block" type="xs:string" />
+      <xs:attribute name="concentate" type="xs:string" />
     </xs:complexType>
   </xs:element>
-  <xs:element name="cardgenerator" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+  <xs:element name="templates" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element ref="location" />
-        <xs:element name="cards">
+        <xs:element ref="link" />
+        <xs:element name="blocks">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="card" minOccurs="1" maxOccurs="unbounded">
+              <xs:element name="block" minOccurs="0" maxOccurs="unbounded">
                 <xs:complexType>
                   <xs:sequence>
-				    <xs:element name="multimatch" minOccurs="0" maxOccurs="1">
+                    <xs:element name="location" minOccurs="1" maxOccurs="1">
                       <xs:complexType>
-                        <xs:sequence>
-                          <xs:element name="match" minOccurs="1" maxOccurs="unbounded">
-                            <xs:complexType>
-                              <xs:attribute name="id" type="xs:string" use="required" />
-                            </xs:complexType>
-                          </xs:element>
-                        </xs:sequence>
+                        <xs:attribute name="x" type="xs:string" use="required" />
+                        <xs:attribute name="y" type="xs:string" use="required" />
                       </xs:complexType>
                     </xs:element>
-                    <xs:element name="overlays" minOccurs="0" maxOccurs="1">
+                    <xs:element name="text" minOccurs="0" maxOccurs="1">
                       <xs:complexType>
-                        <xs:sequence>
-                          <xs:element name="overlay" minOccurs="0" maxOccurs="unbounded">
-                            <xs:complexType>
-                              <xs:sequence>
-                                <xs:element ref="location" minOccurs="1" maxOccurs="1" />
-                              </xs:sequence>
-                              <xs:attribute name="filename" type="xs:string" use="required" />
-                            </xs:complexType>
-                          </xs:element>
-                        </xs:sequence>
+                        <xs:attribute name="color" type="xs:string" use="required" />
+                        <xs:attribute name="size" type="xs:string" use="required" />
                       </xs:complexType>
                     </xs:element>
-                    <xs:element name="sections" minOccurs="1" maxOccurs="1">
+                    <xs:element name="border" minOccurs="0" maxOccurs="1">
                       <xs:complexType>
-                        <xs:sequence>
-                          <xs:element name="section" minOccurs="1" maxOccurs="unbounded">
-                            <xs:complexType>
-                              <xs:sequence>
-                                <xs:element ref="location" minOccurs="1" maxOccurs="1" />
-                                <xs:element name="text" minOccurs="1" maxOccurs="1">
-                                  <xs:complexType>
-                                    <xs:attribute name="color" type="xs:string" default="#FFFFFF" />
-                                    <xs:attribute name="size" type="xs:integer" default="10" />
-                                  </xs:complexType>
-                                </xs:element>
-                                <xs:element name="border" minOccurs="0" maxOccurs="1">
-                                  <xs:complexType>
-                                    <xs:attribute name="color" type="xs:string" default="#FFFFFF" />
-                                    <xs:attribute name="size" type="xs:integer" default="10" />
-                                  </xs:complexType>
-                                </xs:element>
-                                <xs:element name="block" minOccurs="0" maxOccurs="1">
-                                  <xs:complexType>
-                                    <xs:attribute name="height" type="xs:integer" default="50" />
-                                    <xs:attribute name="width" type="xs:integer" default="100" />
-                                  </xs:complexType>
-                                </xs:element>
-                              </xs:sequence>
-                              <xs:attribute name="id" type="xs:string" use="required" />
-                            </xs:complexType>
-                          </xs:element>
-                        </xs:sequence>
+                        <xs:attribute name="color" type="xs:string" use="required" />
+                        <xs:attribute name="size" type="xs:string" use="required" />
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="wordwrap" minOccurs="0" maxOccurs="1">
+                      <xs:complexType>
+                        <xs:attribute name="height" type="xs:string" use="required" />
+                        <xs:attribute name="width" type="xs:string" use="required" />
                       </xs:complexType>
                     </xs:element>
                   </xs:sequence>
+                  <xs:attribute name="type" type="xs:string" use="required" />
                   <xs:attribute name="id" type="xs:string" use="required" />
-                  <xs:attribute name="filename" type="xs:string" use="required" />
+                  <xs:attribute name="src" type="xs:string" />
                 </xs:complexType>
               </xs:element>
             </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="template">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="matches" minOccurs="1" maxOccurs="1">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="match" minOccurs="1" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="name" type="xs:string" use="required" />
+                        <xs:attribute name="value" type="xs:string" use="required" />
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="overlayblocks" minOccurs="0" maxOccurs="1">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element ref="link" minOccurs="1" maxOccurs="unbounded" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="textblocks" minOccurs="0" maxOccurs="1">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element ref="link" minOccurs="1" maxOccurs="unbounded" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="src" type="xs:string" use="required" />
+            <xs:attribute name="default" type="xs:string" default="False" />
           </xs:complexType>
         </xs:element>
       </xs:choice>
@@ -127,177 +211,8 @@ preliminary xsd:
 </xs:schema>
 ```
 
-Game def mapping xsd excerpt
-```xml
-<xs:element name="proxygen" minOccurs="0" maxOccurs="1">
-          <xs:annotation>
-            <xs:documentation>
-              Defines the template and field mappings for the proxy generator.
-            </xs:documentation>
-          </xs:annotation>
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="templatemapping" minOccurs="1" maxOccurs="1">
-                <xs:annotation>
-                  <xs:documentation>
-                    Defines the template mapping.
-                  </xs:documentation>
-                </xs:annotation>
-                <xs:complexType>
-                  <xs:sequence>
-                    <xs:element name="templatemap" minOccurs="1" maxOccurs="unbounded">
-                      <xs:annotation>
-                        <xs:documentation>
-                          Defines which template will be selected.
-                        </xs:documentation>
-                      </xs:annotation>
-                      <xs:complexType>
-                        <xs:attribute name="field" type="xs:string" use="required">
-                          <xs:annotation>
-                            <xs:documentation>
-                              The field in the game definition it will try to use to load a template.
-                            </xs:documentation>
-                          </xs:annotation>
-                        </xs:attribute>
-                      </xs:complexType>
-                    </xs:element>
-                  </xs:sequence>
-                  <xs:attribute name="defaulttemplate" type="xs:string">
-                    <xs:annotation>
-                      <xs:documentation>
-                        The default template to use when it cannot match the field mapping to a template.
-                      </xs:documentation>
-                    </xs:annotation>
-                  </xs:attribute>
-                  <xs:attribute name="usemultimatch" type="boolean" default="False">
-                    <xs:annotation>
-                      <xs:documentation>
-                        Use multi field matching True or False. Defaults to False when not explicitly set.
-                      </xs:documentation>
-                    </xs:annotation>
-                  </xs:attribute>
-                </xs:complexType>
-              </xs:element>
-              <xs:element name="mappings" minOccurs="1" maxOccurs="1">
-                <xs:annotation>
-                  <xs:documentation>
-                    Defines the field mappings for inserting the field data from a card into the template placeholders.
-                  </xs:documentation>
-                </xs:annotation>
-                <xs:complexType>
-                  <xs:sequence>
-                    <xs:element name="mapping" minOccurs="1" maxOccurs="unbounded">
-                      <xs:annotation>
-                        <xs:documentation>
-                          Defines the field mapping.
-                        </xs:documentation>
-                      </xs:annotation>
-                      <xs:complexType>
-                        <xs:attribute name="name" type="xs:string" use="required">
-                          <xs:annotation>
-                            <xs:documentation>
-                              Name of the field in the gamedefinition to load the data from.
-                            </xs:documentation>
-                          </xs:annotation>
-                        </xs:attribute>
-                        <xs:attribute name="mapto" type="xs:string" use="required">
-                          <xs:annotation>
-                            <xs:documentation>
-                              The field in template to load the data into.
-                            </xs:documentation>
-                          </xs:annotation>
-                        </xs:attribute>
-                      </xs:complexType>
-                    </xs:element>
-                  </xs:sequence>
-                </xs:complexType>
-              </xs:element>
-            </xs:sequence>
-            <xs:attribute name="definitionsrc" type="xs:string" use="required">
-              <xs:annotation>
-                <xs:documentation>
-                  The relative path to the template definition for the proxy generator.
-                </xs:documentation>
-              </xs:annotation>
-            </xs:attribute>
-          </xs:complexType>
-        </xs:element>
-```
-
 example gamedef mapping
 ```xml
 	<proxygen definitionsrc="proxy/proxydef.xml">
-		<templatemapping defaulttemplate="Red" usemultimatch="True">
-			<templatemap field="Color" />
-                        <templatemap field="Type" />
-		</templatemapping>
-		<mappings>
-			<mapping name="Name" mapto="Name" />
-			<mapping name="Rules" mapto="text" />
-			<mapping name="PT Box" mapto="specialbox1" />
-		</mappings>
 	</proxygen>
-```
-
-Sample xml
-```xml
-<?xml version="1.0" encoding="utf-8" ?>
-<cardgenerator>
-  <cards>
-    <card id="colorless" filename="proxy/ccard.jpg">
-	  <multimatch>
-	    <match id="firstfield" />
-	  </multimatch>
-      <overlays>
-        <overlay filename="proxy/clpt.jpg">
-          <location x="272" y="461" />
-        </overlay>
-      </overlays>
-      <sections>
-        <section id="title">
-          <location x="50" y="34" />
-          <text color="#000000" size="15" />
-          <border color="#FFFFFF" size="2" />
-        </section>
-        <section id="symbols">
-          <location x="295" y="34" />
-          <text color="#000000" size="15" />
-          <border color="#FFFFFF" size="2" />
-        </section>
-        <section id="bottom">
-          <location x="50" y="300" />
-          <text color="#000000" size="15" />
-          <border color="#FFFFFF" size="2" />
-        </section>
-        <section id="artist">
-          <location x="50" y="480" />
-          <text color="#000000" size="15" />
-          <border color="#FFFFFF" size="2" />
-        </section>
-        <section id="copyright">
-          <location x="200" y="480" />
-          <text color="#000000" size="15" />
-          <border color="#FFFFFF" size="2" />
-        </section>
-        <section id="text">
-          <location x="50" y="330" />
-          <text color="#000000" size="15" />
-          <border color="#FFFFFF" size="2" />
-          <block height="150" width="300" />
-        </section>
-        <section id="flavor">
-          <location x="50" y="425" />
-          <text color="#000000" size="15" />
-          <border color="#FFFFFF" size="2" />
-          <block height="150" width="300" />
-        </section>
-		<section id="PTBox">
-			<location x="300" y="470" />
-			<text color="#000000" size="15" />
-			<border color="#FFFFFF" size="2" />
-		</section>
-      </sections>
-    </card>
-  </cards>
-</cardgenerator>
 ```
