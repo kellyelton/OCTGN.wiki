@@ -4,7 +4,9 @@
 The proxy generator.
 
 #Table of contents
-1. [Overview](ProxyGenerator#overview)
+1. [Overview](ProxyGenerator#overview)  
+2. [Block Elements](ProxyGenerator#block-elements)  
+3. [Templates](ProxyGenerator#templates)  
 
 #Overview
 
