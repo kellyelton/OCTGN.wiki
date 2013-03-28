@@ -34,7 +34,7 @@ The basic framework:
 ```
 
 Template are made up of various blocks which can then be linked in any number of templates.
-For example you can have a default location of the card name. You define it once and then link it in the template you want to use.
+For example you can have a default location of the card name. You define it once and then link it in the template you want to use.  
 
 Currently block elements have a few attributes of which most are mandatory and some are optional depending on the type of block defined.  
 Attributes:  
@@ -50,7 +50,7 @@ Text block:
 <block type="text" id="overlay1">
 ```
 
-<block> elements can have various sub elements defining where they should be placed and for text blocks you can also define the text color, a rectangle to be used with word wrap and a border to be drawn around the text in a different color to improve readability.  
+block elements can have various sub elements defining where they should be placed and for text blocks you can also define the text color, a rectangle to be used with word wrap and a border to be drawn around the text in a different color to improve readability.  
 
 The elements are:  
 1. **location** Mandatory element. Where the block should be placed.  
