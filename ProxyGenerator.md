@@ -33,7 +33,7 @@ The basic framework:
       <link block="" /><!-- the blocks for overlays are linked here like this -->
     </overlayblocks>
     <textblocks>
-      <link block="" seperator=""><!-- the blocks for text are linked here like this -->
+      <link block="" separator=""><!-- the blocks for text are linked here like this -->
         <property name=""  /><!-- The property defined on a card to be placed here -->
       </link>
     </textblocks>
@@ -132,13 +132,13 @@ For overlays to be used in a template the corresponding blocks with the images a
 The link element:  
 Attributes:  
 1. **block** Mandatory attribute. The case sensitive id you assigned to the block you want to link here.  
-2. **seperator** Optional attribute. This property is used for text blocks which require various properties to be seperated. Defined in this attribute is a string sequence that will be used as the glue for it.  
+2. **separator** Optional attribute. This property is used for text blocks which require various properties to be separated. Defined in this attribute is a string sequence that will be used as the glue for it.  
 ```xml
-<link block="overlay1" seperator=" - " />
+<link block="overlay1" separator=" - " />
 ```
 
 The text is printed on the image after the overlays are merged into the base image. It uses the same link element as overlays uses but with a sub element name _property_ for getting the right properties printed to the defined locations.
-You can put multiple _property_ elements under a single link element to have them seperated with each other. The default seperator is a single spacebar but if defined on the seperator attribute of the _link_ element it will use that instead.  
+You can put multiple _property_ elements under a single link element to have them separated with each other. The default separator is a single spacebar but if defined on the separator attribute of the _link_ element it will use that instead.  
 
 The property element:  
 Attributes:  
@@ -215,7 +215,7 @@ Attributes:
 	  <link block="cost">
 	   <property name="Cost" />
 	  </link>
-      <link block="cardtype" seperator=" - ">
+      <link block="cardtype" separator=" - ">
         <property name="Type" />
 		<property name="Subtype" />
       </link>
@@ -244,7 +244,7 @@ Attributes:
 	  <link block="cost">
 	   <property name="Cost" />
 	  </link>
-      <link block="cardtype" seperator=" - ">
+      <link block="cardtype" separator=" - ">
         <property name="Type" />
 		<property name="Subtype" />
       </link>
