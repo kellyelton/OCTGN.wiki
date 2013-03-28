@@ -6,7 +6,8 @@ The proxy generator.
 #Table of contents
 1. [Overview](ProxyGenerator#overview)  
 2. [Block Elements](ProxyGenerator#block-elements)  
-3. [Templates](ProxyGenerator#templates)  
+3. [Templates](ProxyGenerator#templates)
+4. [Example XML](ProxyGenerator#example-xml)    
 
 #Overview
 
