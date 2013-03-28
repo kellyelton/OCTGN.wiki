@@ -68,6 +68,23 @@ Attributes:
 <text color="#FFFFFF" size="12" />
 ```
 
+The border element:  
+Attributes:  
+1. **color Mandatory attribute. The color of the border to be drawn around the text in html color format. The # at the start of the color code is mandatory.  
+2. **size** Mandatory attribute. The size in _pixels_ of the border to be drawn.  
+```xml
+<border color="#000000" size="2" />
+```
+
+The wordwrap element:  
+Attributes:  
+1. **height** Mandatory attribute. The height of the rectangle to word wrap in.  
+2. **width** Mandatory attribute. The width of the rectangle to word wrap in.  
+```xml
+<wordwrap height="150" width="300" />
+```
+
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <templates>
