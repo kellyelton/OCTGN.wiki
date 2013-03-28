@@ -16,7 +16,7 @@
 ##4. Make sure all XML tags inside `<game>` go in this order (this is now important!):
   1. `<scripts>`
   2. `<fonts>`
-  3. `<proxygen>` (**NEW**)[ProxyGenerator]
+  3. `<proxygen>` [**NEW1** (click here for documentation)](ProxyGenerator)
   4. `<globalvariables>`
   5. `<card>`
   6. `<table>`
