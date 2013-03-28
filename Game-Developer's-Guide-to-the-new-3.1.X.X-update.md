@@ -42,6 +42,8 @@
 * Each card image will be stored in '**/Sets/set-guid/Cards/card-guid.jpg'**'   (note the capitalized 'Sets' and 'Cards' folder, other image filetypes also supported)
 * More details on constructing this .O8C filetype will be made available soon.
 
+NOTE!!! Card images can also be stored into the game definition using the above-mentioned folder structure. This is handy for game-required resources such as tokens and markers/counters, but is NOT RECOMMENDED for storing card images from sets!
+
 ##8. Set up Proxy Generator
 * this will generate proxy versions of cards as substitutes for actual card images, if the actual card image is not installed.
 * see [Proxy Generator](https://github.com/kellyelton/OCTGN/wiki/ProxyGenerator) for full instructions
