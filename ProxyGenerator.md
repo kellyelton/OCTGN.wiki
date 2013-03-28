@@ -44,7 +44,7 @@ The basic framework:
 Template are made up of various blocks which can then be linked in any number of templates.
 For example you can have a default location of the card name. You define it once and then link it in the template you want to use.  
 
-[Table of content](ProxyGenerator#table-of-contents)  
+[Table of contents](ProxyGenerator#table-of-contents)  
 #Block elements
 Currently block elements have a few attributes of which most are mandatory and some are optional depending on the type of block defined.  
 Attributes:  
@@ -103,12 +103,12 @@ Attributes:
 ```
 
 
-[Table of content](ProxyGenerator#table-of-contents)  
+[Table of contents](ProxyGenerator#table-of-contents)  
 #Templates
 A template defines how all the various blocks are placed on a card both for images that get merged into one and the various text that should be used by a specific template. Also which template should be used based on rules you define for the selection.  
 
 
-[Table of content](ProxyGenerator#table-of-contents)  
+[Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -226,4 +226,4 @@ example gamedef mapping
 	</proxygen>
 ```
 
-[Table of content](ProxyGenerator#table-of-contents)
+[Table of contents](ProxyGenerator#table-of-contents)
