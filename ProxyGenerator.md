@@ -50,6 +50,24 @@ The elements are:
 3. **border** Optional element. Draw a border around the text with a specified color and thickness.   
 4. **wordwrap** Optional element. Define a rectangle of a specified height and width to apply word wrapping in.  
 
+Now to describe the elements used in blocks in detail.  
+
+The location element:  
+Attributes:  
+1. **x** Mandatory attribute. The placement of the block on the _x_ axis.  
+2. **y** Mandatory attribute. The placement of the block on the _y_ axis.  
+```xml
+<location x="0" y="0" />
+```
+
+The text element:  
+Attributes:  
+1. **color** Mandatory attribute. The color of the text in a html color format. The # at start of the color code is mandatory.  
+2.  **size** Mandatory attribute. The size of the font in _em_. 
+```xml
+<text color="#FFFFFF" size="12" />
+```
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <templates>
@@ -158,107 +176,6 @@ The elements are:
     </textblocks>
   </template>
 </templates>
-```
-
-
-preliminary xsd:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<xs:schema id="templates" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-  <xs:element name="link">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element name="property" minOccurs="0" maxOccurs="unbounded">
-          <xs:complexType>
-            <xs:attribute name="name" type="xs:string" use="required" />
-          </xs:complexType>
-        </xs:element>
-      </xs:sequence>
-      <xs:attribute name="block" type="xs:string" />
-      <xs:attribute name="concentate" type="xs:string" />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="templates" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
-    <xs:complexType>
-      <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element ref="link" />
-        <xs:element name="blocks">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="block" minOccurs="0" maxOccurs="unbounded">
-                <xs:complexType>
-                  <xs:sequence>
-                    <xs:element name="location" minOccurs="1" maxOccurs="1">
-                      <xs:complexType>
-                        <xs:attribute name="x" type="xs:string" use="required" />
-                        <xs:attribute name="y" type="xs:string" use="required" />
-                      </xs:complexType>
-                    </xs:element>
-                    <xs:element name="text" minOccurs="0" maxOccurs="1">
-                      <xs:complexType>
-                        <xs:attribute name="color" type="xs:string" use="required" />
-                        <xs:attribute name="size" type="xs:string" use="required" />
-                      </xs:complexType>
-                    </xs:element>
-                    <xs:element name="border" minOccurs="0" maxOccurs="1">
-                      <xs:complexType>
-                        <xs:attribute name="color" type="xs:string" use="required" />
-                        <xs:attribute name="size" type="xs:string" use="required" />
-                      </xs:complexType>
-                    </xs:element>
-                    <xs:element name="wordwrap" minOccurs="0" maxOccurs="1">
-                      <xs:complexType>
-                        <xs:attribute name="height" type="xs:string" use="required" />
-                        <xs:attribute name="width" type="xs:string" use="required" />
-                      </xs:complexType>
-                    </xs:element>
-                  </xs:sequence>
-                  <xs:attribute name="type" type="xs:string" use="required" />
-                  <xs:attribute name="id" type="xs:string" use="required" />
-                  <xs:attribute name="src" type="xs:string" />
-                </xs:complexType>
-              </xs:element>
-            </xs:sequence>
-          </xs:complexType>
-        </xs:element>
-        <xs:element name="template">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="matches" minOccurs="1" maxOccurs="1">
-                <xs:complexType>
-                  <xs:sequence>
-                    <xs:element name="match" minOccurs="1" maxOccurs="unbounded">
-                      <xs:complexType>
-                        <xs:attribute name="name" type="xs:string" use="required" />
-                        <xs:attribute name="value" type="xs:string" use="required" />
-                      </xs:complexType>
-                    </xs:element>
-                  </xs:sequence>
-                </xs:complexType>
-              </xs:element>
-              <xs:element name="overlayblocks" minOccurs="0" maxOccurs="1">
-                <xs:complexType>
-                  <xs:sequence>
-                    <xs:element ref="link" minOccurs="1" maxOccurs="unbounded" />
-                  </xs:sequence>
-                </xs:complexType>
-              </xs:element>
-              <xs:element name="textblocks" minOccurs="0" maxOccurs="1">
-                <xs:complexType>
-                  <xs:sequence>
-                    <xs:element ref="link" minOccurs="1" maxOccurs="unbounded" />
-                  </xs:sequence>
-                </xs:complexType>
-              </xs:element>
-            </xs:sequence>
-            <xs:attribute name="src" type="xs:string" use="required" />
-            <xs:attribute name="default" type="xs:string" default="False" />
-          </xs:complexType>
-        </xs:element>
-      </xs:choice>
-    </xs:complexType>
-  </xs:element>
-</xs:schema>
 ```
 
 example gamedef mapping
