@@ -4,7 +4,7 @@
 The proxy generator.
 
 #Table of contents
-1. [Overview](#Overview)
+1. [Overview](ProxyGenerator#Overview)
 
 #Overview
 
