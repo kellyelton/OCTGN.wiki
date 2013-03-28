@@ -3,6 +3,8 @@
 
 The proxy generator.
 
+#Overview
+
 This is an option that can be used for definitions to generator mock cards with actual card data.
 I will try and explain how it is used.
 
@@ -36,6 +38,7 @@ The basic framework:
 Template are made up of various blocks which can then be linked in any number of templates.
 For example you can have a default location of the card name. You define it once and then link it in the template you want to use.  
 
+#Block elements
 Currently block elements have a few attributes of which most are mandatory and some are optional depending on the type of block defined.  
 Attributes:  
 1. **type** Mandatory attribute. This defines what sort of block it is. Can only be set to _overlay_ or _text_. Overlay blocks are used for constructing an image made of various parts. And the text blocks are used to define where on the image you want text to appear.  
@@ -78,7 +81,7 @@ Attributes:
 
 The border element:  
 Attributes:  
-1. **color Mandatory attribute. The color of the border to be drawn around the text in html color format. The # at the start of the color code is mandatory.  
+1. **color** Mandatory attribute. The color of the border to be drawn around the text in html color format. The # at the start of the color code is mandatory.  
 2. **size** Mandatory attribute. The size in _pixels_ of the border to be drawn.  
 ```xml
 <border color="#000000" size="2" />
@@ -92,7 +95,12 @@ Attributes:
 <wordwrap height="150" width="300" />
 ```
 
+#Templates
+A template defines how all the various blocks are placed on a card both for images that get merged into one and the various text that should be used by a specific template. Also which template should be used based on rules you define for the selection.  
 
+
+
+#Example xml
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <templates>
