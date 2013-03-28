@@ -57,7 +57,7 @@ Overlay block:
 ```
 Text block:  
 ```xml
-<block type="text" id="overlay1">
+<block type="text" id="textblock1">
 ```
 
 block elements can have various sub elements defining where they should be placed and for text blocks you can also define the text color, a rectangle to be used with word wrap and a border to be drawn around the text in a different color to improve readability.  
@@ -107,6 +107,45 @@ Attributes:
 #Templates
 A template defines how all the various blocks are placed on a card both for images that get merged into one and the various text that should be used by a specific template. Also which template should be used based on rules you define for the selection.  
 
+The template element:  
+Attributes:  
+1. **src** Mandatory attribute. The relative path to the base template image.  
+2. **default** Optional attribute. Its set to False by default. Adding it with True is required on a single template to be used a fallback should no matching templates be found when searching.  
+```xml
+<template src="path/to/image" default="True">
+```
+
+Templates are matched on predefined values of certain properties which are declared in _match_ elements. These _match_ elements should always be nested in a single _matches_ element.  
+There is no limit on the amount of _match_ elements you can use for matching a card to a template.    
+
+The match element:  
+Attributes:  
+1. **name** Mandatory attribute. The case sensitive name of the card property to check for a value.  
+2. **value** Mandatory attribute. The case sensitive value of the card property.  
+```xml
+<match name="Property" value="thepropertyValue" />
+```
+
+The image to be used can consist of the base image defined in the template element src attribute, but can also have any number of other images added to it as overlays.
+For overlays to be used in a template the corresponding blocks with the images and locations have to be linked to the template in a _overlayblocks_ element using the _link_ element.
+
+The link element:  
+Attributes:  
+1. **block** Mandatory attribute. The case sensitive id you assigned to the block you want to link here.  
+2. **concentate** Optional attribute. This property is used for text blocks which require various properties to be concentated. Defined in this attribute is a string sequence that will be used as the glue for it.  
+```xml
+<link block="overlay1" concentate=" - " />
+```
+
+The text is printed on the image after the overlays are merged into the base image. It uses the same link element as overlays uses but with a sub element name _property_ for getting the right properties printed to the defined locations.
+You can put multiple _property_ elements under a single link element to have them concentated with each other. The default concentate is a single spacebar but if defined on the concentate attribute of the _link_ element it will use that instead.  
+
+The property element:  
+Attributes:  
+1. **name** Mandatory attribute. The case sensitive card property to be printed here.
+```xml
+<property name="Name" />
+```
 
 [Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
