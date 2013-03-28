@@ -14,16 +14,16 @@
 ##3. Capitalize all instances of `true` (to `True`) and `false` (to `False`) inside `definition.xml`
 
 ##4. Make sure all XML tags inside `<game>` go in this order (this is now important!):
-  1. \<scripts>
-  2. \<fonts>
-  3. \<proxygen> (NEW!)
-  4. \<globalvariables>
-  5. \<card>
-  6. \<table>
-  7. \<player>
-  8. \<shared>
-  9. \<deck>
-  10. \<sharedDeck>
+  1. `<scripts>`
+  2. `<fonts>`
+  3. `<proxygen>` (**NEW**)[ProxyGenerator]
+  4. `<globalvariables>`
+  5. `<card>`
+  6. `<table>`
+  7. `<player>`
+  8. `<shared>`
+  9. `<deck>`
+  10. `<sharedDeck>`
 
 ##5. Add new code inside the `<game>` tag
 * (this is where stuff like the game GUID and version number are)
