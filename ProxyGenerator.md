@@ -3,6 +3,9 @@
 
 The proxy generator.
 
+#Table of contents
+1. [Overview](#Overview)
+
 #Overview
 
 This is an option that can be used for definitions to generator mock cards with actual card data.
