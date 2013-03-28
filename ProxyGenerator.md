@@ -1,4 +1,54 @@
-Work in progress!
+**Documentation is in the process of being written.**
+**So not complete yet.**
+
+The proxy generator.
+
+This is an option that can be used for definitions to generator mock cards with actual card data.
+I will try and explain how it is used.
+
+Starting with the basic xml layout and then explaining the different tags in detail.
+
+The basic framework:
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<templates>
+  <blocks>
+    <block type="" id="" src=""> <!-- a block that will be linked in the templates -->
+      <!-- various options for a block are placed here -->
+    </block>
+  </blocks>
+  <template src="" default="True">
+    <matches>
+      <match name="property" value="" /><!-- match a template to a specified property and value-->
+    </matches>
+    <overlayblocks>
+      <link block="" /><!-- the blocks for overlays are linked here like this -->
+    </overlayblocks>
+    <textblocks>
+      <link block="" concentate=""><!-- the blocks for text are linked here like this -->
+        <property name=""  /><!-- The property defined on a card to be placed here -->
+      </link>
+    </textblocks>
+  </template>
+</templates>
+```
+
+Template are made up of various blocks which can then be linked in any number of templates.
+For example you can have a default location of the card name. You define it once and then link it in the template you want to use.
+
+Currently <block> elements have a few attributes of which most are mandatory and some are optional depending on the type of block defined.  
+Attributes:  
+1. **type** Mandatory attribute. This defines what sort of block it is. Can only be set to _overlay_ or _text_. Overlay blocks are used for constructing an image made of various parts. And the text blocks are used to define where on the image you want text to appear.  
+2. **id** Mandatory attribute. This is the id to be used for linking it in various templates. Has be be a unique id not used in any other blocks.  
+3. **src** Optional attribute. This is only used if type is set to overlay. It should contain a relative path to the image file you want to use in constructing the card.  
+
+<block> elements can have various sub elements defining where they should be placed and for text blocks you can also define the text color, a rectangle to be used with word wrap and a border to be drawn around the text in a different color to improve readability.  
+
+The elements are:  
+1. **location** Mandatory element. Where the block should be placed.  
+2. **text** Optional element. What color the text should be and what font size.  
+3. **border** Optional element. Draw a border around the text with a specified color and thickness.   
+4. **wordwrap** Optional element. Define a rectangle of a specified height and width to apply word wrapping in.  
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
