@@ -8,6 +8,8 @@
 ##2. Change the RELS id links inside definition.xml
 * Wherever you had a file/image linked through your **_rels** document (counters, card backs, python scripts, etc), replace the _rels ID with the _filepath of the file_.
 * I.E. \<script src="r02" />   becomes   \<script src="scripts/actions.py" />
+* It's important to note that you cannot start the path with a `/`.
+* Incorrect Example \<script src="/scripts/actions.py" />
 
 ##3. Capitalize all instances of **"true"** (to **"True"**) and **"false"** (to **"False"**) inside definition.xml
 
