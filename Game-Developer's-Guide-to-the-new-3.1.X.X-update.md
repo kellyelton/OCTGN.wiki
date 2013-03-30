@@ -1,4 +1,3 @@
-(Work in Progress)
 ##1. Change your Game Definition folder structure
 * Rename your main xml file to `definition.xml` (you cannot give it a specialized name anymore)
 * Delete `[content_types]` as it is removed from OCTGN.
