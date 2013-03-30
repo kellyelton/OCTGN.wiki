@@ -17,13 +17,14 @@
   1. `<scripts>`
   2. `<fonts>`
   3. `<proxygen>` [**NEW!** (click here for documentation)](ProxyGenerator)
-  4. `<globalvariables>`
-  5. `<card>`
-  6. `<table>`
-  7. `<player>`
-  8. `<shared>`
-  9. `<deck>`
-  10. `<sharedDeck>`
+  4. `<documents>`
+  5. `<globalvariables>`
+  6. `<card>`
+  7. `<table>`
+  8. `<player>`
+  9. `<shared>`
+  10. `<deck>`
+  11. `<sharedDeck>`
 
 ##5. Add new code inside the `<game>` tag
 * (this is where stuff like the game GUID and version number are)
