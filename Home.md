@@ -17,6 +17,7 @@ This place is mainly community-driven, so please contribute everything you know!
 
 # Creating game modules
 
+* [[Game Developer's Guide to the new 3.1.X.X update]]
 * [[Scripting in Python]] ([[Octgn python api reference]])
 * [[Game definition]] ([[o8g]])
 * [[Set definition]]
