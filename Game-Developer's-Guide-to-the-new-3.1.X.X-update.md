@@ -36,16 +36,19 @@
 * `iconurl=""` -- the full URL of a hosted picture to display as an icon for this game
 
 ##6. All set XMLs go into Game Definition
-* Each set xml file will be stored in `/Sets/set-guid/set.xml`   (note the capitalized 'Sets' folder)
+* Each set xml file will be stored in `/Sets/Set Name/set.xml`   (note the capitalized 'Sets' folder)
 * All sets must be renamed `set.xml` in these new folders.
-* Each set will have its own folder, named by its GUID (with dashes)
+* Each set will have its own folder(the name is arbitrary)
+* A `/Sets/Set Name/` folder can only contain two folders, `Cards` and `Markers`
+* The `Cards` directory can contain only card images(and no sub folders), and their name has to be `CardId(withDashes).png(or whatver kind of image it is)`
+* The `Markers` directory can contain only marker images(and no sub folders), and their name has to be `MarkerId(withDashes).png(or whatver kind of image it is)`
+* Please note that with the old version of octgn a `CardId` started with a `C` and had no dashes. In the current version the `C` must be removed, and the dashes must be added.
+* Please note that with the old version of octgn a `MarkerId` started with a `M` and had no dashes. In the current version the `M` must be removed, and the dashes must be added.
 
 ##7. All card images will have their own `.O8C` file
-* Card images MUST BE renamed to their GUID.  (A tool will be made available soon which will automatically rename the cards for you)
-* Each card image will be stored in `/Sets/set-guid/Cards/card-guid.jpg`   (note the capitalized 'Sets' and 'Cards' folder, other image filetypes also supported)
-* More details on constructing this .O8C filetype will be made available soon.
-
-NOTE!!! Card images can also be stored into the game definition using the above-mentioned folder structure. This is handy for game-required resources such as tokens and markers/counters, but is NOT RECOMMENDED for storing card images from sets!
+* Card images MUST BE renamed to their GUID. 
+* Each card image will be stored in `GameId/Sets/set-guid/(Cards|Markers)/cardormarkerid.jpg`   (note the capitalized `Sets` and `Cards`|`Markers` folder, other image filetypes also supported)
+* An [[o8c]] file can only contain set images for 1 game. The root of your [[o8c]] can only contain 1 folder, and that's a folder with the name of `GameId`.
 
 ##8. Set up Proxy Generator
 * this will generate proxy versions of cards as substitutes for actual card images, if the actual card image is not installed.
