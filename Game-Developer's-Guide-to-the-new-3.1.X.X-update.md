@@ -35,6 +35,7 @@
 * `iconurl=""` -- the full URL of a hosted picture to display as an icon for this game
 
 ##6. All set XMLs go into Game Definition
+The recommended route for doing this is by using the [O8build](o8build) tool.  It can also be done manually by following these instructions:
 * Each set xml file will be stored in `/Sets/Set Name/set.xml`   (note the capitalized 'Sets' folder)
 * All sets must be renamed `set.xml` in these new folders.
 * Each set will have its own folder(the name is arbitrary)
@@ -45,9 +46,9 @@
 * Please note that with the old version of octgn a `MarkerId` started with a `M` and had no dashes. In the current version the `M` must be removed, and the dashes must be added.
 
 ##7. All card images will have their own `.O8C` file
-* Card images MUST BE renamed to their GUID. 
-* Each card image will be stored in `GameId/Sets/set-guid/(Cards|Markers)/cardormarkerid.jpg`   (note the capitalized `Sets` and `Cards`|`Markers` folder, other image filetypes also supported)
-* An [[o8c]] file can only contain set images for 1 game. The root of your [[o8c]] can only contain 1 folder, and that's a folder with the name of `GameId`.
+* Card images MUST BE renamed to their GUID. The easiest method is through the [O8build](o8build) tool, but can also be done manually.
+* Each card image will be stored in `{Game-guid}/Sets/{set-guid}/Cards/{card-guid}.jpg` and marker images are stored in `{Game-guid}/Sets/{set-guid}/Markers/{marker-guid}.jpg` (note the capitalized `Sets` and `Cards`|`Markers` folder, other image filetypes also supported)
+* An [[o8c]] file can only contain set images for 1 game. The root of your [[o8c]] can only contain 1 folder, and that's a folder with the name of the game's GUID.
 
 ##8. Set up Proxy Generator
 * this will generate proxy versions of cards as substitutes for actual card images, if the actual card image is not installed.
