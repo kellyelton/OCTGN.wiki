@@ -30,7 +30,7 @@
 * (this is where stuff like the game GUID and version number are)
 * `tags=""` -- a short tag to help locate your game, usually an acronym if available
 * `description=""` -- give a description for your game
-* `setsurl=""` -- the full URL of a website to find more info or help for sets in this game
+* `setsurl=""` -- the full URL of a website to find more info or help for card packages for this game
 * `gameurl=""` -- the full URL of a website to find more info or help for this game
 * `authors=""` -- a place to put the name of the person (or people) who helped code this game
 * `iconurl=""` -- the full URL of a hosted picture to display as an icon for this game
