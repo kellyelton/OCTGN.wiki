@@ -30,31 +30,18 @@ Further folders to structure the contents are required to add more files to your
      + scripts
      . + actions.py
 
-# Game Rules & Help [Current implementation depreciated, please stay tuned for appropriate usage]
+# Game Rules & Help (aka Documents)
 
 The Game Definition can define a plain text document to serve as the "Game Rules" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.  To include a link to the Game Rules document in a game definition, you must add the following lines:
 
-Under [Content_Types].xml :
+Under definition.xml :
 
 ```xml
-    <Default Extension="txt" ContentType="text/plain" /> 
+    <documents>
+        <document name="document name" icon="icon/mypic.jpg" src="documents/thedoc.txt" />
+        <document name="document name2" icon="icon/mypic2.jpg" src="documents/thedoc2.txt" />
+    </documents> 
 ```
-
-Under _rels/.rels :
-
-```xml
-    <Relationship Target="/rules.txt" Id="rul" Type="http://schemas.octgn.org/game/rules" /> 
-```
-
-To add a window for Game Help (keyboard shortcuts, faq's, etc.):
-
-```xml
-    <Relationship Target="/help.txt" Id="hlp" Type="http://schemas.octgn.org/game/rules" /> 
-```
-
-NOTE: The only change for adding a help document is the "Id" & "Target".
-
-NOTE: The target text document can be any filename, just make sure it matches the name of the text file!
 
 # Custom Fonts
 
