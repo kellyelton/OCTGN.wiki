@@ -13,8 +13,7 @@ The o8g files must contain the following files and folders. File names (and pres
 
 Sets are required to be defined inside of the game definition folder, as [[o8s]]'s don't exist anymore.
 
-Further folders to structure the contents are required to add more files to your game. The only file allowed in the root of an o8g is `definition.xml`. Often module creators define additional folders like "groups", "counters" and "cards" to hold the respective images. The contents of a "Blue Moon" game module might look like this:
-
+Further folders to structure the contents are required to add more files to your game. The only file allowed in the root of an o8g is `definition.xml` (see [definition.xml](definition.xml)). Often module creators define additional folders like "groups", "counters" and "cards" to hold the respective images. The contents of a "Blue Moon" game module might look like this:
 
      + definition.xml
      + cards
@@ -37,31 +36,8 @@ Further folders to structure the contents are required to add more files to your
      | + My First Set
        | + set.xml
 
-# Game Rules & Help (aka Documents)
 
-The Game Definition can define a plain text document to serve as the "Game Rules" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.  To include a link to the Game Rules document in a game definition, you must add the following lines:
-
-Under definition.xml :
-
-```xml
-    <documents>
-        <document name="document name" icon="icon/mypic.jpg" src="documents/thedoc.txt" />
-        <document name="document name2" icon="icon/mypic2.jpg" src="documents/thedoc2.txt" />
-    </documents> 
-```
-
-# Custom Fonts
-
-You can add up to two custom fonts to include with your game definition. One font affects the context menu (right click menu) the other will affect the chat window. To do this include 1 or 2 fonts into the root of the definition directory. Both fonts need to be TrueType (file extension is .ttf). Both fonts can be named anything you want. Preferably they should keep the original filename. In order for the game to see these fonts you must do the following.
-
-Add these lines to the `definition.xml` file:
-
-```xml
-  <fonts>
-    <font src="/fonts/Western-Regular.ttf" size="11" target="context" />
-    <font src="/fonts/Western-Regular.ttf" size="11" target="chat" />
-  </fonts>
-```
+## --EXTRA STUFF TO BE MOVED--
 
 # Custom Properties
 
