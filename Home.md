@@ -17,7 +17,6 @@ This place is mainly community-driven, so please contribute everything you know!
 
 # OCTGN Modules Info
 
-* [[O8build]] (Tool for building [[o8g]]'s and game packages)
 * [[Game definition]] ([[o8g]])
  * [[definition.xml]]
  * [[Scripting in Python]] ([[Octgn python api reference]])
@@ -28,6 +27,8 @@ This place is mainly community-driven, so please contribute everything you know!
 
 Developing 
 * [[Game Developer's Guide to the new 3.1.X.X update]]
+* [[O8build]] (Tool for building [[o8g]]'s and game packages)
+
 # Software using OCTGN data
 If you code in .NET, you can access OCTGN data using its own assembly.
 
