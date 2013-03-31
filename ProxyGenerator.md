@@ -1,5 +1,5 @@
-**Documentation is in the process of being written.**
-**So not complete yet.**
+**Documentation is in the process of being streamlined.**
+**Should be complete.**
 
 The proxy generator.
 
