@@ -15,16 +15,18 @@ This place is mainly community-driven, so please contribute everything you know!
 * Licensing: [[License]]
 * View [[ChangeLog]] of OCTGN's update history
 
-# Creating game modules
+# OCTGN Modules Info
 
-* [[Game Developer's Guide to the new 3.1.X.X update]]
-* [[Scripting in Python]] ([[Octgn python api reference]])
 * [[Game definition]] ([[o8g]])
-* [[Set definition]]
+ * [[definition.xml]]
+ * [[Scripting in Python]] ([[Octgn python api reference]])
 * [[Card package]] ([[o8c]])
 * [[Deck file format]] ([[o8d]])
-* [[Patch file format]] ([[o8p]])
+* [[Set definition]] (retired as of version 3.1.x.x)
+* [[Patch file format]] ([[o8p]]) (retired as of version 3.1.x.x)
 
+Developing 
+* [[Game Developer's Guide to the new 3.1.X.X update]]
 # Software using OCTGN data
 If you code in .NET, you can access OCTGN data using its own assembly.
 
