@@ -36,10 +36,10 @@
 
 ##6. All set XMLs go into Game Definition
 The recommended route for doing this is by using the [O8build](o8build) tool.  It can also be done manually by following these instructions:
-* Each set xml file will be stored in `/Sets/Set Name/set.xml`   (note the capitalized 'Sets' folder)
-* All sets must be renamed `set.xml` in these new folders.
+* Each set xml file will be stored in `/Sets/{set-name}/set.xml`   (note the capitalized 'Sets' folder)
+* All sets must be renamed to `set.xml` in these new folders.
 * Each set will have its own folder(the name is arbitrary)
-* A `/Sets/Set Name/` folder can only contain two folders, `Cards` and `Markers`
+* A `/Sets/{set-name}/` folder can only contain two folders, `Cards` and `Markers`
 * The `Cards` directory can contain only card images(and no sub folders), and their name has to be `CardId(withDashes).png(or whatver kind of image it is)`
 * The `Markers` directory can contain only marker images(and no sub folders), and their name has to be `MarkerId(withDashes).png(or whatver kind of image it is)`
 * Please note that with the old version of octgn a `CardId` started with a `C` and had no dashes. In the current version the `C` must be removed, and the dashes must be added.
