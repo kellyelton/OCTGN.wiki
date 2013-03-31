@@ -17,6 +17,7 @@ This place is mainly community-driven, so please contribute everything you know!
 
 # OCTGN Modules Info
 
+* [[O8build]] (Tool for building ([[o8g]])'s and game packages)
 * [[Game definition]] ([[o8g]])
  * [[definition.xml]]
  * [[Scripting in Python]] ([[Octgn python api reference]])
