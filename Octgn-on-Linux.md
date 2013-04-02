@@ -29,4 +29,4 @@ And at this point you should be up and running after a restart of octgn to save 
 
 ## Notes  
 At the moment only games hosted from the server work.  
-You might have to install a file called gacutil.exe its config file to the winetricks cache to get .net to work property. I will include this link at a later point.(But google is your friend here).  
+You might have to install a file called gacutil.exe and its config file to the winetricks cache to get .net to work property. I will include this link at a later point.(But google is your friend here).  
