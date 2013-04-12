@@ -127,10 +127,6 @@ Attributes:
 ```xml
 <match name="Property" value="thepropertyValue" />
 ```
-Linebreak character:  
-```xml
-&#10;
-```
 
 The image to be used can consist of the base image defined in the template element src attribute, but can also have any number of other images added to it as overlays.
 For overlays to be used in a template the corresponding blocks with the images and locations have to be linked to the template in a _overlayblocks_ element using the _link_ element.
@@ -152,7 +148,10 @@ Attributes:
 ```xml
 <property name="Name" />
 ```
-
+Linebreak character:  
+```xml
+&#10;
+```
 [Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
 ```xml
