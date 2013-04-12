@@ -150,7 +150,7 @@ Attributes:
 ```
 Linebreak character:  
 ```xml
-&#10;
+&#10; or &#xd;&#xa;
 ```
 [Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
