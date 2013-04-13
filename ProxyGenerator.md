@@ -172,7 +172,7 @@ Basic structure:
 </conditional>
 ```
 
-An if element can have any number of link elements nested in it.  
+An if element can have any number of link elements nested in it.  And you need to define either the value or contains attribute. Only use one or the other at a time.  
 
 The if element:  
 Attributes:  
