@@ -131,13 +131,14 @@ properties: `dict[string,string]` - `{"a":"b","c":"d"}`
 
 operator: `"and","or",None(defaults to "and")`
 
-Shows a dialog so that the user can choose a card type and quantity.
-restriction limits the choice of cards available. 
-Returns a couple (card, quantity) or (None, 0) if the user doesn't choose any card (closes the window).
+Shows a dialog so that the user can choose a card type and quantity.  Cards are pulled from the card database and filtered based on property matches listed in the dictionary.
+After the player selects a card from the dialog, it returns a couple (card, quantity), or (None, 0) if the user doesn't choose any card (i.e. closes the window).
 
-**Example:** Shows only cards where `property1` == `red` and `property2` == `white`
+The `properties` parameter should follow the proper Python syntax for dictionaries.  You may pass a pre-defined dictionary as a variable.  Having multiple keys in the dictionary allows filtering of multiple properties, and the `operator` defines how the properties are filtered (either "And" or "Or" logic).
+
+**Example:** Shows only cards where `Color` == `Red` and `Rank` == `Queen`
 ```python
-      card, quantity = askCard({"property1":"red","property2":"white"},"and")
+      card, quantity = askCard({"Color":"Red","Rank":"Queen"},"and")
       if quantity == 0: return
       table.create(card, x, y, quantity)
 ```
