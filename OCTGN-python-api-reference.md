@@ -125,6 +125,8 @@ Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any 
 
 ## <a name="global_askCard">askCard(properties = {}, operator = None)</a>
 
+_This function is case insensitive_
+
 properties: `dict[string,string]` - `{"a":"b","c":"d"}`
 
 operator: `"and","or",None(defaults to "and")`
