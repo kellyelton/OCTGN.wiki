@@ -74,7 +74,7 @@ The location element:
 Attributes:  
 1. **x** Mandatory attribute. The placement of the block on the _x_ axis.  
 2. **y** Mandatory attribute. The placement of the block on the _y_ axis.  
-3. **rotate** Optional attribute. The amount of degrees to rotate the text.(0-359).  
+3. **rotate** Optional attribute. The amount of degrees to rotate the text.(0-359). Note: The rotate mathematics are a bit wonky so use at own risk.  
 4. **flip** Optional attribute. Flip the text True or False. Defaults to False.  
 ```xml
 <location x="0" y="0" rotate="0" flip="False" />
@@ -83,9 +83,10 @@ Attributes:
 The text element:  
 Attributes:  
 1. **color** Mandatory attribute. The color of the text in a html color format. The # at start of the color code is mandatory.  
-2.  **size** Mandatory attribute. The size of the font in _em_. 
+2. **size** Mandatory attribute. The size of the font in _em_.  
+3. **font** Optional attribute. Relative path to a font file.  
 ```xml
-<text color="#FFFFFF" size="12" />
+<text color="#FFFFFF" size="12" font="relative/path/to/fontfile" />
 ```
 
 The border element:  
@@ -100,8 +101,10 @@ The wordwrap element:
 Attributes:  
 1. **height** Mandatory attribute. The height of the rectangle to word wrap in.  
 2. **width** Mandatory attribute. The width of the rectangle to word wrap in.  
+3. **align** Optional attribute. Horizontal text alignment. Options: near, center, far.  
+4. **valign** Optional attribute. Vertical text alignment. Options: near, center, far.  
 ```xml
-<wordwrap height="150" width="300" />
+<wordwrap height="150" width="300" align="near" valign="near" />
 ```
 
 
