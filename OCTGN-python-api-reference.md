@@ -9,7 +9,7 @@
 <a href="#global_confirm">confirm()</a>|<a href="#player_isActivePlayer">isActivePlayer()</a>||||<a href="#card_isFaceUp">isFaceUp</a>|<a href="#card_select">select()</a>
 <a href="#global_askInteger">askInteger()</a>|<a href="#player_getGlobalVariable">getGlobalVariable()</a>**||||<a href="#card_isAlternateImage">isAlternateImage()</a>**|<a href="#card_target">target()</a>
 <a href="#global_askMarker">askMarker()</a>|<a href="#player_setGlobalVariable">setGlobalVariable()</a>**||||<a href="#card_switchImage">switchImage()</a>**|<a href="#card_targetedBy">targetedBy</a>
-<a href="#global_askCard">askCard()</a>|<a href="#player_setActivePlayer">setActivePlayer()</a>**||||<a href="#card_orientation">orientaion</a>|<a href="#card_width">width()</a>
+<a href="#global_askCard">askCard(properties = {}, operator = None)</a>|<a href="#player_setActivePlayer">setActivePlayer()</a>**||||<a href="#card_orientation">orientaion</a>|<a href="#card_width">width()</a>
 <a href="#global_version">version()</a>**|||||<a href="#card_highlight">highlight</a>|<a href="#card_height">height()</a>
 <a href="#global_gameVersion">gameVersion()</a>**|||||<a href="#card_position">position</a>|
 <a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_switchWithAlternate">switchWithAlternate()</a>**|<a href="#card_sendToBack">sendtoBack()</a>|
@@ -123,10 +123,15 @@ Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any 
       card.markers[marker] += qty
 ```
 
-## <a name="global_askCard">askCard(restriction = None)</a>
+## <a name="global_askCard">askCard(properties = {}, operator = None)</a>
+
+properties: `dict[string,string]` - `{"a":"b","c":"d"}`
+             Key = Property Name
+             Value = Property Value
+operator: `"and","or",None(defaults to "and")`
 
 Shows a dialog so that the user can choose a card type and quantity.
-restriction limits the choice of cards available. Valid syntax is "[property name]", "'string constants'", "numbers", common operators "+, -, *, /, >, >=, <, <=, <>, =" and logic operators "and, or, not".
+restriction limits the choice of cards available. 
 Returns a couple (card, quantity) or (None, 0) if the user doesn't choose any card (closes the window).
 
 ```python
