@@ -155,6 +155,52 @@ Linebreak character:
 ```xml
 &#10; or &#xd;&#xa;
 ```
+  
+  
+**Conditional element**:  
+A conditional element can be used to add link elements to overlays or textblocks based on certain conditions.  
+
+Basic structure:  
+```xml
+<condtional>
+  <if property="propertyname" value="propertyvalue">
+    <link block="block" />
+  </if>
+  <else>
+    <link block="block" />
+  </else>
+</conditional>
+```
+
+An if element can have any number of link elements nested in it.  
+
+The if element:  
+Attributes:  
+1. **property** Mandatory attribute. The name of the property to be used.  
+2. **value** Optional attribute. The value to be matched exactly.  
+3. **contains** Optional attribute. The value to be checked for presence in the property.(partial match)  
+```xml
+<if property="propertyname" value="propertyvalue">
+  <link block="block" />
+</if>
+```
+```xml
+<if property="propertyname" contains="partialvalue">
+  <link block="block" />
+</if>
+```
+The else element is optional and can also contain any number of link elements.  
+  
+The else element:  
+```xml
+<else>
+  <link block="block" />
+</else>
+```
+
+Notes:  
+Conditional elements or its vaious sub elements cannot be nested in each other. Also when conditionals are included in a template in either the overlay or text sections you need to include at least 1 link element outside the conditionals.  
+
 [Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
 ```xml
