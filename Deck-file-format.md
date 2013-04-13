@@ -4,7 +4,11 @@ Each different card in a Deck file is given its own <card> tag.  A `qty` is requ
 
   ` <card qty="1" id="8ad098c1-ffbf-4d12-a141-7f3b6272c4dc">Ace of Spades</card>`
 
-You do not require the `id` value as long as a Card Name is specified.  If `id` is ignored, OCTGN will query the card database for a card that matches the card's name instead.  Likewise, the card name can be ignored if the `id` is provided.
+You do not require the `id` value as long as a Card Name is specified.  If `id` is ignored, OCTGN will query the card database for a card that matches the card's name instead.  Likewise, the card name can be ignored if the `id` is provided.  As examples:
+
+` <card qty="1" id="8ad098c1-ffbf-4d12-a141-7f3b6272c4dc"></card>`
+
+` <card qty="1">Ace of Spades</card>`
 
 An example of a Deck file:
 ```xml
