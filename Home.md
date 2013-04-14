@@ -22,7 +22,7 @@ This place is mainly community-driven, so please contribute everything you know!
  * [[Scripting in Python]] ([[Octgn python api reference]])
 * [[Card package]] ([[o8c]])
 * [[Deck file format]] ([[o8d]])
-* [[Set definition]] (retired as of version 3.1.x.x)
+* [[Set definition]] 
 * [[Patch file format]] ([[o8p]]) (retired as of version 3.1.x.x)
 
 Developing 
