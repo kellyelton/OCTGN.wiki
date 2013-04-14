@@ -24,6 +24,7 @@ This place is mainly community-driven, so please contribute everything you know!
 * [[Deck file format]] ([[o8d]])
 * [[Set definition]] 
 * <del>[[Patch file format]] ([[o8p]])</del> (retired as of version 3.1.x.x)
+* [Proxy Creation](ProxyGenerator)
 
 Developing 
 * [[Game Developer's Guide to the new 3.1.X.X update]]
