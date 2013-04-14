@@ -23,7 +23,7 @@ This place is mainly community-driven, so please contribute everything you know!
 * [[Card package]] ([[o8c]])
 * [[Deck file format]] ([[o8d]])
 * [[Set definition]] 
-* [[Patch file format]] ([[o8p]]) (retired as of version 3.1.x.x)
+* <del>[[Patch file format]] ([[o8p]])</del> (retired as of version 3.1.x.x)
 
 Developing 
 * [[Game Developer's Guide to the new 3.1.X.X update]]
