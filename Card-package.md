@@ -4,19 +4,21 @@ OCTGN games generate cards based on the info defined in [Sets](Set definition). 
 # Folder Structure
 
      + GameId (aka 078eca8b-fdb9-49e3-a572-f2aa42d7535e)
-     | + SetId (aka 6d0d0242-f72b-4d1e-80f4-5bc13f33724d)
-       | + CardId.png (aka a650cf90-6c29-4f14-afc2-e3da0b440a4d)
-       | + CardId.png
-       | + CardId.png
-       | + CardId.png
-       |
-     | + SetId (aka 478f47c7-28aa-4c68-acae-35339bd59060)
-       | + CardId.png
-       | + CardId.png
-       | + CardId.png
-       | + CardId.png
-       |
-
+       | + Sets
+         | + SetId (aka 6d0d0242-f72b-4d1e-80f4-5bc13f33724d)
+           | + Cards
+             | + CardId.png (aka a650cf90-6c29-4f14-afc2-e3da0b440a4d)
+             | + CardId.png
+             | + CardId.png
+             | + CardId.png
+             |
+         | + SetId (aka 6d0d0242-f72b-4d1e-80f4-5bc13f33724d)
+           | + Cards
+             | + CardId.png (aka a650cf90-6c29-4f14-afc2-e3da0b440a4d)
+             | + CardId.png
+             | + CardId.png
+             | + CardId.png
+             |
 #Packaging
 
 In order to distribute this Card Package, you would simply zip up the folder(making sure that if you open the zip file, the folder structure is the same as above) and name it `my name.o8c`.
