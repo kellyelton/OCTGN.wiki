@@ -74,10 +74,11 @@ The location element:
 Attributes:  
 1. **x** Mandatory attribute. The placement of the block on the _x_ axis.  
 2. **y** Mandatory attribute. The placement of the block on the _y_ axis.  
-3. **rotate** Optional attribute. The amount of degrees to rotate the text.(0-359) Note: does not work with wordwrap.    
-4. **flip** Optional attribute. Flip the text True or False. Defaults to False.  
+3. **rotate** Optional attribute. The amount of degrees to rotate the text.(0-359) Note: does not work with wordwrap.  
+4. **altrotate** Optional attribute. Use an alternate rotate algorithm True or False. Defaults to False.  
+5. **flip** Optional attribute. Flip the text True or False. Defaults to False.  
 ```xml
-<location x="0" y="0" rotate="0" flip="False" />
+<location x="0" y="0" rotate="0" altrotate="False" flip="False" />
 ```
 
 The text element:  
