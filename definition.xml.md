@@ -40,7 +40,7 @@ Scripts are referenced inside a scripts tag, which contains a collection of scri
 A relationship to a Python script should have the http://schemas.octgn.org/script type. Here's an example of a correct relationship:
 
 ```XML
-<Relationship Target="/scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
+<Relationship Target="scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
 ```
 
 ##  2. <a name="fonts">`<fonts>`</a>
