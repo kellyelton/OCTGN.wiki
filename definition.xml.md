@@ -48,8 +48,8 @@ You can add up to two custom fonts to include with your game definition. One fon
 
 ```xml
   <fonts>
-    <font src="/fonts/Western-Regular.ttf" size="11" target="context" />
-    <font src="/fonts/Western-Regular.ttf" size="11" target="chat" />
+    <font src="fonts/Western-Regular.ttf" size="11" target="context" />
+    <font src="fonts/Western-Regular.ttf" size="11" target="chat" />
   </fonts>
 ```
 
