@@ -25,4 +25,4 @@ In order to distribute this Card Package, you would simply zip up the folder(mak
 
 #Installing card packs
 
-This feature is currently being worked on.
+In the Games Manager page, there will be a button for installing card packages.  Click it, navigate to the location of your card package, load it, then wait for the images to install (could take a while, get a coffee)
