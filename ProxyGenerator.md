@@ -74,7 +74,7 @@ The location element:
 Attributes:  
 1. **x** Mandatory attribute. The placement of the block on the _x_ axis.  
 2. **y** Mandatory attribute. The placement of the block on the _y_ axis.  
-3. **rotate** Optional attribute. The amount of degrees to rotate the text.(0-359). Note: The rotate mathematics are a bit wonky so use at own risk.  
+3. **rotate** Optional attribute. The amount of degrees to rotate the text.(0-359).  
 4. **flip** Optional attribute. Flip the text True or False. Defaults to False.  
 ```xml
 <location x="0" y="0" rotate="0" flip="False" />
