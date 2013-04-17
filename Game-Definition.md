@@ -8,7 +8,6 @@ The o8g files must contain the following files and folders. File names (and pres
      + Sets (Any sets you want to include in your game. It is best to include them all, as there is no built in way to install a set by itself.)
      | + SetName (aka My First Set)
        | + set.xml (Only file allowed in this folder)
-       | + Cards (optional, but can contain card images)
        | + Markers (optional, but can contain marker images) 
 
 Sets are required to be defined inside of the game definition folder, as [[o8s]]'s don't exist anymore.
