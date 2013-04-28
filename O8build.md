@@ -6,7 +6,7 @@ o8build accepts the following parameters:
 * -d={target-path} -- builds a .o8g and a .nupkg file from the files in the target path
 * -c -d={target-path} -- converts all .o8s files at the target path, generating a folder for all the set xmls (to be included in the game def), and extracting all renamed images to another folder.
 * -v -d={target-path} -- verifies the files in the target path as a valid game definition structure, but does not build it.
-* -i -- Builds and copies your game package into the local feed of OCTGN
+* -i -- Builds and copies your game package into the local feed of OCTGN.  This command must be executed from within the folder that contains your definition.xml.
 
 ## O8BUILD COMMAND LINE FOR DUMMIES
 If you're not comfortable with using the command line, here's a simple method to avoid using it:
@@ -17,3 +17,4 @@ If you're not comfortable with using the command line, here's a simple method to
 * in the "target" box, add the parameters you want to use.
 For example, if you want to run the convert, add ` -c -d=c:\users\myname\gamefolder\` (or wherever you put your game files)
 * move the shortcut to wherever you feel easiest to access
+* if you want to run the -i parameter with this method, you can set the "Start in" field to wherever your game files reside.
