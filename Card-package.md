@@ -29,6 +29,6 @@ In the Games Manager page, there will be a button for installing card packages. 
 
 #Alternate Images
 
-Some cards may have alternate forms, which have been defined in the [[set definition]].  To include images for alternate forms, you must add 'type' to the end of the GUID in the filename.
+Some cards may have alternate forms, which have been defined in the [[set definition#card-alternates]].  To include images for alternate forms, you must add 'type' to the end of the GUID in the filename.
 
 For example, if your card's name is 6b50a1da-3234-4008-9735-54c0067be855.jpg, and it has an alternate form with type="backside", then the filename for the alternate's image would be 6b50a1da-3234-4008-9735-54c0067be855.backside.jpg .
