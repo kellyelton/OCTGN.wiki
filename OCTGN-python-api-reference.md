@@ -7,13 +7,13 @@
 <a href="#global_webRead">webRead()</a>**|<a href="#player_piles">piles</a>||||<a href="#card_controller">controller</a>|<a href="#card_moveToBottom">moveToBottom()</a>
 <a href="#global_openUrl">openUrl()</a>**|<a href="#player_hasInvertedTable">hasInvertedTable()</a>**||||<a href="#card_group">group</a>|<a href="#card_moveToTable">moveToTable</a>
 <a href="#global_confirm">confirm()</a>|<a href="#player_isActivePlayer">isActivePlayer()</a>||||<a href="#card_isFaceUp">isFaceUp</a>|<a href="#card_select">select()</a>
-<a href="#global_askInteger">askInteger()</a>|<a href="#player_getGlobalVariable">getGlobalVariable()</a>**||||<a href="#card_isAlternateImage">isAlternateImage()</a>**|<a href="#card_target">target()</a>
-<a href="#global_askMarker">askMarker()</a>|<a href="#player_setGlobalVariable">setGlobalVariable()</a>**||||<a href="#card_switchImage">switchImage()</a>**|<a href="#card_targetedBy">targetedBy</a>
-<a href="#global_askCard">askCard()</a>|<a href="#player_setActivePlayer">setActivePlayer()</a>**||||<a href="#card_orientation">orientaion</a>|<a href="#card_width">width()</a>
+<a href="#global_askInteger">askInteger()</a>|<a href="#player_getGlobalVariable">getGlobalVariable()</a>**||||<a href="#card_alternate">alternate()</a> **3.1 NEW!**|<a href="#card_target">target()</a>
+<a href="#global_askMarker">askMarker()</a>|<a href="#player_setGlobalVariable">setGlobalVariable()</a>**||||<a href="#card_alternates">alternates()</a> **3.1 NEW!**|<a href="#card_targetedBy">targetedBy</a>
+<a href="#global_askCard">askCard()</a>|<a href="#player_setActivePlayer">setActivePlayer()</a>**||||<a href="#card_switchTo">switchTo()</a> **3.1 NEW!**|<a href="#card_width">width()</a>
 <a href="#global_version">version()</a>**|||||<a href="#card_highlight">highlight</a>|<a href="#card_height">height()</a>
 <a href="#global_gameVersion">gameVersion()</a>**|||||<a href="#card_position">position</a>|
-<a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_switchWithAlternate">switchWithAlternate()</a>**|<a href="#card_sendToBack">sendtoBack()</a>|
-<a href="#global_setGlobalVariable">setGlobalVariable()</a>**|||||<a href="#card_isAlternate">isAlternate()</a>**|<a href="#card_sendToFront">sendToFront()</a>|
+<a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_orientation">orientaion</a>|<a href="#card_sendToBack">sendtoBack()</a>|
+<a href="#global_setGlobalVariable">setGlobalVariable()</a>**||||||<a href="#card_sendToFront">sendToFront()</a>|
 <a href="#global_turnNumber">turnNumber()**</a>**|||||<a href="#card_setController">setController()**</a>**|<a href="#card_peek">peek()</a>**|
 ** denotes new in Octgn 3
 
@@ -362,17 +362,23 @@ Note: use moveTo() or moveToTable to change group.
 True if the card is face up, False otherwise.
 card.isFaceUp = not card.isFaceUp # Toggle the card face up / down
 
-## <a name="card_isAlternateImage">isAlternateImage()</a>
-*New in Octgn 3*
+## <a name="card_alternate">alternate()</a>
+*New in Octgn 3.1*
 
-Returns true if the alternate image is being displayed.
+If the card is in one of its Alternate forms, this will return the 'type' string of the alternate.
 
-## <a name="card_switchImage">switchImage()</a>
-*New in Octgn 3*
+If the card is in its Original (default) form, this will return '' instead.
 
-Swaps between the normal and alternate images of the card.
+## <a name="card_alternates">alternates()</a>
+*New in Octgn 3.1*
 
-NOTE: isAlternateImage() and switchImage() checks the set definition for an alternate image. For example, if "cardA.jpg" is the filename for the card, its alternate image must be indicated by the filename "cardA.b.jpg". 
+Returns a list of all Alternate forms of a card, identified by their 'type' strings.
+
+## <a name="card_switchTo">switchTo(type)</a>
+*New in Octgn 3.1*
+
+Swaps the card to its alternate form 'type', if one exists.
+If type is empty, it will revert to its original form.
 
 ## <a name="card_peek">peek()</a>
 *New in Octgn 3*
@@ -492,11 +498,3 @@ Static method; returns the card width as defined by the game.
 ## <a name="card_height">height()</a>
 
 Static method; returns the card height as defined by the game.
-
-## <a name="card_switchWithAlternate">switchWithAlternate()</a>
-
-This will switch a card with some predefined alternate version. Please see the [SwitchWithAlternate README](https://github.com/MagnusVortex/Standard-Playing-Cards---OCTGN/blob/Alternate/SwitchWithAlternate_README.txt) for more details.
-
-## <a name="card_isAlternate">isAlternate()</a>
-
-This will return false, unless a card has been through one or more switchWithAlternate() calls, and is not currently the original version. Please see the [SwitchWithAlternate README] (https://github.com/MagnusVortex/Standard-Playing-Cards---OCTGN/blob/Alternate/SwitchWithAlternate_README.txt) for more details.
