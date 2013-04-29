@@ -52,7 +52,7 @@ The recommended route for doing this is by using the [O8build](o8build) tool.  I
 
 ##8. All card images will have their own `.O8C` file
 * Card images MUST BE renamed to their GUID. The easiest method is through the [O8build](o8build) tool, but can also be done manually.
-* Each card image will be stored in `{Game-guid}/Sets/{set-guid}/Cards/{card-guid}.jpg` and marker images are stored in `{Game-guid}/Sets/{set-guid}/Markers/{marker-guid}.jpg` (note the capitalized `Sets` and `Cards`|`Markers` folder, other image filetypes also supported)
+* Each card image will be stored in `{Game-guid}/Sets/{set-guid}/Cards/{card-guid}.jpg` (note the capitalized `Sets` and `Cards` folder, other image filetypes also supported)
 * An [[o8c]] file can only contain set images for 1 game. The root of your [[o8c]] can only contain 1 folder, and that's a folder with the name of the game's GUID.
 
 ##9. Set up Proxy Generator
