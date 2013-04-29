@@ -45,3 +45,33 @@ Inside of a `cards` list are `card`'s. These are the attributes for a `card`(all
 Inside of a `card` element, you can have `property`'s. Here are the required attributes for a `property`
 * `name` - Name of the property. Must have already been defined in the [Game Definition](Game Definition)
 * `value` - Value of the property. Can be almost anything you like.
+
+# Card Alternates
+
+Any `card` can have alternate property sets(include name) defined in the set xml.
+
+Here is an example
+
+```xml
+  <cards>
+    <card id="50d634aa-9aed-4583-81d6-c3097c090271" name="jim">
+        <property name="fruit" value="banana"/>
+        <property name="stamina" value="1"/>
+    </card>
+    <card id="92abea24-1caa-49ee-bfbf-f696d64b20d3" name="joe">
+        <property name="fruit" value="pear"/>
+        <property name="stamina" value="12"/>
+        <alternate name="joe apple" type="altfruit1">
+            <property name="fruit" value="apple"/>
+        </alternate>
+        <alternate name="joe orange" type="altfruit2">
+            <property name="fruit" value="orange"/>
+            <property name="stamina" value="15"/>
+        </alternate>
+    </card>
+  <cards>
+```
+
+So in this example card `jim` has a `fruit=banana` and `stamina=1`. He has no alternative, he's just stuck with that fruit.
+
+`joe` on the other hand, has some options. His default values are `fruit=pear` and `stamina=12`. If he were to switch to type `altfruit1`, his name would change to `joe apple`, and his properties would be `fruit=apple` and `stamina=12`. If he then changed to `altfruit2` his name would be `joe orange` and his properties would be `fruit=orange` and `stamina=15`.
