@@ -74,4 +74,8 @@ Here is an example
 
 So in this example card `jim` has a `fruit=banana` and `stamina=1`. He has no alternative, he's just stuck with that fruit.
 
-`joe` on the other hand, has some options. His default values are `fruit=pear` and `stamina=12`. If he were to switch to type `altfruit1`, his name would change to `joe apple`, and his properties would be `fruit=apple` and `stamina=12`. If he then changed to `altfruit2` his name would be `joe orange` and his properties would be `fruit=orange` and `stamina=15`.
+`joe` on the other hand, has some options. His default values are `fruit=pear` and `stamina=12`. 
+
+If he were to switch to type `altfruit1`, his name would change to `joe apple`, and his properties would be `fruit=apple` and `stamina=12`. 
+
+If he then changed to `altfruit2` his name would be `joe orange` and his properties would be `fruit=orange` and `stamina=15`.
