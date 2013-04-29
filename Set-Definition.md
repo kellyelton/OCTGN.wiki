@@ -53,7 +53,7 @@ Inside of a `card` element, you can have `property`'s. Here are the required att
 Any `card` can have alternate property sets(include name) defined in the set xml.
 
 * `name`(required) - Name of the alternate. It can be the same as the original name of the card.
-* `type`(required) - Type of alternate, kind of like a `class` in css. Used in python to identify and switch between alternates for a card. You can't have two of the same type name on the same card, but you can have multiple cards with the same type names.
+* `type`(required) - Type of alternate, kind of like a `class` in css. Used in python to identify and switch between alternates for a card. You can't have two of the same type name on the same card, but you can have multiple cards with the same type names.  Only numbers and letters are allowed characters to name `Type`.
 
 Here is an example
 
