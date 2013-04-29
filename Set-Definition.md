@@ -4,7 +4,8 @@ Set Definitions are simply xml files that define cards in a specific set of a ga
 
      + set.xml (Must be named exactly this)
      + cards (Not required. You may include card images in a set, but it is prefered to use [Card Packages](Card package) so your definition isn't to large to download)
-     | + cardGuid.png (Unique GUID of a card.
+     | + cardGuid.png (Unique GUID of a card.)
+     | + cardGuid.altType.png (Unique GUID of the same card, with the image for its 'altType' alternate form corresponding to that alternate's 'type' tag.)
      |
      + markers (If any markers come with your set, you could put them here)
 
@@ -15,7 +16,8 @@ We will refer to this package as `SetPackage1`. Once you are complete with `SetP
      | + `SetPackage1` Guid (aka 8384b250-da8b-43cb-aa60-9605a3cc18f8)
        | + set.xml
        | + cards
-         | + cardGuid.png (Unique GUID of a card.
+         | + cardGuid.png (Unique GUID of a card.)
+         | + cardGuid.altType.png (Unique GUID of a card.)
        | + markers (If any markers come with your set, you could put them here)
 
 # set.xml
