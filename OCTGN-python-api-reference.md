@@ -13,10 +13,9 @@
 <a href="#global_version">version()</a>**|||||<a href="#card_highlight">highlight</a>|<a href="#card_height">height()</a>
 <a href="#global_gameVersion">gameVersion()</a>**|||||<a href="#card_position">position</a>|
 <a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_orientation">orientaion</a>|<a href="#card_sendToBack">sendtoBack()</a>|
-<a href="#global_setGlobalVariable">setGlobalVariable()</a>**||||||<a href="#card_sendToFront">sendToFront()</a>|
+<a href="#global_setGlobalVariable">setGlobalVariable()</a>**|||||<a href="#card_arrow">arrow() **</a>|<a href="#card_sendToFront">sendToFront()</a>|
 <a href="#global_turnNumber">turnNumber()**</a>**|||||<a href="#card_setController">setController()**</a>**|<a href="#card_peek">peek()</a>**|
 ** denotes new in Octgn 3
-
 
 # Important Guidelines
 
@@ -465,6 +464,12 @@ If index is None the card is moved to the top of piles, and to the end of hands.
 ## <a name="card_moveToBottom">moveToBottom(pile)</a>
 
 Move the card to the bottom of pile.
+
+## <a name="card_arrow">arrow(targetCard, active = True)
+
+draws an arrow from `card`, pointing to `targetCard`.  `active` defaults to `True`
+
+Will remove an arrow pointing from `card` to `targetCard` if `active` is set to `False`.  Note that this won't remove arrows pointing to OTHER cards.
 
 ## <a name="card_moveToTable">moveToTable(x, y, faceDown = False)</a>
 
