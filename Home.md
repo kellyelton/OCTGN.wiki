@@ -21,6 +21,7 @@ This place is mainly community-driven, so please contribute everything you know!
  * [[definition.xml]]
  * [[Scripting in Python]] ([[Octgn python api reference]])
 * [[Card package]] ([[o8c]])
+ * [[o8c Convertion Guide]] (How to convert your .o8s sets into .o8c files)
 * [[Deck file format]] ([[o8d]])
 * [[Set definition]] 
 * <del>[[Patch file format]] ([[o8p]])</del> (retired as of version 3.1.x.x)
