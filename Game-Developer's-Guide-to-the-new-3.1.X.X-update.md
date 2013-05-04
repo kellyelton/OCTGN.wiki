@@ -54,6 +54,7 @@ The recommended route for doing this is by using the [O8build](o8build) tool.  I
 * Card images MUST BE renamed to their GUID. The easiest method is through the [O8build](o8build) tool, but can also be done manually.
 * Each card image will be stored in `{Game-guid}/Sets/{set-guid}/Cards/{card-guid}.jpg` (note the capitalized `Sets` and `Cards` folder, other image filetypes also supported)
 * An [[o8c]] file can only contain set images for 1 game. The root of your [[o8c]] can only contain 1 folder, and that's a folder with the name of the game's GUID.
+* See [[o8c conversion guide]] for a detailed conversion guide.
 
 ##9. Set up Proxy Generator
 * this will generate proxy versions of cards as substitutes for actual card images, if the actual card image is not installed.
