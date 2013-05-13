@@ -222,110 +222,110 @@ Conditional elements or its vaious sub elements cannot be nested in each other. 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <templates>
-  <blocks>
-    <block type="overlay" id="colorlesstextbox" src="proxy/textbox/colorless.png">
-		<location x="0" y="0" />
-    </block>
-	<block type="overlay" id="colorlesstypeline" src="proxy/typeline/colorless.png">
-		<location x="0" y="0" />
-	</block>
-	<block type="overlay" id="colorlesspt" src="proxy/pt/colorless.png">
-		<location x="300" y="500" />
-	</block>
-	<block type="overlay" id="redtextbox" src="proxy/textbox/red.png">
-		<location x="0" y="0" />
-    </block>
-	<block type="overlay" id="redtypeline" src="proxy/typeline/red.png">
-		<location x="0" y="0" />
-	</block>
-	<block type="overlay" id="redpt" src="proxy/pt/red.png">
-		<location x="300" y="500" />
-	</block>
-    <block type="text" id="title">
-      <location x="40" y="34" />
-	  <text color="#000000" size="15" />
-	  <border color="#FFFFFF" size="2" />
-    </block>
-	<block type="text" id="cost">
-      <location x="295" y="34" />
-	  <text color="#000000" size="15" />
-	  <border color="#FFFFFF" size="2" />
-    </block>
-	<block type="text" id="cardtype">
-		<location x="40" y="300" />
-		<text color="#000000" size="15" />
-		<border color="#FFFFFF" size="2" />
-    </block>
-	<block type="text" id="text">
-      <location x="40" y="330" />
-	  <text color="#000000" size="15" />
-	  <border color="#FFFFFF" size="2" />
-	  <wordwrap height="150" width="300" />
-    </block>
-	<block type="text" id="PTBox">
-      <location x="300" y="470" />
-	  <text color="#000000" size="15" />
-	  <border color="#FFFFFF" size="2" />
-    </block>
-  </blocks>
-  <template src="proxy/border/colorless.png" default="True">
-    <matches>
-      <match name="Color" value="value" />
-      <match name="property2" value="value" />
-    </matches>
-    <overlayblocks>
-      <link block="colorlesstextbox" />
-      <link block="colorlesstypeline" />
-	  <link block="colorlesspt" />
-    </overlayblocks>
-    <textblocks>
-	  <link block="title">
-	   <property name="Name" />
-	  </link>
-	  <link block="cost">
-	   <property name="Cost" />
-	  </link>
-      <link block="cardtype" separator=" - ">
-        <property name="Type" />
-		<property name="Subtype" />
-      </link>
-	  <link block="text">
-	   <property name="Rules" />
-	  </link>
-	  <link block="PTBox">
-	   <property name="PTBox" />
-	  </link>
-    </textblocks>
-  </template>
-  <template src="proxy/border/red.png">
-    <matches>
-      <match name="Color" value="Red" />
-	  <match name="Type" value="Creature" />
-    </matches>
-    <overlayblocks>
-      <link block="redtextbox" />
-      <link block="redtypeline" />
-	  <link block="redpt" />
-    </overlayblocks>
-    <textblocks>
-	  <link block="title">
-	   <property name="Name" />
-	  </link>
-	  <link block="cost">
-	   <property name="Cost" />
-	  </link>
-      <link block="cardtype" separator=" - ">
-        <property name="Type" />
-		<property name="Subtype" />
-      </link>
-	  <link block="text">
-	   <property name="Rules" />
-	  </link>
-	  <link block="PTBox">
-	   <property name="PTBox" />
-	  </link>
-    </textblocks>
-  </template>
+	<blocks>
+		<block type="overlay" id="colorlesstextbox" src="proxy/textbox/colorless.png">
+			<location x="0" y="0" />
+		</block>
+		<block type="overlay" id="colorlesstypeline" src="proxy/typeline/colorless.png">
+			<location x="0" y="0" />
+		</block>
+		<block type="overlay" id="colorlesspt" src="proxy/pt/colorless.png">
+			<location x="300" y="500" />
+		</block>
+		<block type="overlay" id="redtextbox" src="proxy/textbox/red.png">
+			<location x="0" y="0" />
+		</block>
+		<block type="overlay" id="redtypeline" src="proxy/typeline/red.png">
+			<location x="0" y="0" />
+		</block>
+		<block type="overlay" id="redpt" src="proxy/pt/red.png">
+			<location x="300" y="500" />
+		</block>
+		<block type="text" id="title">
+			<location x="40" y="34" />
+			<text color="#000000" size="15" />
+			<border color="#FFFFFF" size="2" />
+		</block>
+		<block type="text" id="cost">
+			<location x="295" y="34" />
+			<text color="#000000" size="15" />
+			<border color="#FFFFFF" size="2" />
+		</block>
+		<block type="text" id="cardtype">
+			<location x="40" y="300" />
+			<text color="#000000" size="15" />
+			<border color="#FFFFFF" size="2" />
+		</block>
+		<block type="text" id="text">
+			<location x="40" y="330" />
+			<text color="#000000" size="15" />
+			<border color="#FFFFFF" size="2" />
+			<wordwrap height="150" width="300" />
+		</block>
+		<block type="text" id="PTBox">
+			<location x="300" y="470" />
+			<text color="#000000" size="15" />
+			<border color="#FFFFFF" size="2" />
+		</block>
+	</blocks>
+	<template src="proxy/border/colorless.png" default="True">
+		<matches>
+			<match name="Color" value="value" />
+			<match name="property2" value="value" />
+		</matches>
+		<overlayblocks>
+			<link block="colorlesstextbox" />
+			<link block="colorlesstypeline" />
+			<link block="colorlesspt" />
+		</overlayblocks>
+		<textblocks>
+			<link block="title">
+				<property name="Name" />
+			</link>
+			<link block="cost">
+				<property name="Cost" />
+			</link>
+			<link block="cardtype" separator=" - ">
+				<property name="Type" />
+				<property name="Subtype" />
+			</link>
+			<link block="text">
+				<property name="Rules" />
+			</link>
+			<link block="PTBox">
+				<property name="PTBox" />
+			</link>
+		</textblocks>
+	</template>
+	<template src="proxy/border/red.png">
+		<matches>
+			<match name="Color" value="Red" />
+			<match name="Type" value="Creature" />
+		</matches>
+		<overlayblocks>
+			<link block="redtextbox" />
+			<link block="redtypeline" />
+			<link block="redpt" />
+		</overlayblocks>
+		<textblocks>
+			<link block="title">
+				<property name="Name" />
+			</link>
+			<link block="cost">
+				<property name="Cost" />
+			</link>
+			<link block="cardtype" separator=" - ">
+				<property name="Type" />
+				<property name="Subtype" />
+			</link>
+			<link block="text">
+				<property name="Rules" />
+			</link>
+			<link block="PTBox">
+				<property name="PTBox" />
+			</link>
+		</textblocks>
+	</template>
 </templates>
 ```
 
