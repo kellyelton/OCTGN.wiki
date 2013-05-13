@@ -335,6 +335,94 @@ example gamedef mapping
 	</proxygen>
 ```
 
+fully generated xml based on the xsd.  
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+	<blocks>
+		<block type=""  id=""  src="" >
+			<location x=""  y=""  rotate=""  altrotate=""  flip="" />
+			<text color=""  size=""  font="" />
+			<border color=""  size="" />
+			<wordwrap height=""  width=""  align=""  valign="" />
+		</block>
+	</blocks>
+	<template src=""  default="" >
+		<matches>
+			<match name=""  value="" />
+		</matches>
+		<overlayblocks>
+			<conditional>
+				<if property=""  value=""  contains="" >
+					<link block="" separator="">
+						<property name="" />
+					</link>
+				</if>
+				<elseif property=""  value=""  contains="" >
+					<link block="" separator="">
+						<property name="" />
+					</link>
+				</elseif>
+				<else>
+					<link block="" separator="">
+						<property name="" />
+					</link>
+				</else>
+				<switch property="" >
+					<case value=""  contains=""  break="" >
+						<link block="" separator="">
+							<property name="" />
+						</link>
+					</case>
+					<default>
+						<link block="" separator="">
+							<property name="" />
+						</link>
+					</default>
+				</switch>
+			</conditional>
+			<link block="" separator="">
+				<property name="" />
+			</link>
+		</overlayblocks>
+		<textblocks>
+			<conditional>
+				<if property=""  value=""  contains="" >
+					<link block="" separator="">
+						<property name="" />
+					</link>
+				</if>
+				<elseif property=""  value=""  contains="" >
+					<link block="" separator="">
+						<property name="" />
+					</link>
+				</elseif>
+				<else>
+					<link block="" separator="">
+						<property name="" />
+					</link>
+				</else>
+				<switch property="" >
+					<case value=""  contains=""  break="" >
+						<link block="" separator="">
+							<property name="" />
+						</link>
+					</case>
+					<default>
+						<link block="" separator="">
+							<property name="" />
+						</link>
+					</default>
+				</switch>
+			</conditional>
+			<link block="" separator="">
+				<property name="" />
+			</link>
+		</textblocks>
+	</template>
+</templates>
+```
+
 [Table of contents](ProxyGenerator#table-of-contents)
 
 ```xml
