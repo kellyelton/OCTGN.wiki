@@ -215,7 +215,7 @@ The else element:
 ```
 
 Notes:  
-Conditional elements or its vaious sub elements cannot be nested in each other. Also when conditionals are included in a template in either the overlay or text sections you need to include at least 1 link element outside the conditionals.  
+Conditional elements or its various sub elements cannot be nested in each other.
 
 [Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
