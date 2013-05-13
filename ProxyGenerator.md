@@ -163,10 +163,13 @@ A conditional element can be used to add link elements to overlays or textblocks
 
 Basic structure:  
 ```xml
-<condtional>
+<conditional>
   <if property="propertyname" value="propertyvalue">
     <link block="block" />
   </if>
+  <elseif property="propertyname" value="propertvalue">
+    <link block="block" />
+  </elseif>
   <else>
     <link block="block" />
   </else>
@@ -190,6 +193,20 @@ Attributes:
   <link block="block" />
 </if>
 ```
+
+The elseif element is the same as the if element but can be repeated any number of times.  
+the elseif element:  
+```xml
+  <elseif property="propertyname" value="propertvalue">
+    <link block="block" />
+  </elseif>
+```
+```xml
+  <elseif property="propertyname" contains="partialvalue">
+    <link block="block" />
+  </elseif>
+```
+
 The else element is optional and can also contain any number of link elements.  
   
 The else element:  
