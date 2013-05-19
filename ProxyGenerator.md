@@ -3,17 +3,24 @@
 
 The proxy generator.
 
-#Table of contents
+##Table of contents
 1. [Overview](ProxyGenerator#overview)  
 2. [Block Elements](ProxyGenerator#block-elements)   
 2.1. [Location element](ProxyGenerator#location-element)  
 2.2. [Text element](ProxyGenerator#text-element)  
 2.3. [Border element](ProxyGenerator#border-element)  
 2.4. [Wordwrap element](ProxyGenerator#wordwrap-element)  
-3. [Templates](ProxyGenerator#templates)
-4. [Example XML](ProxyGenerator#example-xml)    
+3. [Templates](ProxyGenerator#templates)  
+3.1 [Template element](ProxyGenerator#template-element)  
+3.2 [Template matching](ProxyGenerator#template-matching)  
+3.2.1 [Matches element](ProxyGenerator#matches-element)    
+3.2.2 [Match element](ProxyGenerator#match-element)  
+3.3 [Overlayblocks element](ProxyGenerator#overlayblocks-element)  
+3.4 [Textblocks element](ProxyGenerator#textblocks-element)  
+3.5 [Link element](ProxyGenerator#link-element)  
+4. [Example XML](ProxyGenerator#example-xml)  
 
-#Overview
+##Overview
 
 This is an option that can be used for definitions to generator mock cards with actual card data.
 I will try and explain how it is used.
@@ -47,7 +54,7 @@ Template are made up of various blocks which can then be linked in any number of
 For example you can have a default location of the card name. You define it once and then link it in the template you want to use.  
 
 [Table of contents](ProxyGenerator#table-of-contents)  
-#Block elements
+##Block elements
 Currently block elements have a few attributes of which most are mandatory and some are optional depending on the type of block defined.  
 Attributes:  
 1. **type** Mandatory attribute. This defines what sort of block it is. Can only be set to _overlay_ or _text_. Overlay blocks are used for constructing an image made of various parts. And the text blocks are used to define where on the image you want text to appear.  
@@ -65,14 +72,14 @@ Text block:
 block elements can have various sub elements defining where they should be placed and for text blocks you can also define the text color, a rectangle to be used with word wrap and a border to be drawn around the text in a different color to improve readability.  
 
 The elements are:  
-1. **location** Mandatory element. Where the block should be placed.  
-2. **text** Optional element. What color the text should be and what font size.  
-3. **border** Optional element. Draw a border around the text with a specified color and thickness.   
-4. **wordwrap** Optional element. Define a rectangle of a specified height and width to apply word wrapping in.  
+1. **[location](ProxyGenerator#location-element)** Mandatory element. Where the block should be placed.  
+2. **[text](ProxyGenerator#text-element)** Optional element. What color the text should be and what font size.  
+3. **[border](ProxyGenerator#border-element)** Optional element. Draw a border around the text with a specified color and thickness.   
+4. **[wordwrap](ProxyGenerator#wordwrap-element)** Optional element. Define a rectangle of a specified height and width to apply word wrapping in.  
 
 Now to describe the elements used in blocks in detail.  
 
-#Location element 
+###Location element 
 Attributes:  
 1. **x** Mandatory attribute. The placement of the block on the _x_ axis.  
 2. **y** Mandatory attribute. The placement of the block on the _y_ axis.  
@@ -83,7 +90,7 @@ Attributes:
 <location x="0" y="0" rotate="0" altrotate="False" flip="False" />
 ```
 
-#Text element  
+###Text element  
 Attributes:  
 1. **color** Mandatory attribute. The color of the text in a html color format. The # at start of the color code is mandatory.  
 2. **size** Mandatory attribute. The size of the font in _em_.  
@@ -92,7 +99,7 @@ Attributes:
 <text color="#FFFFFF" size="12" font="relative/path/to/fontfile" />
 ```
 
-#Border element  
+###Border element  
 Attributes:  
 1. **color** Mandatory attribute. The color of the border to be drawn around the text in html color format. The # at the start of the color code is mandatory.  
 2. **size** Mandatory attribute. The size in _pixels_ of the border to be drawn.  
@@ -100,7 +107,7 @@ Attributes:
 <border color="#000000" size="2" />
 ```
 
-#Wordwrap element   
+###Wordwrap element   
 Attributes:  
 1. **height** Mandatory attribute. The height of the rectangle to word wrap in.  
 2. **width** Mandatory attribute. The width of the rectangle to word wrap in.  
@@ -113,10 +120,14 @@ Attributes:
 
 
 [Table of contents](ProxyGenerator#table-of-contents)  
-#Templates
+##Templates
 A template defines how all the various blocks are placed on a card both for images that get merged into one and the various text that should be used by a specific template. Also which template should be used based on rules you define for the selection.  
 
-The template element:  
+The template to be used can consist of the base image defined in the template element src attribute, but can also have any number of other images added to it as overlays.
+For overlays to be used in a template the corresponding blocks with the images and locations have to be linked to the template in a _overlayblocks_ element using the _link_ element.
+
+
+###Template element  
 Attributes:  
 1. **src** Mandatory attribute. The relative path to the base template image.  
 2. **default** Optional attribute. Its set to False by default. Adding it with True is required on a single template to be used a fallback should no matching templates be found when searching.  
@@ -124,21 +135,34 @@ Attributes:
 <template src="path/to/image" default="True">
 ```
 
+###Template matching  
 Templates are matched on predefined values of certain properties which are declared in _match_ elements. These _match_ elements should always be nested in a single _matches_ element.  
 There is no limit on the amount of _match_ elements you can use for matching a card to a template.    
 
-The match element:  
+####Matches element
+The _matches_ element has no attributes and can only contain [match](ProxyGenerator#match-element) elements.  
+```xml
+<matches>
+  <match name="propertyName" value="propertyValue" />
+</matches>
+```
+
+####Match element  
 Attributes:  
 1. **name** Mandatory attribute. The case sensitive name of the card property to check for a value.  
 2. **value** Mandatory attribute. The case sensitive value of the card property.  
 ```xml
-<match name="Property" value="thepropertyValue" />
+<match name="propertyName" value="thepropertyValue" />
 ```
 
-The image to be used can consist of the base image defined in the template element src attribute, but can also have any number of other images added to it as overlays.
-For overlays to be used in a template the corresponding blocks with the images and locations have to be linked to the template in a _overlayblocks_ element using the _link_ element.
+###Overlayblocks element  
 
-The link element:  
+
+###Textblocks element
+
+
+
+###Link element:  
 Attributes:  
 1. **block** Mandatory attribute. The case sensitive id you assigned to the block you want to link here.  
 2. **separator** Optional attribute. This property is used for text blocks which require various properties to be separated. Defined in this attribute is a string sequence that will be used as the glue for it.  
@@ -161,7 +185,7 @@ Linebreak character:
 ```
   
   
-**Conditional element**:  
+###Conditional element  
 A conditional element can be used to add link elements to overlays or textblocks based on certain conditions.  
 
 Basic structure:  
