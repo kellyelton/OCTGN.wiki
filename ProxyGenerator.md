@@ -230,9 +230,9 @@ Basic structure:
 </conditional>
 ```
 
-An if element can have any number of link elements nested in it.  And you need to define either the value or contains attribute. Only use one or the other at a time.  
 
 ####If element  
+An if element can have any number of link elements nested in it.  And you need to define either the value or contains attribute. Only use one or the other at a time.  
 Attributes:  
 1. **property** Mandatory attribute. The name of the property to be used.  
 2. **value** Optional attribute. The value to be matched exactly.  
