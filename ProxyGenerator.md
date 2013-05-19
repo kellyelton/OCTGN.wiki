@@ -122,9 +122,9 @@ Attributes:
 Attributes:  
 1. **height** Mandatory attribute. The height of the rectangle to word wrap in.  
 2. **width** Mandatory attribute. The width of the rectangle to word wrap in.  
-3. **align** Optional attribute. Horizontal text alignment. Options: near, center, far.  
-4. **valign** Optional attribute. Vertical text alignment. Options: near, center, far.  
-5. **shrinktofit** Optional attribute. Resize the text to fit the wordwrap box. True or False. Defaults to False.  
+3. **align** Optional attribute. Horizontal text alignment. Options: near, center, far. Defaults to: near  
+4. **valign** Optional attribute. Vertical text alignment. Options: near, center, far. Defaults to: near  
+5. **shrinktofit** Optional attribute. Resize the text to fit the wordwrap box. Options: True, False. Defaults to False.  
 ```xml
 <wordwrap height="150" width="300" align="near" valign="near" shrinktofit="False" />
 ```
@@ -274,9 +274,52 @@ The else element is optional and can also contain any number of link elements.
 
 ####Switch structure  
 
+
+```xml
+<switch property="propertyname" >
+	<case value="propertyvalue" break="True">
+		<link block="block" />
+	</case>
+	<default>
+		<link block="block" />
+	</default>
+</switch>
+```
+```xml
+<switch property="propertyname" >
+	<case contains="partialvalue" break="True">
+		<link block="block" />
+	</case>
+	<default>
+		<link block="block" />
+	</default>
+</switch>
+```
+
 ####Switch element  
+Attributes:  
+1. **property** Mandatory attribute. The name of the property to be used.  
+```xml
+<switch property="propertyname">
+
+</switch>
+```
 
 ####Case element  
+Attributes:  
+1. **value** Optional attribute. The value to be matched exactly.  
+2. **contains** Optional attribute. The value to be checked for presence in the property.(partial match)  
+3. **break** Optional attribute. Stop matching further matches after this one. Options: True, False. Defaults to: True  
+```xml
+<case value="propertyvalue" break="True">
+	<link block="block" />
+</case>
+```
+```xml
+<case contains="partialvalue" break="True">
+	<link block="block" />
+</case>
+```
 
 ####default element  
 
@@ -431,6 +474,8 @@ fully generated xml based on the xsd.
 						<property name="" />
 					</link>
 				</else>
+			</conditional>
+			<conditional>
 				<switch property="" >
 					<case value=""  contains=""  break="" >
 						<link block="" separator="">
@@ -465,6 +510,8 @@ fully generated xml based on the xsd.
 						<property name="" />
 					</link>
 				</else>
+			</conditional>
+			<conditional>
 				<switch property="" >
 					<case value=""  contains=""  break="" >
 						<link block="" separator="">
