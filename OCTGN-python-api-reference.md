@@ -396,10 +396,12 @@ examples:
 ## <a name="card_orientation">orientation</a>
 
 One of the four constants Rot0, Rot90, Rot180 and Rot270. Note that those constants combine: Rot270 = Rot180 | Rot90.
-      card.orientation = Rot90 # Set orientation
-      card.orientation ^= Rot90 # Toggle
-      card.orientation |= Rot180 # Flip card
-      card.orientation &= ~Rot180 # Unflip card
+```
+card.orientation = Rot90 # Set orientation
+card.orientation ^= Rot90 # Toggle
+card.orientation |= Rot180 # Flip card
+card.orientation &= ~Rot180 # Unflip card
+```
 
 ## <a name="card_highlight">highlight</a>
 
