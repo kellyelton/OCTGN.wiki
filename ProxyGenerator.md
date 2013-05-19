@@ -321,7 +321,13 @@ Attributes:
 </case>
 ```
 
-####default element  
+####default element
+
+```xml
+<default>
+	<link block="block" />
+</default>
+```  
 
 [Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
