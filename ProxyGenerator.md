@@ -148,8 +148,8 @@ Attributes:
 ```
 
 ###Template matching  
-Templates are matched on predefined values of certain properties which are declared in _match_ elements. These _match_ elements should always be nested in a single _matches_ element.  
-There is no limit on the amount of _match_ elements you can use for matching a card to a template.    
+Templates are matched on predefined values of certain properties which are declared in [match](ProxyGenerator#match-element) elements. These [match](ProxyGenerator#match-element) elements should always be nested in a single [matches](ProxyGenerator#matches-element) element.  
+There is no limit on the amount of [match](ProxyGenerator#match-element) elements you can use for matching a card to a template.    
 
 ####Matches element
 The _matches_ element has no attributes and can only contain [match](ProxyGenerator#match-element) elements.  
@@ -250,7 +250,7 @@ Attributes:
 
 
 ####ElseIf element  
-The elseif element is the same as the if element but can be repeated any number of times.  
+The elseif element is the same as the [If element](ProxyGenerator#if-element) but can be repeated any number of times.  
 ```xml
   <elseif property="propertyname" value="propertvalue">
     <link block="block" />
