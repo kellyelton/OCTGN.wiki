@@ -23,7 +23,7 @@ The proxy generator.
 3.6 [Conditional element](ProxyGenerator#conditional-element)  
 3.6.1 [If structure](ProxyGenerator#if-structure)   
 3.6.1.1 [If element](ProxyGenerator#if-element)  
-3.6.1.2 [IfElse element](ProxyGenerator#ifelse-element)  
+3.6.1.2 [ElseIf element](ProxyGenerator#elseif-element)  
 3.6.1.3 [Else element](ProxyGenerator#else-element)  
 3.6.2 [Switch structure](ProxyGenerator#switch-structure)  
 3.6.2.1 [Switch element](ProxyGenerator#switch-element)  
@@ -211,6 +211,10 @@ A conditional element can be used to add link elements to overlays or textblocks
 And comes in two flavors namely the [If structure](ProxyGenerator#if-structure) and the [Switch structure](ProxyGenerator#switch-structure).  
 You can only have 1 of either defined in a conditional element but you can add as many conditional elements as you want.  
 
+Notes:  
+Conditional elements or its various sub elements cannot be nested in each other.  
+
+####If structure
 Basic structure:  
 ```xml
 <conditional>
@@ -228,7 +232,7 @@ Basic structure:
 
 An if element can have any number of link elements nested in it.  And you need to define either the value or contains attribute. Only use one or the other at a time.  
 
-The if element:  
+####If element  
 Attributes:  
 1. **property** Mandatory attribute. The name of the property to be used.  
 2. **value** Optional attribute. The value to be matched exactly.  
@@ -244,8 +248,9 @@ Attributes:
 </if>
 ```
 
+
+####ElseIf element  
 The elseif element is the same as the if element but can be repeated any number of times.  
-the elseif element:  
 ```xml
   <elseif property="propertyname" value="propertvalue">
     <link block="block" />
@@ -257,17 +262,23 @@ the elseif element:
   </elseif>
 ```
 
-The else element is optional and can also contain any number of link elements.  
   
-The else element:  
+  
+####Else element
+The else element is optional and can also contain any number of link elements.
 ```xml
 <else>
   <link block="block" />
 </else>
 ```
 
-Notes:  
-Conditional elements or its various sub elements cannot be nested in each other.
+####Switch structure  
+
+####Switch element  
+
+####Case element  
+
+####default element  
 
 [Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
