@@ -327,7 +327,8 @@ Attributes:
 <default>
 	<link block="block" />
 </default>
-```  
+```
+  
 
 [Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
