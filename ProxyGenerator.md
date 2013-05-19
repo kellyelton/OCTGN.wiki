@@ -18,6 +18,15 @@ The proxy generator.
 3.3 [Overlayblocks element](ProxyGenerator#overlayblocks-element)  
 3.4 [Textblocks element](ProxyGenerator#textblocks-element)  
 3.5 [Link element](ProxyGenerator#link-element)  
+3.6 [Conditional element](ProxyGenerator#conditional-element)  
+3.6.1 [If structure](ProxyGenerator#if-structure)   
+3.6.1.1 [If element](ProxyGenerator#if-element)  
+3.6.1.2 [IfElse element](ProxyGenerator#ifelse-element)  
+3.6.1.3 [Else element](ProxyGenerator#else-element)  
+3.6.2 [Switch structure](ProxyGenerator#switch-structure)  
+3.6.2.1 [Switch element](ProxyGenerator#switch-element)  
+3.6.2.2 [Case element](ProxyGenerator#case-element)  
+3.6.2.3 [Default element](ProxyGenerator#default-element)  
 4. [Example XML](ProxyGenerator#example-xml)  
 
 ##Overview
