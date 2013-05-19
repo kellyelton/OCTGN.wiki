@@ -5,7 +5,11 @@ The proxy generator.
 
 #Table of contents
 1. [Overview](ProxyGenerator#overview)  
-2. [Block Elements](ProxyGenerator#block-elements)  
+2. [Block Elements](ProxyGenerator#block-elements)   
+2.1. [Location element](ProxyGenerator#location-element)  
+2.2. [Text element](ProxyGenerator#text-element)  
+2.3. [Border element](ProxyGenerator#border-element)  
+2.4. [Wordwrap element](ProxyGenerator#wordwrap-element)  
 3. [Templates](ProxyGenerator#templates)
 4. [Example XML](ProxyGenerator#example-xml)    
 
@@ -68,7 +72,7 @@ The elements are:
 
 Now to describe the elements used in blocks in detail.  
 
-The location element:  
+#Location element 
 Attributes:  
 1. **x** Mandatory attribute. The placement of the block on the _x_ axis.  
 2. **y** Mandatory attribute. The placement of the block on the _y_ axis.  
@@ -79,7 +83,7 @@ Attributes:
 <location x="0" y="0" rotate="0" altrotate="False" flip="False" />
 ```
 
-The text element:  
+#Text element  
 Attributes:  
 1. **color** Mandatory attribute. The color of the text in a html color format. The # at start of the color code is mandatory.  
 2. **size** Mandatory attribute. The size of the font in _em_.  
@@ -88,7 +92,7 @@ Attributes:
 <text color="#FFFFFF" size="12" font="relative/path/to/fontfile" />
 ```
 
-The border element:  
+#Border element  
 Attributes:  
 1. **color** Mandatory attribute. The color of the border to be drawn around the text in html color format. The # at the start of the color code is mandatory.  
 2. **size** Mandatory attribute. The size in _pixels_ of the border to be drawn.  
@@ -96,14 +100,15 @@ Attributes:
 <border color="#000000" size="2" />
 ```
 
-The wordwrap element:  
+#Wordwrap element   
 Attributes:  
 1. **height** Mandatory attribute. The height of the rectangle to word wrap in.  
 2. **width** Mandatory attribute. The width of the rectangle to word wrap in.  
 3. **align** Optional attribute. Horizontal text alignment. Options: near, center, far.  
 4. **valign** Optional attribute. Vertical text alignment. Options: near, center, far.  
+5. **shrinktofit** Optional attribute. Resize the text to fit the wordwrap box. True or False. Defaults to False.  
 ```xml
-<wordwrap height="150" width="300" align="near" valign="near" />
+<wordwrap height="150" width="300" align="near" valign="near" shrinktofit="False" />
 ```
 
 
