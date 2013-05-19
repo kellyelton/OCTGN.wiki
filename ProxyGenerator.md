@@ -1,5 +1,5 @@
-**Documentation is in the process of being streamlined.**  
-**Currently not complete.**
+**Documentation is in the process of being streamlined.**
+**Should be complete.**
 
 The proxy generator.
 
@@ -18,6 +18,8 @@ The proxy generator.
 3.3 [Overlayblocks element](ProxyGenerator#overlayblocks-element)  
 3.4 [Textblocks element](ProxyGenerator#textblocks-element)  
 3.5 [Link element](ProxyGenerator#link-element)  
+3.5.1 [Property element](ProxyGenerator#property-element)  
+3.5.2 [Linebreak characters](ProxyGenerator#linebreak-characters)  
 3.6 [Conditional element](ProxyGenerator#conditional-element)  
 3.6.1 [If structure](ProxyGenerator#if-structure)   
 3.6.1.1 [If element](ProxyGenerator#if-element)  
@@ -126,7 +128,8 @@ Attributes:
 ```xml
 <wordwrap height="150" width="300" align="near" valign="near" shrinktofit="False" />
 ```
-
+Note: The shrink to fit option does an approximation of a fitting size based on the dimensions of the wordwrap you defined. It wont be perfect but it should fit your box.  
+If your text still overflows your defined dimensions look into either increasing the size of the wordwrap and/or using bigger images since it will not shrink lower than 6 in font size to prevent unreadability.  
 
 [Table of contents](ProxyGenerator#table-of-contents)  
 ##Templates
@@ -171,7 +174,7 @@ Attributes:
 
 
 
-###Link element:  
+###Link element  
 Attributes:  
 1. **block** Mandatory attribute. The case sensitive id you assigned to the block you want to link here.  
 2. **separator** Optional attribute. This property is used for text blocks which require various properties to be separated. Defined in this attribute is a string sequence that will be used as the glue for it.  
@@ -182,20 +185,31 @@ Attributes:
 The text is printed on the image after the overlays are merged into the base image. It uses the same link element as overlays uses but with a sub element name _property_ for getting the right properties printed to the defined locations.
 You can put multiple _property_ elements under a single link element to have them separated with each other. The default separator is a single spacebar but if defined on the separator attribute of the _link_ element it will use that instead.  
 
-The property element:  
+####Property element  
 Attributes:  
-1. **name** Mandatory attribute. The case sensitive card property to be printed here.
+1. **name** Mandatory attribute. The case sensitive card property to be printed here.  
+2. **format** Optional attribute. Define how you want to format the property with optional text beside/around it. Defaults to "{}"  
 ```xml
-<property name="Name" />
+<property name="Name" format="{}" />
 ```
-Linebreak character:  
+Note: format places the property in the location of the {} in the format attribute. format attributes that do not have the {} in them get ignored.  
+
+
+####Linebreak characters
+Linebreak character from property data:  
 ```xml
 &#10; or &#xd;&#xa;
+```
+Linebreak characters for in the format attribute:
+```xml
+\r\n
 ```
   
   
 ###Conditional element  
 A conditional element can be used to add link elements to overlays or textblocks based on certain conditions.  
+And comes in two flavors namely the [If structure](ProxyGenerator#if-structure) and the [Switch structure](ProxyGenerator#switch-structure).  
+You can only have 1 of either defined in a conditional element but you can add as many conditional elements as you want.  
 
 Basic structure:  
 ```xml
