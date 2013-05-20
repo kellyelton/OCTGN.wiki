@@ -29,6 +29,7 @@ The proxy generator.
 3.6.2.1 [Switch element](ProxyGenerator#switch-element)  
 3.6.2.2 [Case element](ProxyGenerator#case-element)  
 3.6.2.3 [Default element](ProxyGenerator#default-element)  
+3.6.3 [Value constants](ProxyGenerator#value-constants)  
 4. [Example XML](ProxyGenerator#example-xml)  
 
 ##Overview
@@ -168,10 +169,24 @@ Attributes:
 ```
 
 ###Overlayblocks element  
+Overlayblocks contains the various [Link element](ProxyGenerator#link-element) and/or [Conditional element](ProxyGenerator#conditional-element) to include images to be overlayed on the based template image.  
+The [Link element](ProxyGenerator#link-element)s that are included should only link to [Block Elements](ProxyGenerator#block-elements) that are linking to images.  
+There is no limit on the amount of elements that can be placed here.  
+```xml
+<overlayblocks>
 
+</overlayblocks>
+```
 
 ###Textblocks element
+Textblocks contains the various [Link element](ProxyGenerator#link-element) and/or [Conditional element](ProxyGenerator#conditional-element) to include text blocks to be placed on the card.  
+The [Link element](ProxyGenerator#link-element)s that are included should only link to [Block Elements](ProxyGenerator#block-elements) that are used for placing and formatting text.  
+There is no limit on the amount of elements that can be placed here.  
+```xml
+<textblocks>
 
+</textblocks>
+```
 
 
 ###Link element  
@@ -183,7 +198,7 @@ Attributes:
 ```
 
 The text is printed on the image after the overlays are merged into the base image. It uses the same link element as overlays uses but with a sub element name _property_ for getting the right properties printed to the defined locations.
-You can put multiple _property_ elements under a single link element to have them separated with each other. The default separator is a single spacebar but if defined on the separator attribute of the _link_ element it will use that instead.  
+You can put multiple [Property element](ProxyGenerator#property-element) under a single link element to have them separated with each other. The default separator is a single spacebar but if defined on the separator attribute of the [Link element](ProxyGenerator#link-element) element it will use that instead.  
 
 ####Property element  
 Attributes:  
@@ -273,8 +288,7 @@ The else element is optional and can also contain any number of link elements.
 ```
 
 ####Switch structure  
-
-
+Basic structure:  
 ```xml
 <switch property="propertyname" >
 	<case value="propertyvalue" break="True">
@@ -321,8 +335,8 @@ Attributes:
 </case>
 ```
 
-####default element
-
+####Default element
+The default element gets added if the last matching case has break set to False or no cases matched.  
 ```xml
 <default>
 	<link block="block" />
@@ -330,6 +344,12 @@ Attributes:
 ```
   
 
+####Value constants  
+For any of the conditional structures you can match for null or a non existant property by using the following constant:  
+```xml
+#NULL#
+```
+  
 [Table of contents](ProxyGenerator#table-of-contents)  
 #Example xml
 ```xml
