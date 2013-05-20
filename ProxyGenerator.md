@@ -346,7 +346,8 @@ The default element gets added if the last matching case has break set to False 
   
 
 ####Value constants  
-For any of the conditional structures you can match for null or a non existant property by using the following constant:  
+For any of the conditional structures you can match for null or a non existant property by using the following constant but only with the value attribute on the conditional structure.  
+The constant:  
 ```xml
 #NULL#
 ```
