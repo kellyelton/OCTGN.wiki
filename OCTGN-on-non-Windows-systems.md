@@ -10,7 +10,7 @@ wine 1.5.5+ (download [here](http://www.winehq.org/))
 winetricks svn826+ (comes bundled with wine)  
 
 Mac OSX 10.5.3+:<br>
-wine 1.5.29+ <br>
+wine 1.5.29+ (unless you want to install X11/XQuartz)<br>
 winetricks svn826+ <br>
 (both are available via MacPorts, Fink, or Brew. Preferably not Brew.)<br>
 XCode is likely a requirement, as well, since most packages will have to be built.
