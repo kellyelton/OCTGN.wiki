@@ -1,6 +1,6 @@
 ## Warning this is currently experimental.    
 
-With 3.1+ versions of OCTGN, it's possible to run it on non-Windows systems using Wine and Winetricks.  
+With 3.1+ versions of OCTGN, it's possible to run it on non-Windows systems using Wine, Winetricks, and native dotnet.  
 The install only takes a few minutes if you are a bit familiar with the command line.  
 This page will try to help you through it step by step but some parts might be different for your distro.  
 
@@ -24,6 +24,7 @@ sudo port install wine-devel winetricks
 ```
 
 After install:<br>
+Do not install mono.
 Make sure you set it up as a 32 bit prefix:
 ```bash
 WINEARCH=win32 winecfg
@@ -69,6 +70,7 @@ Worst case scenario: Create (not edit; existing file has different changes) a ba
   </Items>
 </Dictionary>
 ```
+Having mono installed in the same prefix will break things.
 
 ## Old notes
 At the moment only games hosted from the server work. (Needs testing; unsure if still true)
