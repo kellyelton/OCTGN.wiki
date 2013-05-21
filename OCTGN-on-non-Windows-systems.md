@@ -14,7 +14,7 @@ wine 1.5.29+ <br>
 winetricks svn826+ <br>
 (both are available via MacPorts, Fink, or Brew. Preferably not Brew.)
 
-## Install process.  
+## Install wine.  
 Linux:<br>
 Follow the guide on the wine website on how to download the wine 1.5 beta.  
 
