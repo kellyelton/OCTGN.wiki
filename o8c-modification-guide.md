@@ -13,5 +13,6 @@ How to modify an .o8c file with your own images.
 5. Go to the "Cards" directory and replace the existing card images with your own ones. You must rename the new card filenames exactly like the old ones.
   One way to do this is to set the folder view into thumbnail mode, then open each existing image with an image editor like [GIMP](http://gimp.org) and save it over/ovewrite the appropriate card. The thumbnails should make it easy to see which is which.
 6. Once all the cards are replaced, go back to the work folder, right click the first directory and compress to .zip  
-7. Change the file extension to .o8c (e.g.```PlayingCards.o8c```).
-8. Done! Now you simply need to add it into OCTGN.
+7. (Optional) open your zip file with a archive viewer, like 7zip, and navigate to the "Cards" folder. Make sure you have no hidden files in there, like "thumbs.db" which is often put there automatically by MS Windows. If it is there, delete it from the archive.
+8. Change the file extension to .o8c (e.g.```PlayingCards.o8c```).
+9. Done! Now you simply need to add it into OCTGN.
