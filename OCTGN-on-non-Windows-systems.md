@@ -12,7 +12,7 @@ winetricks svn826+ (comes bundled with wine)
 Mac OSX 10.5.3+:<br>
 wine 1.5.29+ <br>
 winetricks svn826+ <br>
-(both are available via MacPorts, Fink, or Brew. Preferably not Brew.)
+(both are available via MacPorts, Fink, or Brew. Preferably not Brew.)<br>
 XCode is likely a requirement, as well, since most packages will have to be built.
 
 ## Install wine.  
