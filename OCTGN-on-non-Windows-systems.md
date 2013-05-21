@@ -54,7 +54,7 @@ If it starts go to options and disable hardware acceleration for a much smoother
 ## Troubleshooting
 Wine's implementation of WPF doesn't play well with multiple monitors. Use virtual desktop instead.
 ```bash
-WINEPREFIX=~/.wine-octgn wine /desktop=1440x900 ~/OCTGN/OCTGN/OCTGN.exe
+WINEPREFIX=~/.wine-octgn wine explorer /desktop=octgn,1440x900 ~/OCTGN/OCTGN/OCTGN.exe
 ```
 Or make it permanent by setting it in winecfg.<br>
 Unusable/blank interfaces on first-run can also be mitigated by using virtual desktop so you can disable acceleration once you're in.
