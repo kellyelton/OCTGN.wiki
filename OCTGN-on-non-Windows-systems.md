@@ -70,7 +70,18 @@ Worst case scenario: Create (not edit; existing file has different changes) a ba
   </Items>
 </Dictionary>
 ```
-Having mono installed in the same prefix will break things.
+Having mono installed in the same prefix will break things. If you did install it, uninstall with
+```bash
+wine uninstaller --remove '{E45D8920-A758-4088-B6C6-31DBB276992E}'
+```
+before installing dotnet40. If you've already installed dotnet40, you can add --force to reinstall it:
+```bash
+WINEPREFIX=~/.wine-octgn winetricks --force dotnet40
+```
+Or just wipe the prefix and start over:
+```bash
+rm -rf ~/.wine-octgn
+```
 
 ## Old notes
 At the moment only games hosted from the server work. (Needs testing; unsure if still true)
