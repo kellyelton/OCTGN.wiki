@@ -1,4 +1,8 @@
-## Warning this is currently experimental.    
+## Warning: this is outdated.    
+Go here: [[OCTGN on non Windows systems]]
+This page is left for posterity.
+
+## Warning this is currently experimental.  
 
 With the 3.1.x.x version of octgn its possible to run it on linux using Wine and Winetricks.  
 The install only takes about 10 minutes if you are a bit familiar with linux.  
