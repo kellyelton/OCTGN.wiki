@@ -4,17 +4,17 @@
 | [notify()](OCTGN python api reference#notify)                       | Sends a notification message to all players.                               |                    |
 | [whisper()](OCTGN python api reference#whisper)                     | Sends a notification message to the local player.                          |                    |
 | [rnd()](OCTGN python api reference#rnd)                             | Generates a random number between two integers.                            |                    |
-| [webRead()](OCTGN python api reference#webRead)                     | Reads the contents of a URL and the HTTP status code.                      |                    |
-| [openUrl()](OCTGN python api reference#openUrl)                     | Opens the URL in your default browser.                                     |                    |
+| [webRead()](OCTGN python api reference#webread)                     | Reads the contents of a URL and the HTTP status code.                      |                    |
+| [openUrl()](OCTGN python api reference#openurl)                     | Opens the URL in your default browser.                                     |                    |
 | [confirm()](OCTGN python api reference#confirm)                     | Creates a yes/no dialog box                                                |                    |
-| [askInteger()](OCTGN python api reference#askInteger)               | Creates a dialog box to input a number                                     |                    |
-| [askMarker()](OCTGN python api reference#askMarker)                 | Shows a dialog box so that the user can choose a marker type and quantity. |                    |
-| [askCard()](OCTGN python api reference#askCard)                     | Shows a dialog box so that the user can choose a card type and quantity.   |                    |
+| [askInteger()](OCTGN python api reference#askinteger)               | Creates a dialog box to input a number                                     |                    |
+| [askMarker()](OCTGN python api reference#askmarker)                 | Shows a dialog box so that the user can choose a marker type and quantity. |                    |
+| [askCard()](OCTGN python api reference#askcard)                     | Shows a dialog box so that the user can choose a card type and quantity.   |                    |
 | [version()](OCTGN python api reference#version)                     | Returns OCTGN's current version                                            |                    |
-| [gameVersion()](OCTGN python api reference#gameVersion)             | Returns the game definition's current version                              |                    |
-| [getGlobalVariable()](OCTGN python api reference#getGlobalVariable) | Returns the value of a game-defined global variable                        |                    |
-| [setGlobalVariable()](OCTGN python api reference#setGlobalVariable) | Sets the value of a game-defined global variable                           |                    |
-| [turnNumber()](OCTGN python api reference#turnNumber)               | Returns the internal turn count                                            |                    |
+| [gameVersion()](OCTGN python api reference#gameversion)             | Returns the game definition's current version                              |                    |
+| [getGlobalVariable()](OCTGN python api reference#getglobalvariable) | Returns the value of a game-defined global variable                        |                    |
+| [setGlobalVariable()](OCTGN python api reference#setglobalvariable) | Sets the value of a game-defined global variable                           |                    |
+| [turnNumber()](OCTGN python api reference#turnnumber)               | Returns the internal turn count                                            |                    |
 
 # PLAYER CLASS
 |                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
@@ -24,11 +24,11 @@
 | [hand](OCTGN python api reference#hand)                               | Returns the player's HAND object for further manipulations                       |                    |
 | [counters](OCTGN python api reference#counters)                       | Returns dictionary of all the player's counters and their values                 |                    |
 | [piles](OCTGN python api reference#piles)                             | Returns dictionary of all the player's piles and their OBJECTS for manipulations |                    |
-| [hasInvertedTable()](OCTGN python api reference#hasInvertedTable())   | Returns TRUE if the player is on the "inverted" side B of a two-sided table.     |                    |
-| [isActivePlayer](OCTGN python api reference#isActivePlayer)           | Returns TRUE if it's currently the player's turn (Active Player)                 |                    |
-| [getGlobalVariable()](OCTGN python api reference#getGlobalVariable()) | Returns the value of a player's game-defined global variable                     |                    |
-| [setGlobalVariable()](OCTGN python api reference#setGlobalVariable()) | Sets the LOCAL PLAYER ONLY's game-defined global variable.                       |                    |
-| [setActivePlayer()](OCTGN python api reference#setActivePlayer())     | Passes the Active Turn status to another player.                                 |                    |
+| [hasInvertedTable()](OCTGN python api reference#hasinvertedtable)   | Returns TRUE if the player is on the "inverted" side B of a two-sided table.     |                    |
+| [isActivePlayer](OCTGN python api reference#isactiveplayer)           | Returns TRUE if it's currently the player's turn (Active Player)                 |                    |
+| [getGlobalVariable()](OCTGN python api reference#getglobalvariable) | Returns the value of a player's game-defined global variable                     |                    |
+| [setGlobalVariable()](OCTGN python api reference#setglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable.                       |                    |
+| [setActivePlayer()](OCTGN python api reference#setactiveplayer)     | Passes the Active Turn status to another player.                                 |                    |
 
 # GROUP CLASS
 
@@ -36,16 +36,16 @@
 |-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
 | [name](OCTGN python api reference#name)         | Returns the group's name.               |                    |
 | [player](OCTGN python api reference#player)     | Returns the owner of the group.         |                    |
-| [random()](OCTGN python api reference#random()) | Returns a random card inside the group. |                    |
+| [random()](OCTGN python api reference#random) | Returns a random card inside the group. |                    |
 
 # TABLE CLASS
 
 |                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
 |-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
-|     [create()](OCTGN python api reference#create())     |     creates new cards onto the table, then Returns those cards     |  |
-| [offset()](OCTGN python api reference#offset())         | Returns a new tuple (x,y) slightly offset from the input (x,y)     |  |
-| [isTwoSided()](OCTGN python api reference#isTwoSided()) | Returns TRUE if 'Use Two-Sided Table" was enabled.                 |  |
-| [isInverted()](OCTGN python api reference#isInverted()) | Returns TRUE if if the table is inverted at the given y coordinate |  |
+|     [create()](OCTGN python api reference#create)     |     creates new cards onto the table, then Returns those cards     |  |
+| [offset()](OCTGN python api reference#offset)         | Returns a new tuple (x,y) slightly offset from the input (x,y)     |  |
+| [isTwoSided()](OCTGN python api reference#istwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled.                 |  |
+| [isInverted()](OCTGN python api reference#isinverted) | Returns TRUE if if the table is inverted at the given y coordinate |  |
 
 # PILE CLASS
 
@@ -65,31 +65,31 @@
 | [controller](OCTGN python api reference#controller)             | Returns the player OBJECT of the card's current controller.                              |
 | [group](OCTGN python api reference#group)                       | Returns the group OBJECT that the card is currently located in.                          |
 | [markers](OCTGN python api reference#markers)                   | Returns a DICTIONARY of all markers which can be edited via python.                      |
-| [isFaceUp (get)](OCTGN python api reference#isFaceUp (get))     | Returns TRUE if the card is face-up.                                                     |
-| [isFaceUp (set)](OCTGN python api reference#isFaceUp (set))     | Sets card as face-up if True, or face-down if False.                                     |
-| [alternate()](OCTGN python api reference#alternate())           | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
-| [alternates()](OCTGN python api reference#alternates())         | Returns a LIST of all Alternate forms of the card, identified by their 'type' string.    |
-| [switchTo()](OCTGN python api reference#switchTo())             | Switches a card to the specified Alternate form                                          |
-| [highlight (get)](OCTGN python api reference#highlight (get))   | Returns the current highlight color as a string.                                         |
-| [highlight (set)](OCTGN python api reference#highlight (set))   | Sets the current highlight color in the #HEX format                                      |
-| [orientaion (get)](OCTGN python api reference#orientaion (get)) | Returns the current rotation of a card in 90 degree intervals.                           |
-| [orientaion (set)](OCTGN python api reference#orientaion (set)) | Sets the rotation of the card.                                                           |
+| [isFaceUp (get)](OCTGN python api reference#isfaceup)     | Returns TRUE if the card is face-up.                                                     |
+| [isFaceUp (set)](OCTGN python api reference#isfaceup)     | Sets card as face-up if True, or face-down if False.                                     |
+| [alternate()](OCTGN python api reference#alternate)           | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
+| [alternates()](OCTGN python api reference#alternates)         | Returns a LIST of all Alternate forms of the card, identified by their 'type' string.    |
+| [switchTo()](OCTGN python api reference#switchto)             | Switches a card to the specified Alternate form                                          |
+| [highlight (get)](OCTGN python api reference#highlight)   | Returns the current highlight color as a string.                                         |
+| [highlight (set)](OCTGN python api reference#highlight)   | Sets the current highlight color in the #HEX format                                      |
+| [orientaion (get)](OCTGN python api reference#orientaion) | Returns the current rotation of a card in 90 degree intervals.                           |
+| [orientaion (set)](OCTGN python api reference#orientaion) | Sets the rotation of the card.                                                           |
 | [position](OCTGN python api reference#position)                 | Returns the x,y coordinates of the card.                                                 |
-| [moveToTable()](OCTGN python api reference#moveToTable())       | Moves a card to specified coordinates on the table.                                      |
-| [moveTo()](OCTGN python api reference#moveTo())                 | Moves a card to a specified group. Top of piles if index = None.                         |
-| [moveToBottom()](OCTGN python api reference#moveToBottom())     | Moves a card to the BOTTOM of a specified PILE.                                          |
-| [arrow()](OCTGN python api reference#arrow())                   | Draws an arrow from the card to another card. active = False will remove the arrow.      |
-| [setController()](OCTGN python api reference#setController())   | Changes a card's controller.                                                             |
-| [getIndex](OCTGN python api reference#getIndex)                 | Returns the current index (z-value) of the card in a group.                              |
-| [setIndex()](OCTGN python api reference#setIndex())             | Sets the current index (z-value) of the card in a group.                                 |
-| [select()](OCTGN python api reference#select())                 | Adds the card to the current selection.                                                  |
-| [target()](OCTGN python api reference#target())                 | Targets the card, or removes target if active = False.                                   |
-| [targetedBy](OCTGN python api reference#targetedBy)             | Returns the player OBJECT who is targeting the card.                                     |
-| [width()](OCTGN python api reference#width())                   | Returns the card's width as defined by the game.                                         |
-| [height()](OCTGN python api reference#height())                 | Returns the card's height as defined by the game.                                        |
-| [sendtoBack()](OCTGN python api reference#sendtoBack())         | Sends the card behind all other cards on the TABLE ONLY                                  |
-| [sendToFront()](OCTGN python api reference#sendToFront())       | Sends the card in front of all other cards on the TABLE ONLY                             |
-| [peek()](OCTGN python api reference#peek())                     | Reveals the identity of the card to the local player while keeping it face-down.         |
+| [moveToTable()](OCTGN python api reference#movetotable)       | Moves a card to specified coordinates on the table.                                      |
+| [moveTo()](OCTGN python api reference#moveto)                 | Moves a card to a specified group. Top of piles if index = None.                         |
+| [moveToBottom()](OCTGN python api reference#movetobottom)     | Moves a card to the BOTTOM of a specified PILE.                                          |
+| [arrow()](OCTGN python api reference#arrow)                   | Draws an arrow from the card to another card. active = False will remove the arrow.      |
+| [setController()](OCTGN python api reference#setcontroller)   | Changes a card's controller.                                                             |
+| [getIndex](OCTGN python api reference#getindex)                 | Returns the current index (z-value) of the card in a group.                              |
+| [setIndex()](OCTGN python api reference#setindex)             | Sets the current index (z-value) of the card in a group.                                 |
+| [select()](OCTGN python api reference#select)                 | Adds the card to the current selection.                                                  |
+| [target()](OCTGN python api reference#target)                 | Targets the card, or removes target if active = False.                                   |
+| [targetedBy](OCTGN python api reference#targetedby)             | Returns the player OBJECT who is targeting the card.                                     |
+| [width()](OCTGN python api reference#width)                   | Returns the card's width as defined by the game.                                         |
+| [height()](OCTGN python api reference#height)                 | Returns the card's height as defined by the game.                                        |
+| [sendToBack()](OCTGN python api reference#sendtoback)         | Sends the card behind all other cards on the TABLE ONLY                                  |
+| [sendToFront()](OCTGN python api reference#sendtofront)       | Sends the card in front of all other cards on the TABLE ONLY                             |
+| [peek()](OCTGN python api reference#peek)                     | Reveals the identity of the card to the local player while keeping it face-down.         |
 
 # Important Guidelines
 
