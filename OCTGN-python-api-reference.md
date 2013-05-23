@@ -1,6 +1,16 @@
+Quick-Jump:
+[Global](OCTGN python api reference#global-class)
+[Player](OCTGN python api reference#player-class)
+[Group](OCTGN python api reference#group-class)
+[Table](OCTGN python api reference#table-class)
+[Pile](OCTGN python api reference#pile-class)
+[Card](OCTGN python api reference#card-class)
+
+
+# GLOBAL CLASS
 |                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
 |-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
-| [mute()](OCTGN python api reference#mute)                           | Mute's OCTGN's automatic chat log notifications.                           |                    |
+| [mu2te()](OCTGN python api reference#mute)                           | Mute's OCTGN's automatic chat log notifications.                           |                    |
 | [notify()](OCTGN python api reference#notify)                       | Sends a notification message to all players.                               |                    |
 | [whisper()](OCTGN python api reference#whisper)                     | Sends a notification message to the local player.                          |                    |
 | [rnd()](OCTGN python api reference#rnd)                             | Generates a random number between two integers.                            |                    |
@@ -15,110 +25,6 @@
 | [getGlobalVariable()](OCTGN python api reference#getglobalvariable) | Returns the value of a game-defined global variable                        |                    |
 | [setGlobalVariable()](OCTGN python api reference#setglobalvariable) | Sets the value of a game-defined global variable                           |                    |
 | [turnNumber()](OCTGN python api reference#turnnumber)               | Returns the internal turn count                                            |                    |
-
-# PLAYER CLASS
-|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
-|-----------------------------------------------------------------------|----------------------------------------------------------------------------------|--------------------|
-| [name](OCTGN python api reference#name)                               | Returns the player's name.                                                       |                    |
-| [color](OCTGN python api reference#color)                             | Returns the color associated with that player.                                   |                    |
-| [hand](OCTGN python api reference#hand)                               | Returns the player's HAND object for further manipulations                       |                    |
-| [counters](OCTGN python api reference#counters)                       | Returns dictionary of all the player's counters and their values                 |                    |
-| [piles](OCTGN python api reference#piles)                             | Returns dictionary of all the player's piles and their OBJECTS for manipulations |                    |
-| [hasInvertedTable()](OCTGN python api reference#hasinvertedtable)   | Returns TRUE if the player is on the "inverted" side B of a two-sided table.     |                    |
-| [isActivePlayer](OCTGN python api reference#isactiveplayer)           | Returns TRUE if it's currently the player's turn (Active Player)                 |                    |
-| [getGlobalVariable()](OCTGN python api reference#getglobalvariable) | Returns the value of a player's game-defined global variable                     |                    |
-| [setGlobalVariable()](OCTGN python api reference#setglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable.                       |                    |
-| [setActivePlayer()](OCTGN python api reference#setactiveplayer)     | Passes the Active Turn status to another player.                                 |                    |
-
-# GROUP CLASS
-
-|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
-|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
-| [name](OCTGN python api reference#name)         | Returns the group's name.               |                    |
-| [player](OCTGN python api reference#player)     | Returns the owner of the group.         |                    |
-| [random()](OCTGN python api reference#random) | Returns a random card inside the group. |                    |
-
-# TABLE CLASS
-
-|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
-|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
-|     [create()](OCTGN python api reference#create)     |     creates new cards onto the table, then Returns those cards     |  |
-| [offset()](OCTGN python api reference#offset)         | Returns a new tuple (x,y) slightly offset from the input (x,y)     |  |
-| [isTwoSided()](OCTGN python api reference#istwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled.                 |  |
-| [isInverted()](OCTGN python api reference#isinverted) | Returns TRUE if if the table is inverted at the given y coordinate |  |
-
-# PILE CLASS
-
-|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
-|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
-|     [top()](OCTGN python api reference#top())     |    Returns top card OBJECT in the pile if count = None, else a list of top 'count' cards.    |
-| [bottom()](OCTGN python api reference#bottom())   | Returns bottom card OBJECT in the pile if count = None, else a list of bottom 'count' cards. |
-| [shuffle()](OCTGN python api reference#shuffle()) | Securely shuffles the pile.                                                                  |
-
-# CARD CLASS
-
-|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
-|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
-| [name](OCTGN python api reference#name)                         | Returns the chat-hoverable name of the card                                              |
-| [properties](OCTGN python api reference#properties)             | Returns dictionary of all the card's custom properties and their values                  |
-| [owner](OCTGN python api reference#owner)                       | Returns the player OBJECT of the card's owner.                                           |
-| [controller](OCTGN python api reference#controller)             | Returns the player OBJECT of the card's current controller.                              |
-| [group](OCTGN python api reference#group)                       | Returns the group OBJECT that the card is currently located in.                          |
-| [markers](OCTGN python api reference#markers)                   | Returns a DICTIONARY of all markers which can be edited via python.                      |
-| [isFaceUp (get)](OCTGN python api reference#isfaceup)     | Returns TRUE if the card is face-up.                                                     |
-| [isFaceUp (set)](OCTGN python api reference#isfaceup)     | Sets card as face-up if True, or face-down if False.                                     |
-| [alternate()](OCTGN python api reference#alternate)           | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
-| [alternates()](OCTGN python api reference#alternates)         | Returns a LIST of all Alternate forms of the card, identified by their 'type' string.    |
-| [switchTo()](OCTGN python api reference#switchto)             | Switches a card to the specified Alternate form                                          |
-| [highlight (get)](OCTGN python api reference#highlight)   | Returns the current highlight color as a string.                                         |
-| [highlight (set)](OCTGN python api reference#highlight)   | Sets the current highlight color in the #HEX format                                      |
-| [orientaion (get)](OCTGN python api reference#orientaion) | Returns the current rotation of a card in 90 degree intervals.                           |
-| [orientaion (set)](OCTGN python api reference#orientaion) | Sets the rotation of the card.                                                           |
-| [position](OCTGN python api reference#position)                 | Returns the x,y coordinates of the card.                                                 |
-| [moveToTable()](OCTGN python api reference#movetotable)       | Moves a card to specified coordinates on the table.                                      |
-| [moveTo()](OCTGN python api reference#moveto)                 | Moves a card to a specified group. Top of piles if index = None.                         |
-| [moveToBottom()](OCTGN python api reference#movetobottom)     | Moves a card to the BOTTOM of a specified PILE.                                          |
-| [arrow()](OCTGN python api reference#arrow)                   | Draws an arrow from the card to another card. active = False will remove the arrow.      |
-| [setController()](OCTGN python api reference#setcontroller)   | Changes a card's controller.                                                             |
-| [getIndex](OCTGN python api reference#getindex)                 | Returns the current index (z-value) of the card in a group.                              |
-| [setIndex()](OCTGN python api reference#setindex)             | Sets the current index (z-value) of the card in a group.                                 |
-| [select()](OCTGN python api reference#select)                 | Adds the card to the current selection.                                                  |
-| [target()](OCTGN python api reference#target)                 | Targets the card, or removes target if active = False.                                   |
-| [targetedBy](OCTGN python api reference#targetedby)             | Returns the player OBJECT who is targeting the card.                                     |
-| [width()](OCTGN python api reference#width)                   | Returns the card's width as defined by the game.                                         |
-| [height()](OCTGN python api reference#height)                 | Returns the card's height as defined by the game.                                        |
-| [sendToBack()](OCTGN python api reference#sendtoback)         | Sends the card behind all other cards on the TABLE ONLY                                  |
-| [sendToFront()](OCTGN python api reference#sendtofront)       | Sends the card in front of all other cards on the TABLE ONLY                             |
-| [peek()](OCTGN python api reference#peek)                     | Reveals the identity of the card to the local player while keeping it face-down.         |
-
-# Important Guidelines
-
-As of OCTGN 0.9, the Python scripts do not enforce controlship on the object they manipulate. It is not safe to change the state of cards or groups you don't control, even though the script would let you do that. The only functions that are safe to use on elements you don't control are target, highlight, counters and markers manipulations. Of course you can read the state of any element.
-So be very careful to always filter the cards you touch. DO NOT use (c for c in table); DO use (c for c in table if c.controller == me).
-
-In general you want to use OCTGN-provided rnd(min, max) function to randomly choose a number rather than Python's built-in functions. This is because rnd() is a distributed operation and other players can check that you don't cheat when choosing the number.
-
-Avoid keeping references to cards in the game. Remember that between script executions, or even during asynchronous operations such as shuffle(), rnd() or reveal(), the game state may change and cards may be destroyed, moved, and so on. Not following this guideline may lead to your script crashing.
-
-# Tip: how to select cards
-
-Python has nice comprehensions to select objects. Here's a way to get all Land cards you control on the table:
-
-```python
-      cards = (card for card in table
-                    if card.controller == me
-                    and re.search(r'\bLand\b', card.type))
-```
-
-re is the Regular Expression engine built-into Python, which is very useful to perform text matching. You need to import it first:
-
-```python
-    import re
-```
-
-The expression above: re.search(r'\bHero\b', card.type) checks whether the word 'Hero' (\b are marking word boundaries in a RegExp) appears into card.type.
-
-# Global functions
 
 ###mute()
 
@@ -240,19 +146,20 @@ stores the value into the variable defined in the server's globalVariables.
 
 NOTE: setGlobalVariable stores the variable as a string.
 
-## me
-Player variable representing the local player. You should not overwrite its value.
 
-## table
-
-Table variable representing the table. You should not overwrite its value.
-
-## players
-
-An array of type Player representing an unordered list of all players in the game. 
-
-
-# Player class
+# PLAYER CLASS
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------------|--------------------|
+| [name](OCTGN python api reference#name)                               | Returns the player's name.                                                       |                    |
+| [color](OCTGN python api reference#color)                             | Returns the color associated with that player.                                   |                    |
+| [hand](OCTGN python api reference#hand)                               | Returns the player's HAND object for further manipulations                       |                    |
+| [counters](OCTGN python api reference#counters)                       | Returns dictionary of all the player's counters and their values                 |                    |
+| [piles](OCTGN python api reference#piles)                             | Returns dictionary of all the player's piles and their OBJECTS for manipulations |                    |
+| [hasInvertedTable()](OCTGN python api reference#hasinvertedtable)   | Returns TRUE if the player is on the "inverted" side B of a two-sided table.     |                    |
+| [isActivePlayer](OCTGN python api reference#isactiveplayer)           | Returns TRUE if it's currently the player's turn (Active Player)                 |                    |
+| [getGlobalVariable()](OCTGN python api reference#getglobalvariable) | Returns the value of a player's game-defined global variable                     |                    |
+| [setGlobalVariable()](OCTGN python api reference#setglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable.                       |                    |
+| [setActivePlayer()](OCTGN python api reference#setactiveplayer)     | Passes the Active Turn status to another player.                                 |                    |
 
 The Player class provides dynamic properties to easily access game-defined piles and counters, e.g. me.Deck or me.Score.
 Those dynamic properties are case-insensitive. If the pile or counter name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: me.piles["Discard Pile"] or me.counters["Victory Points"] . Note that the hand is a regular property, hence it IS case-sensitive. Always use: me.hand.
@@ -329,7 +236,13 @@ NOTE: You can only store or modify variables in your own class, i.e.
     me.setGlobalVariable(variable, value)
 ```
 
-# Group classes (all Table, Hand and Pile)
+# GROUP CLASS
+
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
+| [name](OCTGN python api reference#name)         | Returns the group's name.               |                    |
+| [player](OCTGN python api reference#player)     | Returns the owner of the group.         |                    |
+| [random()](OCTGN python api reference#random) | Returns a random card inside the group. |                    |
 
 Group classes behave like read-only collections. You can count the number of cards len(table), access a specific card me.Deck[3], take a slice me.hand[2:5] or iterate them for c in table.
 
@@ -346,8 +259,15 @@ Read-only; the owner of this group.
 
 Returns a random card inside the group, or None if the group is empty.
 
+# TABLE CLASS
 
-# Table class
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
+|     [create()](OCTGN python api reference#create)     |     creates new cards onto the table, then Returns those cards     |  |
+| [offset()](OCTGN python api reference#offset)         | Returns a new tuple (x,y) slightly offset from the input (x,y)     |  |
+| [isTwoSided()](OCTGN python api reference#istwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled.                 |  |
+| [isInverted()](OCTGN python api reference#isinverted) | Returns TRUE if if the table is inverted at the given y coordinate |  |
+
 
 ###create()
 
@@ -370,13 +290,14 @@ Returns true if the table is two-sided.
 
 Returns true if the table is inverted at the y coordinated specified. 
 
+# PILE CLASS
 
-# Hand class
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
+|     [top()](OCTGN python api reference#top())     |    Returns top card OBJECT in the pile if count = None, else a list of top 'count' cards.    |
+| [bottom()](OCTGN python api reference#bottom())   | Returns bottom card OBJECT in the pile if count = None, else a list of bottom 'count' cards. |
+| [shuffle()](OCTGN python api reference#shuffle()) | Securely shuffles the pile.                                                                  |
 
-Hand doesn't add anything to Group.
-
-
-# Pile class
 
 ###top()
 
@@ -398,6 +319,41 @@ See "Top" for examples.
 
 Securely shuffles the pile. 
 
+# CARD CLASS
+
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
+| [name](OCTGN python api reference#name)                         | Returns the chat-hoverable name of the card                                              |
+| [properties](OCTGN python api reference#properties)             | Returns dictionary of all the card's custom properties and their values                  |
+| [owner](OCTGN python api reference#owner)                       | Returns the player OBJECT of the card's owner.                                           |
+| [controller](OCTGN python api reference#controller)             | Returns the player OBJECT of the card's current controller.                              |
+| [group](OCTGN python api reference#group)                       | Returns the group OBJECT that the card is currently located in.                          |
+| [markers](OCTGN python api reference#markers)                   | Returns a DICTIONARY of all markers which can be edited via python.                      |
+| [isFaceUp (get)](OCTGN python api reference#isfaceup)     | Returns TRUE if the card is face-up.                                                     |
+| [isFaceUp (set)](OCTGN python api reference#isfaceup)     | Sets card as face-up if True, or face-down if False.                                     |
+| [alternate()](OCTGN python api reference#alternate)           | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
+| [alternates()](OCTGN python api reference#alternates)         | Returns a LIST of all Alternate forms of the card, identified by their 'type' string.    |
+| [switchTo()](OCTGN python api reference#switchto)             | Switches a card to the specified Alternate form                                          |
+| [highlight (get)](OCTGN python api reference#highlight)   | Returns the current highlight color as a string.                                         |
+| [highlight (set)](OCTGN python api reference#highlight)   | Sets the current highlight color in the #HEX format                                      |
+| [orientaion (get)](OCTGN python api reference#orientaion) | Returns the current rotation of a card in 90 degree intervals.                           |
+| [orientaion (set)](OCTGN python api reference#orientaion) | Sets the rotation of the card.                                                           |
+| [position](OCTGN python api reference#position)                 | Returns the x,y coordinates of the card.                                                 |
+| [moveToTable()](OCTGN python api reference#movetotable)       | Moves a card to specified coordinates on the table.                                      |
+| [moveTo()](OCTGN python api reference#moveto)                 | Moves a card to a specified group. Top of piles if index = None.                         |
+| [moveToBottom()](OCTGN python api reference#movetobottom)     | Moves a card to the BOTTOM of a specified PILE.                                          |
+| [arrow()](OCTGN python api reference#arrow)                   | Draws an arrow from the card to another card. active = False will remove the arrow.      |
+| [setController()](OCTGN python api reference#setcontroller)   | Changes a card's controller.                                                             |
+| [getIndex](OCTGN python api reference#getindex)                 | Returns the current index (z-value) of the card in a group.                              |
+| [setIndex()](OCTGN python api reference#setindex)             | Sets the current index (z-value) of the card in a group.                                 |
+| [select()](OCTGN python api reference#select)                 | Adds the card to the current selection.                                                  |
+| [target()](OCTGN python api reference#target)                 | Targets the card, or removes target if active = False.                                   |
+| [targetedBy](OCTGN python api reference#targetedby)             | Returns the player OBJECT who is targeting the card.                                     |
+| [width()](OCTGN python api reference#width)                   | Returns the card's width as defined by the game.                                         |
+| [height()](OCTGN python api reference#height)                 | Returns the card's height as defined by the game.                                        |
+| [sendToBack()](OCTGN python api reference#sendtoback)         | Sends the card behind all other cards on the TABLE ONLY                                  |
+| [sendToFront()](OCTGN python api reference#sendtofront)       | Sends the card in front of all other cards on the TABLE ONLY                             |
+| [peek()](OCTGN python api reference#peek)                     | Reveals the identity of the card to the local player while keeping it face-down.         |
 
 # Card class
 
@@ -414,7 +370,7 @@ Read-only; returns the name of the card.
 
 ###properties
 
-Read-only; dictionnary of custom properties as defined by the game. Keys are property names (case-insensitive); Values are actual properties values.
+Read-only; dictionary of custom properties as defined by the game. Keys are property names (case-insensitive); Values are actual properties values.
 
 ###owner
 
@@ -579,3 +535,49 @@ Static method; returns the card width as defined by the game.
 ###height()
 
 Static method; returns the card height as defined by the game.
+
+
+
+# EXTRA STUFF
+
+# Important Guidelines
+
+As of OCTGN 0.9, the Python scripts do not enforce controlship on the object they manipulate. It is not safe to change the state of cards or groups you don't control, even though the script would let you do that. The only functions that are safe to use on elements you don't control are target, highlight, counters and markers manipulations. Of course you can read the state of any element.
+So be very careful to always filter the cards you touch. DO NOT use (c for c in table); DO use (c for c in table if c.controller == me).
+
+In general you want to use OCTGN-provided rnd(min, max) function to randomly choose a number rather than Python's built-in functions. This is because rnd() is a distributed operation and other players can check that you don't cheat when choosing the number.
+
+Avoid keeping references to cards in the game. Remember that between script executions, or even during asynchronous operations such as shuffle(), rnd() or reveal(), the game state may change and cards may be destroyed, moved, and so on. Not following this guideline may lead to your script crashing.
+
+# Tip: how to select cards
+
+Python has nice comprehensions to select objects. Here's a way to get all Land cards you control on the table:
+
+```python
+      cards = (card for card in table
+                    if card.controller == me
+                    and re.search(r'\bLand\b', card.type))
+```
+
+re is the Regular Expression engine built-into Python, which is very useful to perform text matching. You need to import it first:
+
+```python
+    import re
+```
+
+The expression above: re.search(r'\bHero\b', card.type) checks whether the word 'Hero' (\b are marking word boundaries in a RegExp) appears into card.type.
+
+# Global functions
+
+
+
+## me
+Player variable representing the local player. You should not overwrite its value.
+
+## table
+
+Table variable representing the table. You should not overwrite its value.
+
+## players
+
+An array of type Player representing an unordered list of all players in the game. 
