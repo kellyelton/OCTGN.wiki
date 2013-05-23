@@ -277,7 +277,7 @@ All API functions in the Table Class require the Table object to be specified.
 The ```<groupaction>``` game action defined by the game definition will pass the Table object to the python function as a parameter, if the action is being triggered from the Table.
 
 |                                                            |                        DESCRIPTION                                 | DATE/VERSION ADDED |
-|------------------------------------------- ----------------|--------------------------------------------------------------------|--------------------|
+|-----------------------------------------------------------|--------------------------------------------------------------------|--------------------|
 |     [create()](OCTGN python api reference#tablecreate)     |     creates new cards onto the table, then Returns those cards     |                    |
 | [offset()](OCTGN python api reference#tableoffset)         | Returns a new tuple (x,y) slightly offset from the input (x,y)     |                    |
 | [isTwoSided()](OCTGN python api reference#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled.                 |                    |
