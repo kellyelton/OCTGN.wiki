@@ -294,9 +294,9 @@ Returns true if the table is inverted at the y coordinated specified.
 
 |                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
 |-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
-|     [top()](OCTGN python api reference#piletop())     |    Returns top card OBJECT in the pile if count = None, else a list of top 'count' cards.    |
-| [bottom()](OCTGN python api reference#pilebottom())   | Returns bottom card OBJECT in the pile if count = None, else a list of bottom 'count' cards. |
-| [shuffle()](OCTGN python api reference#pileshuffle()) | Securely shuffles the pile.                                                                  |
+|     [top()](OCTGN python api reference#piletop)     |    Returns top card OBJECT in the pile if count = None, else a list of top 'count' cards.    |
+| [bottom()](OCTGN python api reference#pilebottom)   | Returns bottom card OBJECT in the pile if count = None, else a list of bottom 'count' cards. |
+| [shuffle()](OCTGN python api reference#pileshuffle) | Securely shuffles the pile.                                                                  |
 
 
 ###pile.top()
