@@ -1,21 +1,95 @@
-  **Global**|**Player**|**Group**|**Table**|**Pile**|**Card**|**Card**
-  ----| ---|--- | --- | ---| --- | ---
-<a href="#global_mute">mute()</a>|<a href="#player_name">name</a>|<a href="#group_name">name</a>|<a href="#table_create">create()</a>|<a href="#pile_top">top()</a>|<a href="#card_model">model</a>|<a href="#card_getIndex">getIndex()</a>
-<a href="#global_notify">notify()</a>|<a href="#player_color">color</a>**|<a href="#group_player">player</a>|<a href="#table_offset">offset()</a>|<a href="#pile_bottom">bottom()</a>|<a href="#card_name">name</a>|<a href="#card_setIndex">setIndex()</a>
-<a href="#global_whisper">whisper()</a>|<a href="#player_hand">hand</a>|<a href="#group_random">random()</a>|<a href="#table_isTwoSided">isTwoSided()</a>**|<a href="#pile_shuffle">shuffle()</a>|<a href="#card_properties">properties</a>|<a href="#card_markers">markers</a>
-<a href="#global_rnd">rnd()</a>|<a href="#player_counters">counters</a>||<a href="#table_isInverted">isInverted()</a>||<a href="#card_owner">owner</a>|<a href="#card_moveTo">moveTo()</a>
-<a href="#global_webRead">webRead()</a>**|<a href="#player_piles">piles</a>||||<a href="#card_controller">controller</a>|<a href="#card_moveToBottom">moveToBottom()</a>
-<a href="#global_openUrl">openUrl()</a>**|<a href="#player_hasInvertedTable">hasInvertedTable()</a>**||||<a href="#card_group">group</a>|<a href="#card_moveToTable">moveToTable</a>
-<a href="#global_confirm">confirm()</a>|<a href="#player_isActivePlayer">isActivePlayer()</a>||||<a href="#card_isFaceUp">isFaceUp</a>|<a href="#card_select">select()</a>
-<a href="#global_askInteger">askInteger()</a>|<a href="#player_getGlobalVariable">getGlobalVariable()</a>**||||<a href="#card_alternate">alternate()</a> **3.1 NEW!**|<a href="#card_target">target()</a>
-<a href="#global_askMarker">askMarker()</a>|<a href="#player_setGlobalVariable">setGlobalVariable()</a>**||||<a href="#card_alternates">alternates()</a> **3.1 NEW!**|<a href="#card_targetedBy">targetedBy</a>
-<a href="#global_askCard">askCard()</a>|<a href="#player_setActivePlayer">setActivePlayer()</a>**||||<a href="#card_switchTo">switchTo()</a> **3.1 NEW!**|<a href="#card_width">width()</a>
-<a href="#global_version">version()</a>**|||||<a href="#card_highlight">highlight</a>|<a href="#card_height">height()</a>
-<a href="#global_gameVersion">gameVersion()</a>**|||||<a href="#card_position">position</a>|
-<a href="#global_getGlobalVariable">getGlobalVariable()</a>**|||||<a href="#card_orientation">orientaion</a>|<a href="#card_sendToBack">sendtoBack()</a>|
-<a href="#global_setGlobalVariable">setGlobalVariable()</a>**|||||<a href="#card_arrow">arrow() **</a>|<a href="#card_sendToFront">sendToFront()</a>|
-<a href="#global_turnNumber">turnNumber()**</a>**|||||<a href="#card_setController">setController()**</a>**|<a href="#card_peek">peek()</a>**|
-** denotes new in Octgn 3
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
+| [mute()](OCTGN python api reference#mute)                           | Mute's OCTGN's automatic chat log notifications.                           |                    |
+| [notify()](OCTGN python api reference#notify)                       | Sends a notification message to all players.                               |                    |
+| [whisper()](OCTGN python api reference#whisper)                     | Sends a notification message to the local player.                          |                    |
+| [rnd()](OCTGN python api reference#rnd)                             | Generates a random number between two integers.                            |                    |
+| [webRead()](OCTGN python api reference#webRead)                     | Reads the contents of a URL and the HTTP status code.                      |                    |
+| [openUrl()](OCTGN python api reference#openUrl)                     | Opens the URL in your default browser.                                     |                    |
+| [confirm()](OCTGN python api reference#confirm)                     | Creates a yes/no dialog box                                                |                    |
+| [askInteger()](OCTGN python api reference#askInteger)               | Creates a dialog box to input a number                                     |                    |
+| [askMarker()](OCTGN python api reference#askMarker)                 | Shows a dialog box so that the user can choose a marker type and quantity. |                    |
+| [askCard()](OCTGN python api reference#askCard)                     | Shows a dialog box so that the user can choose a card type and quantity.   |                    |
+| [version()](OCTGN python api reference#version)                     | Returns OCTGN's current version                                            |                    |
+| [gameVersion()](OCTGN python api reference#gameVersion)             | Returns the game definition's current version                              |                    |
+| [getGlobalVariable()](OCTGN python api reference#getGlobalVariable) | Returns the value of a game-defined global variable                        |                    |
+| [setGlobalVariable()](OCTGN python api reference#setGlobalVariable) | Sets the value of a game-defined global variable                           |                    |
+| [turnNumber()](OCTGN python api reference#turnNumber)               | Returns the internal turn count                                            |                    |
+
+# PLAYER CLASS
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------------|--------------------|
+| [name](OCTGN python api reference#name)                               | Returns the player's name.                                                       |                    |
+| [color](OCTGN python api reference#color)                             | Returns the color associated with that player.                                   |                    |
+| [hand](OCTGN python api reference#hand)                               | Returns the player's HAND object for further manipulations                       |                    |
+| [counters](OCTGN python api reference#counters)                       | Returns dictionary of all the player's counters and their values                 |                    |
+| [piles](OCTGN python api reference#piles)                             | Returns dictionary of all the player's piles and their OBJECTS for manipulations |                    |
+| [hasInvertedTable()](OCTGN python api reference#hasInvertedTable())   | Returns TRUE if the player is on the "inverted" side B of a two-sided table.     |                    |
+| [isActivePlayer](OCTGN python api reference#isActivePlayer)           | Returns TRUE if it's currently the player's turn (Active Player)                 |                    |
+| [getGlobalVariable()](OCTGN python api reference#getGlobalVariable()) | Returns the value of a player's game-defined global variable                     |                    |
+| [setGlobalVariable()](OCTGN python api reference#setGlobalVariable()) | Sets the LOCAL PLAYER ONLY's game-defined global variable.                       |                    |
+| [setActivePlayer()](OCTGN python api reference#setActivePlayer())     | Passes the Active Turn status to another player.                                 |                    |
+
+# GROUP CLASS
+
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
+| [name](OCTGN python api reference#name)         | Returns the group's name.               |                    |
+| [player](OCTGN python api reference#player)     | Returns the owner of the group.         |                    |
+| [random()](OCTGN python api reference#random()) | Returns a random card inside the group. |                    |
+
+# TABLE CLASS
+
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
+|     [create()](OCTGN python api reference#create())     |     creates new cards onto the table, then Returns those cards     |  |
+| [offset()](OCTGN python api reference#offset())         | Returns a new tuple (x,y) slightly offset from the input (x,y)     |  |
+| [isTwoSided()](OCTGN python api reference#isTwoSided()) | Returns TRUE if 'Use Two-Sided Table" was enabled.                 |  |
+| [isInverted()](OCTGN python api reference#isInverted()) | Returns TRUE if if the table is inverted at the given y coordinate |  |
+
+# PILE CLASS
+
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
+|     [top()](OCTGN python api reference#top())     |    Returns top card OBJECT in the pile if count = None, else a list of top 'count' cards.    |
+| [bottom()](OCTGN python api reference#bottom())   | Returns bottom card OBJECT in the pile if count = None, else a list of bottom 'count' cards. |
+| [shuffle()](OCTGN python api reference#shuffle()) | Securely shuffles the pile.                                                                  |
+
+# CARD CLASS
+
+|                                                |                                DESCRIPTION                                 | DATE/VERSION ADDED |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
+| [name](OCTGN python api reference#name)                         | Returns the chat-hoverable name of the card                                              |
+| [properties](OCTGN python api reference#properties)             | Returns dictionary of all the card's custom properties and their values                  |
+| [owner](OCTGN python api reference#owner)                       | Returns the player OBJECT of the card's owner.                                           |
+| [controller](OCTGN python api reference#controller)             | Returns the player OBJECT of the card's current controller.                              |
+| [group](OCTGN python api reference#group)                       | Returns the group OBJECT that the card is currently located in.                          |
+| [markers](OCTGN python api reference#markers)                   | Returns a DICTIONARY of all markers which can be edited via python.                      |
+| [isFaceUp (get)](OCTGN python api reference#isFaceUp (get))     | Returns TRUE if the card is face-up.                                                     |
+| [isFaceUp (set)](OCTGN python api reference#isFaceUp (set))     | Sets card as face-up if True, or face-down if False.                                     |
+| [alternate()](OCTGN python api reference#alternate())           | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
+| [alternates()](OCTGN python api reference#alternates())         | Returns a LIST of all Alternate forms of the card, identified by their 'type' string.    |
+| [switchTo()](OCTGN python api reference#switchTo())             | Switches a card to the specified Alternate form                                          |
+| [highlight (get)](OCTGN python api reference#highlight (get))   | Returns the current highlight color as a string.                                         |
+| [highlight (set)](OCTGN python api reference#highlight (set))   | Sets the current highlight color in the #HEX format                                      |
+| [orientaion (get)](OCTGN python api reference#orientaion (get)) | Returns the current rotation of a card in 90 degree intervals.                           |
+| [orientaion (set)](OCTGN python api reference#orientaion (set)) | Sets the rotation of the card.                                                           |
+| [position](OCTGN python api reference#position)                 | Returns the x,y coordinates of the card.                                                 |
+| [moveToTable()](OCTGN python api reference#moveToTable())       | Moves a card to specified coordinates on the table.                                      |
+| [moveTo()](OCTGN python api reference#moveTo())                 | Moves a card to a specified group. Top of piles if index = None.                         |
+| [moveToBottom()](OCTGN python api reference#moveToBottom())     | Moves a card to the BOTTOM of a specified PILE.                                          |
+| [arrow()](OCTGN python api reference#arrow())                   | Draws an arrow from the card to another card. active = False will remove the arrow.      |
+| [setController()](OCTGN python api reference#setController())   | Changes a card's controller.                                                             |
+| [getIndex](OCTGN python api reference#getIndex)                 | Returns the current index (z-value) of the card in a group.                              |
+| [setIndex()](OCTGN python api reference#setIndex())             | Sets the current index (z-value) of the card in a group.                                 |
+| [select()](OCTGN python api reference#select())                 | Adds the card to the current selection.                                                  |
+| [target()](OCTGN python api reference#target())                 | Targets the card, or removes target if active = False.                                   |
+| [targetedBy](OCTGN python api reference#targetedBy)             | Returns the player OBJECT who is targeting the card.                                     |
+| [width()](OCTGN python api reference#width())                   | Returns the card's width as defined by the game.                                         |
+| [height()](OCTGN python api reference#height())                 | Returns the card's height as defined by the game.                                        |
+| [sendtoBack()](OCTGN python api reference#sendtoBack())         | Sends the card behind all other cards on the TABLE ONLY                                  |
+| [sendToFront()](OCTGN python api reference#sendToFront())       | Sends the card in front of all other cards on the TABLE ONLY                             |
+| [peek()](OCTGN python api reference#peek())                     | Reveals the identity of the card to the local player while keeping it face-down.         |
 
 # Important Guidelines
 
@@ -46,7 +120,7 @@ The expression above: re.search(r'\bHero\b', card.type) checks whether the word 
 
 # Global functions
 
-## <a name="global_mute">mute()</a>
+###mute()
 
 Stops OCTGN from automatically logging messages. This only applies to the context of the executed action and OCTGN is automatically "unmuted" when it ends.
 If you want to "unmute" during the execution of the action, mute() returns a context manager usable in with statement:
@@ -57,7 +131,7 @@ If you want to "unmute" during the execution of the action, mute() returns a con
       pass # Here it isn't
 ```
 
-## <a name="global_notify">notify(message)</a>
+###notify()
 
 Writes message in the chat log.
 If you use the built-in format function to create your message, Players are automatically replaced by their nicknames and Cards are replaced by their name, in a "hoverable" way.
@@ -66,16 +140,16 @@ If you use the built-in format function to create your message, Players are auto
       notify("{} plays {} from his hand.".format(me, card))
 ```
 
-## <a name="global_whisper">whisper(message)</a>
+###whisper()
 
 Writes message in the chat log of the local player only. See also notify.
 
-## <a name="global_rnd">rnd(min, max)</a>
+###rnd()
 
 Returns a random number between min and max inclusive.
 This method is generally better than Python's built-in functions because it is distributed. Other players can check that you don't cheat while choosing the number.
 
-## <a name="global_webRead">webRead(url, timeout)</a> *New in Octgn 3*
+###webRead()
 
 NEW IN 3.0.1.25: a timeout period, in milliseconds, can now be included.
 
@@ -85,22 +159,22 @@ The intended purpose of this method is to allow python to read .txt files hosted
 
 NOTE:  Only .txt files are recommended to be used with webRead.
 
-## <a name="global_openUrl">openUrl(url)</a>
+###openUrl()
 *New in Octgn 3*
 
 Opens the user's default web browser to the specified URL.  It asks the user's permission first to allow for URL verification.  Please be responsible when using this method.
 
-## <a name="global_turnNumber">turnNumber()</a>
+###turnNumber()
 *New in Octgn 3*
 
 Read-only: Returns the current turn number as an integer (from the internal turn counter) 
 
-## <a name="global_confirm">confirm(message)</a>
+###confirm()
 
 Asks the user a confirmation, displaying message in a dialog box.
 Returns True if the user answers Yes, False otherwise.
 
-## <a name="global_askInteger">askInteger(question, defaultAnswer)</a>
+###askInteger()
 
 Shows a dialog box with question and defaultAnswer. The user must provide a positive integer.
 Returns the provided integer, or None if the user closes the window instead.
@@ -111,7 +185,7 @@ Returns the provided integer, or None if the user closes the window instead.
       for c in me.Deck.top(count): c.moveTo(me.hand)
 ```
 
-## <a name="global_askMarker">askMarker()</a>
+###askMarker()
 
 Shows a dialog box so that the user can choose a marker type and quantity.
 Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any marker (closes the window).
@@ -122,7 +196,7 @@ Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any 
       card.markers[marker] += qty
 ```
 
-## <a name="global_askCard">askCard(properties = {}, operator = None)</a>
+###askCard()
 
 _This function is case insensitive_
 
@@ -142,24 +216,24 @@ The `properties` parameter should follow the proper Python syntax for dictionari
       table.create(card, x, y, quantity)
 ```
 
-## <a name="global_version">version</a>
+###version()
 *New in Octgn 3*
 
 Returns the version of OCTGN that the user is using.
 
-## <a name="global_gameVersion">gameVersion</a>
+###gameVersion()
 *New in Octgn 3*
 
 Returns the version of the game definition that the user is using. 
 
-## <a name="global_getGlobalVariable">getGlobalVariable(variable)</a>
+###getGlobalVariable()
 *New in Octgn 3*
 
 returns the variable stored in the server's globalVariables.
 
 NOTE: The global variables are stored as strings and must be converted to the data type you require (int, dict, list, etc.) after calling this function.
 
-## <a name="global_setGlobalVariable">setGlobalVariable(variable, value)</a>
+###setGlobalVariable()
 *New in Octgn 3*
 
 stores the value into the variable defined in the server's globalVariables.
@@ -183,20 +257,20 @@ An array of type Player representing an unordered list of all players in the gam
 The Player class provides dynamic properties to easily access game-defined piles and counters, e.g. me.Deck or me.Score.
 Those dynamic properties are case-insensitive. If the pile or counter name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: me.piles["Discard Pile"] or me.counters["Victory Points"] . Note that the hand is a regular property, hence it IS case-sensitive. Always use: me.hand.
 
-## <a name="player_name">name</a>
+###name
 
 Read-only; nickname of this player.
 
-## <a name="player_color">color</a>
+###color
 *New in Octgn 3*
 
 Read-only; a string representing the color assigned to the player. Returns a color formated in html notation: #000000.
 
-## <a name="player_hand">hand</hand>
+###hand
 
 Read-only; instance of Hand, or None if this game doesn't use hands.
 
-## <a name="player_counters">counters</a>
+###counters
 
 Read-only; dictionnary containing this player's counters. Keys are names (case-insensitive); Values are Counter object, that have two properties: name and value (settable).
 If the counter name is a valid Python identifier, its value can be accessed directly from the Player object.
@@ -206,23 +280,23 @@ If the counter name is a valid Python identifier, its value can be accessed dire
       me.counters['Score'].value += 1
 ```
 
-## <a name="player_piles">piles</a>
+###piles
 
 Read-only; dictionnary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances.
 
-## <a name="player_hasInvertedTable">hasInvertedTable()</a>
+###hasInvertedTable()
 *New in Octgn 3*
 
 Read-only; a boolean value determining if the player has an inverted table. 
 
 NOTE:Will return TRUE if the player is on the "inverted side" (side B)of a two-sided table. 
 
-## <a name="player_isActivePlayer">isActivePlayer</a>
+###isActivePlayer
 *New in Octgn 3*
 
 Read-only; a boolean value determining if it is the player's turn.
 
-## <a name="player_setActivePlayer">setActivePlayer()</a>
+###setActivePlayer()
 *New in Octgn 3*
 
 Will pass the turn to the indicated player.  This function works identically to clicking the green "end turn" buttons on the player tabs, and will do nothing if you try to pass to the player who is already the active player.
@@ -231,7 +305,7 @@ NOTE: This function is used to PASS THE TURN only! You cannot use it to take con
 
 For 2 player games, always use players[1].setActivePlayer() to pass the turn to your opponent (who is always at the [1] index of the players list.
 
-## <a name="player_getGlobalVariable">getGlobalVariable(variable)</a>
+###getGlobalVariable()
 *New in Octgn 3*
 
 returns the variable stored in the player class's globalVariables. Python can read the variable stored by any player via:
@@ -242,7 +316,7 @@ returns the variable stored in the player class's globalVariables. Python can re
 
 NOTE: The global variables are stored as strings and must be converted to the data type you require (int, dict, list, etc.) after calling this function.
 
-## <a name="player_setGlobalVariable">setGlobalVariable(variable, value)</a>
+###setGlobalVariable()
 *New in Octgn 3*
 
 stores the value into the variable defined in the player class's globalVariables.
@@ -261,38 +335,38 @@ Group classes behave like read-only collections. You can count the number of car
 
 Note that you can't modify this collection directly, use card.moveTo() and card.moveToTable instead.
 
-## <a name="group_name">name</a>
+###name
 Read-only; the name of this group.
 
-## <a name="group_player">player</a>
+###player
 
 Read-only; the owner of this group.
 
-## <a name="group_random">random()</a>
+###random()
 
 Returns a random card inside the group, or None if the group is empty.
 
 
 # Table class
 
-## <a name="table_create">create(model, x, y, quantity = 1, persist = False)</a>
+###create()
 
 Creates quantity new cards on the table, at position (x, y).
 If persist is False, the cards vanish when they leave the table.
 Each card created is of type given by model, which is a guid (as string). You can either pass a constant, or ask the user to choose such a guid by using askCard().
 This method returns the newly created cards for further manipulation by the script. If quantity is 1 the card is directly returned. Otherwise an array of Card is returned. If the model/guid doesn't exist in the database, this method will return None instead.
 
-## <a name="table_offset">offset(x,y)</a>
+###offset()
 
 Returns a new couple (x,y) slightly offset with respect to the (x,y) input position.
 This method does a non-trivial work as it takes into account whether the table is two-sided, if y is in the inverted zone and the size of the cards.
 
-## <a name="table_isTwoSided">isTwoSided()</a>
+###isTwoSided()
 *New in Octgn 3*
 
 Returns true if the table is two-sided. 
 
-## <a name="table_isInverted">isInverted(y)</a>
+###isInverted()
 
 Returns true if the table is inverted at the y coordinated specified. 
 
@@ -304,7 +378,7 @@ Hand doesn't add anything to Group.
 
 # Pile class
 
-## <a name="pile_top">top(count = None)</a>
+###top()
 
 If count is None returns the top card of the pile, or None if the pile is empty.
 Otherwise returns an array with the top count cards (as much as possible).
@@ -314,13 +388,13 @@ Otherwise returns an array with the top count cards (as much as possible).
       for c in me.Deck.top(10): c.moveTo(me.Discard)
 ```
 
-## <a name="pile_bottom">bottom(count = None)</a>
+###bottom()
 
 If count is None returns the bottom card of the pile, or None if the pile is empty.
 Otherwise returns an array with the bottom count cards (as much as possible).
 See "Top" for examples.
 
-## <a name="pile_shuffle">shuffle()</a>
+###shuffle()
 
 Securely shuffles the pile. 
 
@@ -330,61 +404,61 @@ Securely shuffles the pile.
 The Card class provides dynamic properties to easily access game-defined properties, e.g. card.Type or card.Cost.
 Those dynamic properties are case-insensitive. If the property name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: card.properties["White Magic"].
 
-## <a name="card_model">model</a>
+###model
 
 Read-only; returns the GUID (as a string) of the card type.
 
-## <a name="card_name">name</a>
+###name
 
 Read-only; returns the name of the card.
 
-## <a name="card_properties">properties</a>
+###properties
 
 Read-only; dictionnary of custom properties as defined by the game. Keys are property names (case-insensitive); Values are actual properties values.
 
-## <a name="card_owner">owner</a>
+###owner
 
 Read-only; player who owns that card.
 
-## <a name="card_controller">controller</a>
+###controller
 
 Read-only; player who currently controls that card.
 
-## <a name="card_group">group</a>
+###group
 
 Read-only; the group this card is currently in. 
 
 Note: use moveTo() or moveToTable to change group.
 
-## <a name="card_isFaceUp">isFaceUp</a>
+###isFaceUp
 
 True if the card is face up, False otherwise.
 card.isFaceUp = not card.isFaceUp # Toggle the card face up / down
 
-## <a name="card_alternate">alternate()</a>
+###alternate()
 *New in Octgn 3.1*
 
 If the card is in one of its Alternate forms, this will return the 'type' string of the alternate.
 
 If the card is in its Original (default) form, this will return '' instead.
 
-## <a name="card_alternates">alternates()</a>
+###alternates()
 *New in Octgn 3.1*
 
 Returns a list of all Alternate forms of a card, identified by their 'type' strings.
 
-## <a name="card_switchTo">switchTo(type)</a>
+###switchTo()
 *New in Octgn 3.1*
 
 Swaps the card to its alternate form 'type', if one exists.
 If type is empty, it will revert to its original form.
 
-## <a name="card_peek">peek()</a>
+###peek()
 *New in Octgn 3*
 
 Reveals the identity of the card to the local player. This is identical to manually right-clicking and selecting "Peek at Card"
 
-## <a name="card_setController">setController(player)</a>
+###setController()
 *New in Octgn 3*
 
 This function combines these built-in right-click actions: "pass control to --> player", and "take control" depending on who the current controller of the card is.  Will do nothing if the specified player already controls the card.
@@ -393,7 +467,7 @@ examples:
 - card.setController(me)   #will take control of the card
 - card.setController(players[1])   #will pass control to your opponent (in two-player games)
 
-## <a name="card_orientation">orientation</a>
+###orientation
 
 One of the four constants Rot0, Rot90, Rot180 and Rot270. Note that those constants combine: Rot270 = Rot180 | Rot90.
 ```
@@ -403,7 +477,7 @@ card.orientation |= Rot180 # Flip card
 card.orientation &= ~Rot180 # Unflip card
 ```
 
-## <a name="card_highlight">highlight</a>
+###highlight
 
 Read or write a color in format "#rrggbb" (hex) which is used to highlight the card, or None.
 It is advised to declare constants to ease using this property.
@@ -414,29 +488,29 @@ It is advised to declare constants to ease using this property.
       position
 ```
 
-## <a name="card_position">position</a>
+###position
 
 Read-only; couple (x, y) indicating the card's position on table. Use moveToTable(x,y) to move the card.
 
-## <a name="card_sendToBack">sendToBack()</a>
+###sendToBack()
 
 Only works on table. Sends the card behind all other cards on the table.
 
-## <a name="card_sendToFront">sendToFront()</a>
+###sendToFront()
 
 Only works on table. Sends the card on top of all other cards on the table.
 
-## <a name="card_getIndex">getIndex()</a>
+###getIndex()
 
 Gets the index of the card in the pile or group. index is an integer value >=0.
 
 NOTE: This can change after getting the index if a card is moved, added or removed from the table in any fashion.
 
-## <a name="card_setIndex">setIndex(index)</a>
+###setIndex(index)
 
 Only works on table. Moves the card to index index. Index is the z coordinate of the card, or how far from the top the card is located. 0 is the bottom of all cards. 
 
-## <a name="card_markers">markers</a>
+###markers
 
 Read-only; a dictionary containing all markers set on the card, and the quantity associated with them.
 Keys are a couple ("name", "guid") used to identify the specific marker; Values are the quantity of markers (can be set).
@@ -458,22 +532,22 @@ The GUIDs for OCTGN's internal markers are "00000000-0000-0000-0000-00000000000#
       7 - brown
       8 - yellow
 
-## <a name="card_moveTo">moveTo(group, index = None)</a>
+###moveTo()
 
 Move the card to group or change index inside group.
 If index is None the card is moved to the top of piles, and to the end of hands.
 
-## <a name="card_moveToBottom">moveToBottom(pile)</a>
+###moveToBottom()
 
 Move the card to the bottom of pile.
 
-## <a name="card_arrow">arrow(targetCard, active = True)
+###arrow()
 
 draws an arrow from `card`, pointing to `targetCard`.  `active` defaults to `True`
 
 Will remove an arrow pointing from `card` to `targetCard` if `active` is set to `False`.  Note that this won't remove arrows pointing to OTHER cards.
 
-## <a name="card_moveToTable">moveToTable(x, y, faceDown = False)</a>
+###moveToTable()
 
 Move the card to the table at position (x, y).
 faceDown can be used to move a card to the table face down.
@@ -483,25 +557,25 @@ faceDown can be used to move a card to the table face down.
        card.moveToTable(300,-150,True)
 ```
 
-## <a name="card_select">select()</a>
+###select()
 
 Adds the card to current selection.
 
-## <a name="card_target">target(active = True)</a>
+###target()
 
 Targets the card. If active is False remove all targets from the card.
 
-## <a name="card_targetedBy">targetedBy</a>
+###targetedBy
 
 This read-only property contains the player targeting this card, or None if the card is not targeted.
 
       if card.targetedBy == me:
         card.markers[ChargeMarker] += 1
 
-## <a name="card_width">width()</a>
+###width()
 
 Static method; returns the card width as defined by the game.
 
-## <a name="card_height">height()</a>
+###height()
 
 Static method; returns the card height as defined by the game.
