@@ -3,16 +3,17 @@ This page outlines the full structure of the XML game definition.
 ## XML Structure
 root: <a href="#game">`<game>`</a>
   1. <a href="#scripts">`<scripts>`</a>
-  2. <a href="#fonts">`<fonts>`</a>
-  3. <a href="#proxygen">`<proxygen>`</a>
-  4. <a href="#documents">`<documents>`</a>
-  5. <a href="#globalvariables">`<globalvariables>`</a>
-  6. <a href="#card">`<card>`</a>
-  7. <a href="#table">`<table>`</a>
-  8. <a href="#player">`<player>`</a>
-  9. <a href="#shared">`<shared>`</a>
-  10. <a href="#deck">`<deck>`</a>
-  11. <a href="#shareddeck">`<sharedDeck>`</a>
+  2. <a href="#sounds">`<sounds`</a>
+  3. <a href="#fonts">`<fonts>`</a>
+  4. <a href="#proxygen">`<proxygen>`</a>
+  5. <a href="#documents">`<documents>`</a>
+  6. <a href="#globalvariables">`<globalvariables>`</a>
+  7. <a href="#card">`<card>`</a>
+  8. <a href="#table">`<table>`</a>
+  9. <a href="#player">`<player>`</a>
+  10. <a href="#shared">`<shared>`</a>
+  11. <a href="#deck">`<deck>`</a>
+  12. <a href="#shareddeck">`<sharedDeck>`</a>
 
 ## <a name="game">`<game>`</a>
 
@@ -43,7 +44,14 @@ A relationship to a Python script should have the http://schemas.octgn.org/scrip
 <Relationship Target="scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
 ```
 
-##  2. <a name="fonts">`<fonts>`</a>
+## 2. <a name="sounds">`<sounds>`</a>
+```XML
+<sounds>
+    <sound name="tim" src="sounds/soundfile.wav"/>
+</sounds>
+```
+
+##  3. <a name="fonts">`<fonts>`</a>
 You can add up to two custom fonts to include with your game definition. One font affects the context menu (right click menu) the other will affect the chat window.  The fonts must be included in your game definition, and cannot simply reference fonts already installed on a user's computer. Both fonts need to be TrueType (file extension is .ttf). Both fonts can be named anything you want. Preferably they should keep the original filename. In order for the game to see these fonts you must do the following.
 
 ```xml
@@ -53,9 +61,9 @@ You can add up to two custom fonts to include with your game definition. One fon
   </fonts>
 ```
 
-##  3. <a name="proxygen">`<proxygen>`</a>
+##  4. <a name="proxygen">`<proxygen>`</a>
 See [proxy Generator] (proxyGenerator)
-##  4. <a name="documents">`<documents>`</a>
+##  5. <a name="documents">`<documents>`</a>
 The Game Definition can define plain text documents to serve various functions in-game, such as "Game Rulebook" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.
 
 For each button, you MUST define the label name, icon image, and source path.  The XML tags look like this:
@@ -67,7 +75,7 @@ For each button, you MUST define the label name, icon image, and source path.  T
     </documents> 
 ```
 
-##  5. <a name="globalvariables">`<globalvariables>`</a>
+##  6. <a name="globalvariables">`<globalvariables>`</a>
 
 This is used to assign initial conditions to the global variables are readable and writable by all players.  The variables are referenced in globalvariable tags, and are written as such:
 
@@ -79,7 +87,7 @@ This is used to assign initial conditions to the global variables are readable a
 
 NOTE: The global variables are always stored as a string, and must be converted via python if you wish to treat them as another variable type such as a dictionary.
 
-##  6. <a name="card">`<card>`</a>
+##  7. <a name="card">`<card>`</a>
 
 The <card> tag defines the appearance and content fields of the game cards. The following attributes are available:
 
@@ -96,7 +104,7 @@ The content fields which contain information like cost to play, rules, rarity, o
 * ignoreText (Boolean: true/false, defaults to false and applies only to String types. Indicates whether this field is ignored when during non-specific searches, e.g. filter inside a group window.)
 * textKind (FreeText (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. FreeText is any text, and will not appear as a filter in the sealed deck editor; Tokens means that the property contains space-separated values (e.g. card type may be "Beastfolk Warrior", or color may be "Blue Yellow"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
 
-##  7. <a name="table">`<table>`</a>
+##  8. <a name="table">`<table>`</a>
 
 The table tag defines the characteristics of the virtual card table and the actions that are available from it. The following attributes are available:
 
@@ -108,7 +116,7 @@ The table tag defines the characteristics of the virtual card table and the acti
 
 Defining the Group and Card actions is explained in the [Action Definition](Action-Definition) article.
 
-##  8. <a name="player">`<player>`</a>
+##  9. <a name="player">`<player>`</a>
 
 The tag defines the Hand, Counters, player-specific Global Variables and Groups available to each individual player. 
 For details on Counter definitions, consult the [Counter Definition](Counter-Definition)article.
@@ -124,17 +132,17 @@ It also accepts the following attribute:
 
 * summary which describes the key indicators displayed inside the player tabs. Text is free, but {#name} placeholders are replaced by either the card count or the counter value of the corresponding object. E.g. {#Score}/{#Hand} may display 5/2 meaning a score of 5 and a hand count of 2 (if the Score counter and the Hand group are defined).
 
-##  9. <a name="shared">`<shared>`</a>
+##  10. <a name="shared">`<shared>`</a>
 
 The &lt;shared&gt; tag defines common elements all players share among each other. It contains [Counter Definition](Counter-Definition) and [Group Definition](Group-Definition).
 
-##  10. <a name="deck">`<deck>`</a>
+##  11. <a name="deck">`<deck>`</a>
 
 The <deck> tag defines the deck format. It consists of one or more &lt;section&gt; child-tags that structure the deck into multiple parts like "Main Deck" and "Side Deck". The &lt;section&gt; tags require the following attributes:
 
 * name (The name of the deck section.)
 * group (The name of the group into which the sections should be moved when a deck is loaded.)
 
-##  11. <a name="shareddeck">`<sharedDeck>`</a>
+##  12. <a name="shareddeck">`<sharedDeck>`</a>
 
 The &lt;sharedDeck&gt; tag uses exactly the same format as the &lt;deck&gt; tag.
