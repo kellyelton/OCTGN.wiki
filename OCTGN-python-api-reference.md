@@ -20,6 +20,7 @@ Quick-Jump:
 | [askInteger()](OCTGN python api reference#askinteger)               | Creates a dialog box to input a number                                     |                    |
 | [askMarker()](OCTGN python api reference#askmarker)                 | Shows a dialog box so that the user can choose a marker type and quantity. |                    |
 | [askCard()](OCTGN python api reference#askcard)                     | Shows a dialog box so that the user can choose a card type and quantity.   |                    |
+| [askChoice()](OCTGN python api reference#askchoice)                 | Shows a dialog box with multiple buttons that the user can choose from. | 3.1.35 May 27th 2013 |
 | [version()](OCTGN python api reference#version)                     | Returns OCTGN's current version                                            |                    |
 | [gameVersion()](OCTGN python api reference#gameversion)             | Returns the game definition's current version                              |                    |
 | [getGlobalVariable()](OCTGN python api reference#getglobalvariable) | Returns the value of a game-defined global variable                        |                    |
@@ -101,6 +102,24 @@ Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any 
       if qty == 0: return
       card.markers[marker] += qty
 ```
+###askChoice()
+
+Shows a multiple-choice dialog box with a list of buttons that the user can choose from.  An optional custom confirmation button can also be defined which returns a special case.
+
+The parameters for askChoice are:
+   1. A string representing the text/question/description of the dialog box.
+   2. A python list of string choices, which become the labels on the buttons reading in list order.
+   3. A python list of string colors, which must be in the #HEX color format.  These colors affect the background color of the buttons.
+   4. An optional customButton label which can be used as a specialized "OK" or "cancel" type button.
+
+The function will return integer value of 0 if the customButton is pressed, None if the window is closed (via the top-right X button), or an integer value starting with 1 for the top-most button in the list. (NOTE that the returning integer will always be 1 greater than the index of that label in the original choice List)
+
+```python
+    choiceList = ['Heart', 'Diamond', 'Spade', 'Club']
+    colorsList = ['#FF0000', '#FF0000', '#000000', '#000000'] 
+    choice = askChoice("Pick a card:", choiceList, colorsList, customButton = "Nah I'm good")
+```
+NOTE: The colors list must be the exact same length as the choice list.  If the lengths are different, then the colors will not appear.
 
 ###askCard()
 
