@@ -84,6 +84,9 @@ Or just wipe the prefix and start over:
 rm -rf ~/.wine-octgn
 ```
 
+#Related Issues
+* [#794](https://github.com/kellyelton/OCTGN/issues/794) (Closed)
+
 ## Old notes
 At the moment only games hosted from the server work. (Needs testing; unsure if still true)
 
