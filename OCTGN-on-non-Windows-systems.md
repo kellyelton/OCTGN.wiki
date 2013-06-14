@@ -15,6 +15,9 @@ winetricks svn826+ <br>
 (both are available via MacPorts, Fink, or Brew. Preferably not Brew.)<br>
 XCode is likely a requirement, as well, since most packages will have to be built.
 
+Mac OSX 10.7+: <br>
+Some form of samba, for its winbind implementation. There's some packaged options, or use MacPorts/fink/brew<br>
+
 ## Install wine.  
 Linux:<br>
 Follow the guide on the wine website on how to download the wine 1.5 beta.  
@@ -22,6 +25,10 @@ Follow the guide on the wine website on how to download the wine 1.5 beta.
 MacPorts:
 ```bash
 sudo port install wine-devel winetricks
+```
+If you need samba:
+```bash
+sudo port install samba3
 ```
 
 After install:<br>
