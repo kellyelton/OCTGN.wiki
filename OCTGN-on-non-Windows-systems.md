@@ -16,7 +16,7 @@ winetricks svn826+ <br>
 XCode is likely a requirement, as well, since most packages will have to be built.
 
 Mac OSX 10.7+: <br>
-Some form of samba, for its winbind implementation. There's some packaged options, or use MacPorts/fink/brew<br>
+Some form of samba, for its winbind implementation, as Apple dropped it starting on 10.7. There's some packaged options, or use MacPorts/fink/brew<br>
 
 ## Install wine.  
 Linux:<br>
