@@ -1,4 +1,5 @@
 ## Warning this is currently experimental.    
+### If you're going to be reporting bugs, please tag them as Wine, and also add it to this page to centralize them, if possible.
 
 With 3.1+ versions of OCTGN, it's possible to run it on non-Windows systems using Wine, Winetricks, and native dotnet.  
 The install only takes a few minutes if you are a bit familiar with the command line.  
