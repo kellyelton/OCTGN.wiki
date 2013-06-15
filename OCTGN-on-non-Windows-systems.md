@@ -7,7 +7,7 @@ This page will try to help you through it step by step but some parts might be d
 
 ## Prerequisites.  
 Linux:<br>
-wine 1.5.5+ (download [here](http://www.winehq.org/))  
+wine 1.5.29+ (download [here](http://www.winehq.org/))  
 winetricks svn826+ (comes bundled with wine)  
 
 Mac OSX 10.5.3+:<br>
