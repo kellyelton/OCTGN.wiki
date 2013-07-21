@@ -26,6 +26,8 @@ Quick-Jump:
 | [getGlobalVariable()](OCTGN python api reference#getglobalvariable) | Returns the value of a game-defined global variable                        |                    |
 | [setGlobalVariable()](OCTGN python api reference#setglobalvariable) | Sets the value of a game-defined global variable                           |                    |
 | [turnNumber()](OCTGN python api reference#turnnumber)               | Returns the internal turn count                                            |                    |
+| [getSetting()](OCTGN python api reference#getsetting)               | Returns a saved game setting                                            | 3.1.56 - July 22 2013 |
+| [setSetting()](OCTGN python api reference#setsetting)               | Saves a game setting                                            | 3.1.56 - July 22 2013 |
 
 ###mute()
 
@@ -163,7 +165,26 @@ NOTE: The global variables are stored as strings and must be converted to the da
 
 stores the value into the variable defined in the server's globalVariables.
 
-NOTE: setGlobalVariable stores the variable as a string.
+NOTE: setGlobalVariable stores the variable as a string only.
+
+###setSetting()
+*New in Octgn 3.1.56*
+
+Stores an object as a local game setting by its string name.  All standard python object types are supported (string, int, list, dict, etc...).  Game Settings are stored permanently and are retained when a game is closed, but are only accessible by the local player.
+
+examples of use:
+
+`` setSetting("MaleGender", True) // Stores a boolean True/False, in this case to store the player's gender.``
+``setSetting("PlayerAge", 25)  // Stores an integer value``
+
+###getSetting()
+*New in Octgn 3.1.56*
+
+Retrieves a Game Setting stored via its string name.  A default value must be included in the case where that Game Setting has not yet been created or stored.
+
+examples of use:
+
+`` age = getSetting("PlayerAge", 20) // Will return the stored variable, else default to 20.``
 
 # PLAYER CLASS
 
