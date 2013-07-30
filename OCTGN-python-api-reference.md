@@ -26,8 +26,8 @@ Quick-Jump:
 | [getGlobalVariable()](OCTGN python api reference#getglobalvariable) | Returns the value of a game-defined global variable                        |                    |
 | [setGlobalVariable()](OCTGN python api reference#setglobalvariable) | Sets the value of a game-defined global variable                           |                    |
 | [turnNumber()](OCTGN python api reference#turnnumber)               | Returns the internal turn count                                            |                    |
-| [getSetting()](OCTGN python api reference#getsetting)               | Returns a saved game setting                                            | 3.1.56 - July 22 2013 |
-| [setSetting()](OCTGN python api reference#setsetting)               | Saves a game setting                                            | 3.1.56 - July 22 2013 |
+| [getSetting()](OCTGN python api reference#getsetting)               | Returns a saved game setting                                            | 3.1.56 - July 30 2013 |
+| [setSetting()](OCTGN python api reference#setsetting)               | Saves a game setting                                            | 3.1.56 - July 30 2013 |
 
 ###mute()
 
