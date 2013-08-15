@@ -4,7 +4,7 @@ Note: You will use [[O8build]] to build your packages. It will automatically pac
 
 The o8g files must contain the following files and folders. File names (and presumably folder names too) may not contain spaces.
 
-     + [definition.xml](https://github.com/kellyelton/OCTGN/wiki/definition.xml) (XML game description, must be all lowercase, and must use this name)
+     + definition.xml
      + Sets (Any sets you want to include in your game. It is best to include them all, as there is no built in way to install a set by itself.)
      | + SetName (aka My First Set)
        | + set.xml (Only file allowed in this folder)
