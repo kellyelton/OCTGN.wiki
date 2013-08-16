@@ -647,6 +647,7 @@ or count them
 
 ```python
 notify("You've got {} lands on the table".format(len(tableCards))
+```
 ### Re
 
 re is the Regular Expression engine built-into Python, which is very useful to perform text matching. You need to import it first:
