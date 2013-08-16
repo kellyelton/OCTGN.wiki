@@ -653,7 +653,7 @@ you can even use on-the-fly list comprehensions to reveal cards from a player's 
 
 ```python
 notify("{} is holding the following actions in their hand: {}".format(me,[card.name for card in me.hand if card.Type == 'Action']))
-
+```
 etc...
 ### Re
 
