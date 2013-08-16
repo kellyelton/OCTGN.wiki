@@ -46,7 +46,7 @@ A relationship to a Python script should have the http://schemas.octgn.org/scrip
 
 ## 2. <a name="sounds">`<sounds>`</a>
 
-Defines sound files which are available to use in-game (Subscribers only). 
+Defines sound files which are available to use in-game via the [playSound() python API](https://github.com/kellyelton/OCTGN/wiki/OCTGN%20python%20api%20reference#playsound) (_available to subscribers only_). 
 
 You can use .wav, .mp3 or .ogg files.
 
