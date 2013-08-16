@@ -45,6 +45,11 @@ A relationship to a Python script should have the http://schemas.octgn.org/scrip
 ```
 
 ## 2. <a name="sounds">`<sounds>`</a>
+
+Defines sound files which are available to use in-game (Subscribers only). 
+
+You can use .wav, .mp3 or .ogg files.
+
 ```XML
 <sounds>
     <sound name="tim" src="sounds/soundfile.wav"/>
@@ -64,7 +69,7 @@ You can add up to two custom fonts to include with your game definition. One fon
 ##  4. <a name="proxygen">`<proxygen>`</a>
 See [proxy Generator] (proxyGenerator)
 ##  5. <a name="documents">`<documents>`</a>
-The Game Definition can define plain text documents to serve various functions in-game, such as "Game Rulebook" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.
+The Game Definition can define plain text or html documents to serve various functions in-game, such as "Game Rulebook" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.
 
 For each button, you MUST define the label name, icon image, and source path.  The XML tags look like this:
 
@@ -74,6 +79,12 @@ For each button, you MUST define the label name, icon image, and source path.  T
         <document name="document name2" icon="icon/mypic2.jpg" src="documents/thedoc2.txt" />
     </documents> 
 ```
+
+Documents will appear in a window width of 800px.
+
+If you use HTML documents, you can do any complex function that HTML supports, for example hyperlinking or redirecting. You can even use it to include images in your documentation.
+
+The icon won't appear, but it's still required (see [#876](https://github.com/kellyelton/OCTGN/issues/876)
 
 ##  6. <a name="globalvariables">`<globalvariables>`</a>
 
