@@ -187,6 +187,7 @@ NOTE: setGlobalVariable stores the variable as a string only.
 
 Stores an object as a local game setting by its string name.  All standard python object types are supported (string, int, list, dict, etc...).  Game Settings are stored permanently and are retained when a game is closed, but are only accessible by the local player.
 
+Warning: Keep in mind [bug #968](https://github.com/kellyelton/OCTGN/issues/968)
 examples of use:
 
 `` setSetting("MaleGender", True) // Stores a boolean True/False, in this case to store the player's gender.``
