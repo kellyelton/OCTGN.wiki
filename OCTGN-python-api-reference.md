@@ -633,7 +633,7 @@ Static method; returns the card height as defined by the game.
 Python has nice comprehensions to select objects. Here's a way to get all Land cards you control on the table:
 
 ```python
-tableCards = [card for card in table
+tableLands = [card for card in table
          if card.controller == me
          and re.search(r'\bLand\b', card.type)]
 ```
@@ -641,13 +641,19 @@ tableCards = [card for card in table
 You can then iterate through them in a loop:
 
 ```python
-for card in tableCards : card.moveTo(me.Discard)
+for card in tableLands: card.moveTo(me.Discard)
 ```
 or count them
 
 ```python
-notify("You've got {} lands on the table".format(len(tableCards)))
+notify("You've got {} lands on the table".format(len(tableLands)))
 ```
+
+you can even use on-the-fly list comprehensions to reveal cards from a player's hand without having to put them on the table first.
+
+```python
+notify("{} is holding the following actions in their hand: {}".format(me,[card.name for card in me.hand if card.Type == 'Action']))
+
 etc...
 ### Re
 
