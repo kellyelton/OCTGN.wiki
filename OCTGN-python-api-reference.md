@@ -189,7 +189,7 @@ examples of use:
 
 ###playSound()
 
-Plays a predefined sound, as defined by the ''<sound>'' tag in the [definition.xml](https://github.com/kellyelton/OCTGN/wiki/definition.xml#wiki-sounds)
+Plays a predefined sound, as defined by the [`<sound>` tag in the definition.xml](https://github.com/kellyelton/OCTGN/wiki/definition.xml#wiki-sounds)
 
 The syntax is 
 
