@@ -633,11 +633,20 @@ Static method; returns the card height as defined by the game.
 Python has nice comprehensions to select objects. Here's a way to get all Land cards you control on the table:
 
 ```python
-      cards = (card for card in table
-                    if card.controller == me
-                    and re.search(r'\bLand\b', card.type))
+tableCards = [card for card in table
+         if card.controller == me
+         and re.search(r'\bLand\b', card.type)]
 ```
 
+You can then iterate through them in a loop:
+
+```python
+for card in tableCards : card.moveTo(me.Discard)
+```
+or count them
+
+```python
+notify("You've got {} lands on the table".format(len(tableCards))
 ### Re
 
 re is the Regular Expression engine built-into Python, which is very useful to perform text matching. You need to import it first:
