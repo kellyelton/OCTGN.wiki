@@ -54,7 +54,7 @@ If you use the built-in format function to create your message, Players are auto
 
 Writes message in the chat log of the local player only. The output text will be identical to notify(), but only the player running the script will see it.
 
-Note: On longer scripts with a lot of notifications, whisper() has a habit of writing output before notify calls that came before it. To work around this in order to be able to whisper to the player, create a function like so:
+Note: On longer scripts with a lot of notifications, whisper() has a habit of writing output before notify() calls that came before it. To work around this in order to be able to whisper in the correct execution order, create a function like so:
 
 ```python
 def delayed_whisper(message):
