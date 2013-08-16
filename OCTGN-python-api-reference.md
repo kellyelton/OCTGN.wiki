@@ -52,12 +52,26 @@ If you use the built-in format function to create your message, Players are auto
 
 ###whisper()
 
-Writes message in the chat log of the local player only. See also notify.
+Writes message in the chat log of the local player only. The output text will be identical to notify(), but only the player running the script will see it.
+
+Note: On longer scripts with a lot of notifications, whisper() has a habit of writing output before notify calls that came before it. To work around this in order to be able to whisper to the player, create a function like so:
+
+```python
+def delayed_whisper(message):
+   mute()
+   rnd(1,10)
+   whisper(message)
+```
+Then simply use `delayed_whisper()` instead of `whisper()`
+
+We use `rnd(1,10)` as a soft delay which effectively forces the whisper to wait its turn in the script execution.
 
 ###rnd()
 
 Returns a random number between min and max inclusive.
 This method is generally better than Python's built-in functions because it is distributed. Other players can check that you don't cheat while choosing the number.
+
+Hint: Due to bugs [#412](https://github.com/kellyelton/OCTGN/issues/412) and [#110](https://github.com/kellyelton/OCTGN/issues/110), rnd() is the only way to implement a script delay/wait.
 
 ###webRead()
 
