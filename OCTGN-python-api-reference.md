@@ -28,6 +28,7 @@ Quick-Jump:
 | [turnNumber()](OCTGN python api reference#turnnumber)               | Returns the internal turn count                                            |                    |
 | [getSetting()](OCTGN python api reference#getsetting)               | Returns a saved game setting                                            | 3.1.56 - July 30 2013 |
 | [setSetting()](OCTGN python api reference#setsetting)               | Saves a game setting                                            | 3.1.56 - July 30 2013 |
+| [playSound()](OCTGN python api reference#playsound)               | Plays a pre-defined sound file                                            |  |
 
 ###mute()
 
@@ -186,6 +187,15 @@ examples of use:
 
 `` age = getSetting("PlayerAge", 20) // Will return the stored variable, else default to 20.``
 
+###playSound()
+
+Plays a predefined sound, as defined by the ''<sound>'' tag in the [definition.xml](https://github.com/kellyelton/OCTGN/wiki/definition.xml#wiki-sounds)
+
+The syntax is 
+
+`` playSound('sound name') ``
+
+Where "sound name" is the name property as defined in the definition.xml. You must put the sound name as string (i.e. use quotes)
 # PLAYER CLASS
 
 All API functions in the Player Class require a Player object to be specified.
