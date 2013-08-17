@@ -348,7 +348,7 @@ The ```<groupaction>``` game action defined by the game definition will pass the
 | [offset()](OCTGN python api reference#tableoffset)         | Returns a new tuple (x,y) slightly offset from the input (x,y)     |                    |
 | [isTwoSided()](OCTGN python api reference#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled.                 |                    |
 | [isInverted()](OCTGN python api reference#tableisinverted) | Returns TRUE if if the table is inverted at the given y coordinate |                    |
-| [setBoardImage()](OCTGN python api reference#setboardimage) | Changes the Board Image of the table |                    |
+| [setBoardImage()](OCTGN python api reference#tablesetboardimage) | Changes the Board Image of the table |                    |
 
 
 ###table.create()
