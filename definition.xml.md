@@ -3,17 +3,18 @@ This page outlines the full structure of the XML game definition.
 ## XML Structure
 root: <a href="#game">`<game>`</a>
   1. <a href="#scripts">`<scripts>`</a>
-  2. <a href="#sounds">`<sounds`</a>
-  3. <a href="#fonts">`<fonts>`</a>
-  4. <a href="#proxygen">`<proxygen>`</a>
-  5. <a href="#documents">`<documents>`</a>
-  6. <a href="#globalvariables">`<globalvariables>`</a>
-  7. <a href="#card">`<card>`</a>
-  8. <a href="#table">`<table>`</a>
-  9. <a href="#player">`<player>`</a>
-  10. <a href="#shared">`<shared>`</a>
-  11. <a href="#deck">`<deck>`</a>
-  12. <a href="#shareddeck">`<sharedDeck>`</a>
+  2. <a href="#events">`<events>`</a>
+  3. <a href="#sounds">`<sounds`</a>
+  4. <a href="#fonts">`<fonts>`</a>
+  5. <a href="#proxygen">`<proxygen>`</a>
+  6. <a href="#documents">`<documents>`</a>
+  7. <a href="#globalvariables">`<globalvariables>`</a>
+  8. <a href="#card">`<card>`</a>
+  9. <a href="#table">`<table>`</a>
+  10. <a href="#player">`<player>`</a>
+  11. <a href="#shared">`<shared>`</a>
+  12. <a href="#deck">`<deck>`</a>
+  13. <a href="#shareddeck">`<sharedDeck>`</a>
 
 ## <a name="game">`<game>`</a>
 
@@ -44,7 +45,52 @@ A relationship to a Python script should have the http://schemas.octgn.org/scrip
 <Relationship Target="scripts/actions.py" Id="r10" Type="http://schemas.octgn.org/script" />
 ```
 
-## 2. <a name="sounds">`<sounds>`</a>
+## 2. <a name="events">`<events>`</a>
+
+You can hook on to specific OCTGN game events by declaring them in the events section here. You can also hook up multiple event hooks to a single event, allowing for more specialized functions.
+
+You can view a list of all the available events for <a href="https://github.com/kellyelton/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a>
+
+Each event hook is registered with the following syntax
+```
+<events>
+    <event name="eventName" action="pythonFunctionToCall"/>
+    <event name="eventName" action="pythonFunctionToCall2"/>
+    <event name="eventName2" action="pythonFunctionToCall3"/>`
+</event>
+```
+
+* name (The name of the event(which you can find in the <a href="https://github.com/kellyelton/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a> lists.
+
+* action (the python function to call when the event happens. You can find a list of parameters you can use for <a href="https://github.com/kellyelton/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a>
+
+A simple example using the event by using an event to catch when someone changes a Counter value
+
+In the <a href="https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a> you can see the following xml
+```
+<event name="OnChangeCounter">
+    <param name="player" type="Player"/>
+    <param name="counter" type="Counter"/>
+    <param name="oldValue" type="int"/>
+</event>
+```
+
+this would coorilate to the following event attribute in your game definition file
+
+`<event name="OnChangeCounter" action="onTheCounterChanges"/>`
+
+and the following python function
+
+```
+def onTheCounterChanges(player,theCounter,theOldValue):
+    notify("{} changes {}={} to equal {}".format(player,theCounter,theOldValue,theCounter.value))
+```
+
+Which if our nickname was "bob" and we changed the Counter "faceCount" from 1 to 2 would write
+
+`bob changes faceCount=1 to equal 2`
+
+## 3. <a name="sounds">`<sounds>`</a>
 
 Defines sound files which are available to use in-game via the [playSound() python API](https://github.com/kellyelton/OCTGN/wiki/OCTGN%20python%20api%20reference#playsound) (Available to subscribers only). 
 
@@ -56,7 +102,7 @@ You can use .wav, .mp3 or .ogg files.
 </sounds>
 ```
 
-##  3. <a name="fonts">`<fonts>`</a>
+##  4. <a name="fonts">`<fonts>`</a>
 You can add up to two custom fonts to include with your game definition. One font affects the context menu (right click menu) the other will affect the chat window.  The fonts must be included in your game definition, and cannot simply reference fonts already installed on a user's computer. Both fonts need to be TrueType (file extension is .ttf). Both fonts can be named anything you want. Preferably they should keep the original filename. In order for the game to see these fonts you must do the following.
 
 ```xml
@@ -66,9 +112,9 @@ You can add up to two custom fonts to include with your game definition. One fon
   </fonts>
 ```
 
-##  4. <a name="proxygen">`<proxygen>`</a>
+##  5. <a name="proxygen">`<proxygen>`</a>
 See [proxy Generator] (proxyGenerator)
-##  5. <a name="documents">`<documents>`</a>
+##  6. <a name="documents">`<documents>`</a>
 The Game Definition can define plain text or html documents to serve various functions in-game, such as "Game Rulebook" and/or "Game Help".  These are specialized buttons that appears under the "Help" tab of the in-game ribbon.
 
 For each button, you MUST define the label name, icon image, and source path.  The XML tags look like this:
@@ -86,7 +132,7 @@ If you use HTML documents, you can do any complex function that HTML supports, f
 
 The icon won't appear, but it's still required (see [#876](https://github.com/kellyelton/OCTGN/issues/876)
 
-##  6. <a name="globalvariables">`<globalvariables>`</a>
+##  7. <a name="globalvariables">`<globalvariables>`</a>
 
 This is used to assign initial conditions to the global variables are readable and writable by all players.  The variables are referenced in globalvariable tags, and are written as such:
 
@@ -98,7 +144,7 @@ This is used to assign initial conditions to the global variables are readable a
 
 NOTE: The global variables are always stored as a string, and must be converted via python if you wish to treat them as another variable type such as a dictionary.
 
-##  7. <a name="card">`<card>`</a>
+##  8. <a name="card">`<card>`</a>
 
 The <card> tag defines the appearance and content fields of the game cards. The following attributes are available:
 
@@ -115,7 +161,7 @@ The content fields which contain information like cost to play, rules, rarity, o
 * ignoreText (Boolean: true/false, defaults to false and applies only to String types. Indicates whether this field is ignored when during non-specific searches, e.g. filter inside a group window.)
 * textKind (FreeText (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. FreeText is any text, and will not appear as a filter in the sealed deck editor; Tokens means that the property contains space-separated values (e.g. card type may be "Beastfolk Warrior", or color may be "Blue Yellow"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
 
-##  8. <a name="table">`<table>`</a>
+##  9. <a name="table">`<table>`</a>
 
 The table tag defines the characteristics of the virtual card table and the actions that are available from it. The following attributes are available:
 
@@ -127,7 +173,7 @@ The table tag defines the characteristics of the virtual card table and the acti
 
 Defining the Group and Card actions is explained in the [Action Definition](Action-Definition) article.
 
-##  9. <a name="player">`<player>`</a>
+##  10. <a name="player">`<player>`</a>
 
 The tag defines the Hand, Counters, player-specific Global Variables and Groups available to each individual player. 
 For details on Counter definitions, consult the [Counter Definition](Counter-Definition)article.
@@ -143,17 +189,17 @@ It also accepts the following attribute:
 
 * summary which describes the key indicators displayed inside the player tabs. Text is free, but {#name} placeholders are replaced by either the card count or the counter value of the corresponding object. E.g. {#Score}/{#Hand} may display 5/2 meaning a score of 5 and a hand count of 2 (if the Score counter and the Hand group are defined).
 
-##  10. <a name="shared">`<shared>`</a>
+##  11. <a name="shared">`<shared>`</a>
 
 The &lt;shared&gt; tag defines common elements all players share among each other. It contains [Counter Definition](Counter-Definition) and [Group Definition](Group-Definition).
 
-##  11. <a name="deck">`<deck>`</a>
+##  12. <a name="deck">`<deck>`</a>
 
 The <deck> tag defines the deck format. It consists of one or more &lt;section&gt; child-tags that structure the deck into multiple parts like "Main Deck" and "Side Deck". The &lt;section&gt; tags require the following attributes:
 
 * name (The name of the deck section.)
 * group (The name of the group into which the sections should be moved when a deck is loaded.)
 
-##  12. <a name="shareddeck">`<sharedDeck>`</a>
+##  13. <a name="shareddeck">`<sharedDeck>`</a>
 
 The &lt;sharedDeck&gt; tag uses exactly the same format as the &lt;deck&gt; tag.
