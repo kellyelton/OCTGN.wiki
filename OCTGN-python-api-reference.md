@@ -348,6 +348,8 @@ The ```<groupaction>``` game action defined by the game definition will pass the
 | [offset()](OCTGN python api reference#tableoffset)         | Returns a new tuple (x,y) slightly offset from the input (x,y)     |                    |
 | [isTwoSided()](OCTGN python api reference#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled.                 |                    |
 | [isInverted()](OCTGN python api reference#tableisinverted) | Returns TRUE if if the table is inverted at the given y coordinate |                    |
+| [setBoardImage()](OCTGN python api reference#setboardimage) | Changes the Board Image of the table |                    |
+
 
 ###table.create()
 
@@ -370,6 +372,17 @@ Returns true if the table is two-sided.
 
 Returns true if the table is inverted at the y coordinated specified. 
 
+### table.setBoardImage()
+
+Allows you to change the board used for the table (for example to flip it upside down depending on the player's side in an asymmetric game)
+
+Syntax
+
+`table.setBoardImage("table\\image.jpg")` (for files included in the definition)
+
+`table.setBoardImage("c:\\mypicture.png")` (just in case you need it)
+
+The `\\` are required as path seperators
 # PILE CLASS
 
 All API functions in the Pile Class require a Pile object to be specified.
