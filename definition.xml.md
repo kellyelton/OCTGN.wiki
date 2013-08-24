@@ -57,7 +57,7 @@ Each event hook is registered with the following syntax
     <event name="eventName" action="pythonFunctionToCall"/>
     <event name="eventName" action="pythonFunctionToCall2"/>
     <event name="eventName2" action="pythonFunctionToCall3"/>`
-</event>
+</events>
 ```
 
 * name (The name of the event(which you can find in the <a href="https://github.com/kellyelton/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a> lists.
