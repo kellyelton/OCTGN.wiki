@@ -559,7 +559,7 @@ Only works on table. Sends the card behind all other cards on the table.
 
 Only works on table. Sends the card on top of all other cards on the table.
 
-###card.getIndex()
+###card.getIndex
 
 Gets the index of the card in the pile or group. index is an integer value >=0.
 
