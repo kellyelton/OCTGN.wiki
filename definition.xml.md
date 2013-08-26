@@ -30,6 +30,7 @@ Every game must have a root xml element called `game`. These are the following a
 * `description` - This is a short description of your game. This will give users a taste of what your game is about before they download it.
 * `tags` - This is a space separated list of tags that will help users find your game, for example `cards chicken`. If a user searches for either, your game will show up somewhere in the list.
 * `iconurl` - This is a url to an image file on the web, so that your game can have an associated icon. A good size is 64x64 or more, as long as it's square(preferably not to big, or whenever someone finds your game it may take awhile to download the image).
+* `usetwosidedtable` - Optional - Default: True - If this is true any game played with this definition will use a two sided table, otherwise it won't. Big whoop.
 
 ##  1. <a name="scripts">`<scripts>`</a>
 
