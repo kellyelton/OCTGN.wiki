@@ -4,7 +4,7 @@ Quick-Jump:
 [Group](OCTGN python api reference#group-class) | 
 [Table](OCTGN python api reference#table-class) | 
 [Pile](OCTGN python api reference#pile-class) | 
-[Card](OCTGN python api reference#card-class)| 
+[Card](OCTGN python api reference#card-class) | 
 
 # GLOBAL CLASS
 
@@ -191,6 +191,14 @@ examples of use:
 
 `` setSetting("MaleGender", True) // Stores a boolean True/False, in this case to store the player's gender.``
 ``setSetting("PlayerAge", 25)  // Stores an integer value``
+
+NOTE!!! Python dictionaries currently break the settings file.  If you want to store a dictionary object as a setting, you MUST convert it to a .NET dictionary first! When you use getSetting, it will return as a Python Dictionary.
+
+example of conversion:
+```
+   pyDict = {"key": 3, "anotherkey": 73}
+   netDict = Dictionary[str,int](pyDict)
+```
 
 ###getSetting()
 *New in Octgn 3.1.56*
