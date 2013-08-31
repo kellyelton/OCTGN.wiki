@@ -160,7 +160,7 @@ The content fields which contain information like cost to play, rules, rarity, o
 * name (The name of the property. ie "Cost", "Rules" etc..) (#Note: Valid name characters are in the ranges: a-zA-Z0-9 - _)
 * type (The data type of the property. Known values are "String" and "Integer".
 * ignoreText (Boolean: true/false, defaults to false and applies only to String types. Indicates whether this field is ignored when during non-specific searches, e.g. filter inside a group window.)
-* textKind (FreeText (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. FreeText is any text, and will not appear as a filter in the sealed deck editor; Tokens means that the property contains space-separated values (e.g. card type may be "Beastfolk Warrior", or color may be "Blue Yellow"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
+* textKind (Free (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. Free is any text, and will not appear as a filter in the sealed deck editor; Tokens means that the property contains space-separated values (e.g. card type may be "Beastfolk Warrior", or color may be "Blue Yellow"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
 
 ##  9. <a name="table">`<table>`</a>
 
