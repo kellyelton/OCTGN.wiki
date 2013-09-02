@@ -31,6 +31,8 @@ Every game must have a root xml element called `game`. These are the following a
 * `tags` - This is a space separated list of tags that will help users find your game, for example `cards chicken`. If a user searches for either, your game will show up somewhere in the list.
 * `iconurl` - This is a url to an image file on the web, so that your game can have an associated icon. A good size is 64x64 or more, as long as it's square(preferably not to big, or whenever someone finds your game it may take awhile to download the image).
 * `usetwosidedtable` - Optional - Default: True - If this is true any game played with this definition will use a two sided table, otherwise it won't. Big whoop.
+* `noteBackgroundColor` - Optional - Sets the background color for notes. Uses hex values, with the first value pair being opacity. Ex. #AAFF0000 . Solid red background that's not completely opaque.
+* `noteForegroundColor` - Optional - Sets the foreground color for notes. Uses hex values, with the first value pair being opacity. Ex. #AAFF0000 . Solid red background that's not completely opaque.
 
 ##  1. <a name="scripts">`<scripts>`</a>
 
@@ -108,8 +110,14 @@ You can add up to two custom fonts to include with your game definition. One fon
 
 ```xml
   <fonts>
+    <!-- Sets the font for the chat input in game -->
     <font src="fonts/Western-Regular.ttf" size="11" target="context" />
+    <!-- Sets the font for the chat in game -->
     <font src="fonts/Western-Regular.ttf" size="11" target="chat" />
+    <!-- Sets the font for the notes in game -->
+    <font src="fonts/Western-Regular.ttf" size="11" target="notes"/>
+    <!-- Sets the font for the deck editor -->
+    <font src="fonts/Western-Regular.ttf" size="11" target="deckeditor" />
   </fonts>
 ```
 
