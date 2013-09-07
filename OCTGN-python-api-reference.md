@@ -270,7 +270,9 @@ If the counter name is a valid Python identifier, its value can be accessed dire
 
 ###player.piles
 
-Read-only; dictionnary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances.
+Read-only; dictionary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances.
+
+NOTE: shared.piles will return a dictionary of shared piles. 
 
 ###player.hasInvertedTable()
 *New in Octgn 3*
