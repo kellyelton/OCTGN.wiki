@@ -244,7 +244,7 @@ def soundOff(id, play):
 def invokeSoundOff()
   i = 0
   for p in players
-    remoteCall(me,"soundOff",[p._id,me])
+    remoteCall(p,"soundOff",[p._id,me])
     i = i+1
 
 # if you run it
