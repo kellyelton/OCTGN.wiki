@@ -28,7 +28,8 @@ Quick-Jump:
 | [turnNumber()](OCTGN python api reference#turnnumber)               | Returns the internal turn count                                            |                    |
 | [getSetting()](OCTGN python api reference#getsetting)               | Returns a saved game setting                                            | 3.1.56 - July 30 2013 |
 | [setSetting()](OCTGN python api reference#setsetting)               | Saves a game setting                                            | 3.1.56 - July 30 2013 |
-| [playSound()](OCTGN python api reference#playsound)               | Plays a pre-defined sound file                                            |  |
+| [playSound()](OCTGN python api reference#playsound)                 | Plays a pre-defined sound file                                            |  |
+| [remoteCall()](OCTGN python api reference#remotecall)               | Invokes a function remotly for a specific player | 3.1.87.210 - September 8 2013 |
 
 ###mute()
 
@@ -220,6 +221,40 @@ The syntax is
 `` playSound('sound name') ``
 
 Where "sound name" is the name property as defined in the definition.xml. You must put the sound name as string (i.e. use quotes)
+
+###remoteCall(player, function, arguments)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| player   | [Player](OCTGN python api reference#player-class)  | The player who will end up invoking the function |
+| function | String  | The name of the function that will be invoked |
+| arguments| any     | The arguments to pass to the function to invoke it|
+
+Invokes a specific function on another players game
+
+Examples
+```
+# This is a function that exists inside one of your definitions python files
+def soundOff(id, play):
+  notify("[{}]Sounds off {} (Started by {})".format(me,id,play));
+
+# this is the call you would make to make all the players sound off
+def invokeSoundOff()
+  i = 0
+  for p in players
+    remoteCall(me,"soundOff",[p._id,me])
+    i = i+1
+
+# if you run it
+invokeSoundOff()
+
+#You would get the results
+
+# [player1]Sounds off 0 (Started by player1)
+# [player2]Sounds off 1 (Started by player1)
+```
+
+
 # PLAYER CLASS
 
 All API functions in the Player Class require a Player object to be specified.
