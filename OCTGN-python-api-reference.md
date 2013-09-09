@@ -230,9 +230,9 @@ Where "sound name" is the name property as defined in the definition.xml. You mu
 | function | String  | The name of the function that will be invoked |
 | arguments| any     | The arguments to pass to the function to invoke it|
 
-Invokes a specific function on another players game. This is the recommended way to interact with other players objects(cards, piles, groups, tokens, etc). 
+Invokes a specific function on another players game. This is the recommended way to interact with objects(cards, piles, groups, tokens, etc) that are not controlled by the player calling this method.
 
-**This is the only safe way to manipulate other players objects and other methods will be deprecated in the future.**
+**This is the only safe way to manipulate objects not controlled by the local player(`me`) and other methods will be deprecated in the future.**
 
 Examples
 ```
