@@ -29,7 +29,7 @@ Quick-Jump:
 | [getSetting()](OCTGN python api reference#getsetting)               | Returns a saved game setting                                            | 3.1.56 - July 30 2013 |
 | [setSetting()](OCTGN python api reference#setsetting)               | Saves a game setting                                            | 3.1.56 - July 30 2013 |
 | [playSound()](OCTGN python api reference#playsound)                 | Plays a pre-defined sound file                                            |  |
-| [remoteCall()](OCTGN python api reference#remotecall)               | Invokes a function remotly for a specific player | 3.1.87.210 - September 8 2013 |
+| [remoteCall()](OCTGN python api reference#remotecallplayer-function-arguments)               | Invokes a function remotly for a specific player | 3.1.87.210 - September 8 2013 |
 
 ###mute()
 
