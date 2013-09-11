@@ -310,7 +310,7 @@ If the counter name is a valid Python identifier, its value can be accessed dire
 Read-only; dictionary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances. If the pile name is a valid Python identifier, its value can be accessed directly from the Player object.
 
 ```python
-      card = me.Deck.Top()
+      card = me.Deck.top()
       card = me.piles['Deck'].top()
 ```
 NOTE: shared.piles will return a dictionary of shared piles. 
