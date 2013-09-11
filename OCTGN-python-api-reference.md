@@ -263,7 +263,7 @@ All API functions in the Player Class require a Player object to be specified.
 
 The Player class provides case-insensitive dynamic properties as shortcuts to game-defined piles and counters, assuming their names contains some invalid symbol such as a dot or a space)
 ``me.deck  --> me.piles['Deck']
-  me.score --> me.counters['Score']``
+  me.score --> me.counters['Score']`
 
 ``players`` is an unordered list of all player objects on the table.  ``players[0]`` is ALWAYS the local player, and is shortcutted by using ``me`` as the player object. For example, ``players[0].name == me.name == "your name"``
 
@@ -307,8 +307,12 @@ If the counter name is a valid Python identifier, its value can be accessed dire
 
 ###player.piles
 
-Read-only; dictionary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances.
+Read-only; dictionary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances. If the pile name is a valid Python identifier, its value can be accessed directly from the Player object.
 
+```python
+      card = me.Deck.Top()
+      card = me.piles['Deck'].top()
+```
 NOTE: shared.piles will return a dictionary of shared piles. 
 
 ###player.hasInvertedTable()
