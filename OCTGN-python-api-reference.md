@@ -445,7 +445,7 @@ The ```<groupaction>``` game action defined by the game definition will pass the
 | [shuffle()](OCTGN python api reference#pileshuffle) | Securely shuffles the pile.                                                                  |                    |
 
 
-###pile.top()
+###pile.top(count=None)
 
 If count is None returns the top card of the pile, or None if the pile is empty.
 Otherwise returns an array with the top count cards (as much as possible).
@@ -455,7 +455,7 @@ Otherwise returns an array with the top count cards (as much as possible).
       for c in me.Deck.top(10): c.moveTo(me.Discard)
 ```
 
-###pile.bottom()
+###pile.bottom(count=None)
 
 If count is None returns the bottom card of the pile, or None if the pile is empty.
 Otherwise returns an array with the bottom count cards (as much as possible).
