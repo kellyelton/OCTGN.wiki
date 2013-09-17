@@ -442,6 +442,7 @@ print color
 
 <a name="playerhand" />
 ## player.hand
+```
 
 Returns the player's [Hand object](#handClass), or None if this game doesn't use hands.
 
