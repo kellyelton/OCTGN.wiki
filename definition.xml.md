@@ -143,6 +143,8 @@ The icon won't appear, but it's still required (see [#876](https://github.com/ke
 
 ##  7. <a name="globalvariables">`<globalvariables>`</a>
 
+OCTGN maintains its own type of Global Variables, which are truly global as all players are able to read and write them.  This differs from Python's own Global Variable system, which are only stored locally and do not broadcast to other players.
+
 This is used to assign initial conditions to the global variables are readable and writable by all players.  The variables are referenced in globalvariable tags, and are written as such:
 
 ```XML
@@ -151,7 +153,11 @@ This is used to assign initial conditions to the global variables are readable a
 </globalvariables>
 ```
 
-NOTE: The global variables are always stored as a string, and must be converted via python if you wish to treat them as another variable type such as a dictionary.
+in Python, use [```getGlobalVariable(name)](OCTGN python api reference#getGlobalVariable) to retrieve a global variable, and [```setGlobalVariable(name, value)](OCTGN python api reference#setGlobalVariable) to store one.  All players are able to read and write to the OCTGN global variables, so be wary of this while designing more complicated Python scripts using Global Variables.
+
+Global Variables will all reset to their default values when a game is restarted.
+
+NOTE: The global variables are always stored as a string, and must be converted via python if you wish to treat them as another variable type such as a dictionary.  Use ```str(variable)``` to convert to a string, then eval(string) to convert back to the original type.
 
 ##  8. <a name="card">`<card>`</a>
 
