@@ -392,7 +392,7 @@ invokeSoundOff()
 
 ----------
 
-
+<a name="playerClass" />
 # PLAYER CLASS
 
 All API functions in the Player Class require a Player object to be specified.
@@ -778,6 +778,7 @@ me.Deck.shuffle()
 
 ----------
 
+<a name="cardClass" />
 # CARD CLASS
 
 All API functions in the Card Class require a Card object to be specified.
