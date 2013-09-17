@@ -1,212 +1,334 @@
-## Please do not edit this page. Any changes made right now will be lost
+**Quick-Jump: [Global](#globalClass) | [Player](#playerClass) | [Group](#groupClass) | [Table](#tableClass) | [Pile](#pileClass) | [Card](#cardClass)**
 
-Quick-Jump:
-[Global](OCTGN python api reference#global-class) | 
-[Player](OCTGN python api reference#player-class) | 
-[Group](OCTGN python api reference#group-class) | 
-[Table](OCTGN python api reference#table-class) | 
-[Pile](OCTGN python api reference#pile-class) | 
-[Card](OCTGN python api reference#card-class) | 
+----------
 
+<a name="globalClass"/>
 # GLOBAL CLASS
+ FUNCTION | DESCRIPTION | VERSION ADDED   
+----------|-------------|---------------
+ [askCard()](#askcard) | Shows a dialog box so that the user can choose a card type and quantity |
+ [askChoice()](#askchoice) | Shows a dialog box with multiple buttons that the user can choose from | 3.1.35 27/05/2013
+ [askInteger()](#askinteger) | Creates a dialog box to input a number |
+ [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
+ [confirm()](#confirm) | Creates a yes/no dialog box |
+ [gameVersion()](#gameversion) | Returns the game definition's current version |
+ [getGlobalVariable()](#getglobalvariable) | Returns the value of a game-defined global variable |
+ [getSetting()](#getsetting) | Returns a saved game setting | 3.1.56 30/07/2013
+ [mute()](#mute) | Mute's OCTGN's automatic chat log notifications |
+ [notify()](#notify) | Sends a notification message to all players |
+ [openUrl()](#openurl) | Opens the URL in your default browser |
+ [playSound()](#playsound) | Plays a pre-defined sound file |
+ [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 3.1.87 08/09/2013
+ [rnd()](#rnd) | Generates a random number between two integers |
+ [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
+ [setSetting()](#setsetting) | Saves a game setting | 3.1.56 30/07/2013
+ [turnNumber()](#turnnumber) | Returns the internal turn count |
+ [version()](#version) | Returns OCTGN's current version |
+ [webRead()](#webread) | Reads the contents of a URL and the HTTP status code |
+ [whisper()](#whisper) | Sends a notification message to the local player |
 
-|                                                                     |                                DESCRIPTION                                 | DATE/VERSION ADDED |
-|---------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------|
-| [mute()](OCTGN python api reference#mute)                           | Mute's OCTGN's automatic chat log notifications.                           |                    |
-| [notify()](OCTGN python api reference#notify)                       | Sends a notification message to all players.                               |                    |
-| [whisper()](OCTGN python api reference#whisper)                     | Sends a notification message to the local player.                          |                    |
-| [rnd()](OCTGN python api reference#rnd)                             | Generates a random number between two integers.                            |                    |
-| [webRead()](OCTGN python api reference#webread)                     | Reads the contents of a URL and the HTTP status code.                      |                    |
-| [openUrl()](OCTGN python api reference#openurl)                     | Opens the URL in your default browser.                                     |                    |
-| [confirm()](OCTGN python api reference#confirm)                     | Creates a yes/no dialog box                                                |                    |
-| [askInteger()](OCTGN python api reference#askinteger)               | Creates a dialog box to input a number                                     |                    |
-| [askMarker()](OCTGN python api reference#askmarker)                 | Shows a dialog box so that the user can choose a marker type and quantity. |                    |
-| [askCard()](OCTGN python api reference#askcard)                     | Shows a dialog box so that the user can choose a card type and quantity.   |                    |
-| [askChoice()](OCTGN python api reference#askchoice)                 | Shows a dialog box with multiple buttons that the user can choose from. | 3.1.35 May 27th 2013 |
-| [version()](OCTGN python api reference#version)                     | Returns OCTGN's current version                                            |                    |
-| [gameVersion()](OCTGN python api reference#gameversion)             | Returns the game definition's current version                              |                    |
-| [getGlobalVariable()](OCTGN python api reference#getglobalvariable) | Returns the value of a game-defined global variable                        |                    |
-| [setGlobalVariable()](OCTGN python api reference#setglobalvariable) | Sets the value of a game-defined global variable                           |                    |
-| [turnNumber()](OCTGN python api reference#turnnumber)               | Returns the internal turn count                                            |                    |
-| [getSetting()](OCTGN python api reference#getsetting)               | Returns a saved game setting                                            | 3.1.56 - July 30 2013 |
-| [setSetting()](OCTGN python api reference#setsetting)               | Saves a game setting                                            | 3.1.56 - July 30 2013 |
-| [playSound()](OCTGN python api reference#playsound)                 | Plays a pre-defined sound file                                            |  |
-| [remoteCall()](OCTGN python api reference#remotecallplayer-function-arguments)               | Invokes a function remotly for a specific player | 3.1.87.210 - September 8 2013 |
+<a name="mute" />
+## mute()
 
-###mute()
+Stops OCTGN from logging its own messages to the chat log. This only applies to the context of the executed function, and does not persist between Python functions.
 
-Stops OCTGN from automatically logging messages. This only applies to the context of the executed action and OCTGN is automatically "unmuted" when it ends.
-If you want to "unmute" during the execution of the action, mute() returns a context manager usable in with statement:
+This function is useful if you want to use your own chat log notifications for functions such as shuffling, adding markers to cards, increasing counters, or moving cards.
 
-```python
-      with mute()
-        pass # Here OCTGN is muted
-      pass # Here it isn't
-```
+<a name="notify"/>
+## notify(message)
 
-###notify()
+| Argument | Type    |Description |
+|----------|---------|------------|
+| message | string | a customized message to send to the chat log of all players. |
 
-Writes message in the chat log.
-If you use the built-in format function to create your message, Players are automatically replaced by their nicknames and Cards are replaced by their name, in a "hoverable" way.
+Sends a customized message to the chat log of all players.  You can use Python's `str.format()` method to include variables in the string.
 
-```python
-      notify("{} plays {} from his hand.".format(me, card))
-```
-
-###whisper()
-
-Writes message in the chat log of the local player only. The output text will be identical to notify(), but only the player running the script will see it.
-
-Note: On longer scripts with a lot of notifications, whisper() has a habit of writing output before notify() calls that came before it. To work around this in order to be able to whisper in the correct execution order, create a function like so:
+If you pass a **Player** object as a variable, OCTGN will replace it with the player's nickname.  If you pass a **Card** object, OCTGN will replace it with the card's name, and you can 'Hover' over the name to display the card's image.
 
 ```python
-def delayed_whisper(message):
-   mute()
-   rnd(1,10)
-   whisper(message)
+notify("{} plays {} from his hand.".format(me, card))
+>>> "Joe plays Ace of Spades from his hand."
 ```
-Then simply use `delayed_whisper()` instead of `whisper()`
+<a name="whisper" />
+## whisper(message)
 
-We use `rnd(1,10)` as a soft delay which effectively forces the whisper to wait its turn in the script execution.
+| Argument | Type    |Description |
+|----------|---------|------------|
+| message | string | a customized message to send to the local player's chat log. |
 
-###rnd()
+Sends a customized message to the chat log of the local player only.  You can use Python's `str.format()` method to include variables in the string.
 
-Returns a random number between min and max inclusive.
+If you pass a **Player** object as a variable, OCTGN will replace it with the player's nickname.  If you pass a **Card** object, OCTGN will replace it with the card's name, and you can 'Hover' over the name to display the card's image.
+
+```python
+whisper("You can't play {}, {}.".format(card, me))
+>>> "You can't play Blue Bunny, Dave."
+```
+
+**NOTE**: Since `whisper()` doesn't send through the server network, it sometimes appears in the chat log before notify() messages will, even if whisper() is processed first.
+
+## rnd(min, max)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| min | integer | The lowest value that the random number can be |
+| max | integer | The highest value that the random number can be |
+
+Returns a random **INTEGER** value between *min* and *max*.
+
 This method is generally better than Python's built-in functions because it is distributed. Other players can check that you don't cheat while choosing the number.
 
-Hint: Due to bugs [#412](https://github.com/kellyelton/OCTGN/issues/412) and [#110](https://github.com/kellyelton/OCTGN/issues/110), rnd() is the only way to implement a script delay/wait.
-
-###webRead()
-
-NEW IN 3.0.1.25: a timeout period, in milliseconds, can now be included.
-
-This method reads the contents of a web page at the specified url and returns a tuple (contents, code), where code is HTTP status code for that page (404, 403, 500 and 200 are currently supported). 
-
-The intended purpose of this method is to allow python to read .txt files hosted online, to allow more dynamic scripting without having to force game definition updates.  There may be many other uses as well.
-
-NOTE:  Only .txt files are recommended to be used with webRead.
-
-###openUrl()
-*New in Octgn 3*
-
-Opens the user's default web browser to the specified URL.  It asks the user's permission first to allow for URL verification.  Please be responsible when using this method.
-
-###turnNumber()
-*New in Octgn 3*
-
-Read-only: Returns the current turn number as an integer (from the internal turn counter) 
-
-###confirm()
-
-Asks the user a confirmation, displaying message in a dialog box.
-Returns True if the user answers Yes, False otherwise.
-
-###askInteger()
-
-Shows a dialog box with question and defaultAnswer. The user must provide a positive integer.
-Returns the provided integer, or None if the user closes the window instead.
-
 ```python
-      count = askInteger("Draw how many cards?", 7)
-      if count == None: return
-      for c in me.Deck.top(count): c.moveTo(me.hand)
+num = rnd(3, 6)
+print num
+>>> 5
 ```
 
-###askMarker()
+Due to `rnd()`'s distributed nature, it has become a popular work-around to several of OCTGN's bugs and issues, such as [#412](https://github.com/kellyelton/OCTGN/issues/412) and [#110](https://github.com/kellyelton/OCTGN/issues/110). It can force a delay at a specific point of a script's execution, to allow OCTGN to 'catch up' with the script execution.
 
-Shows a dialog box so that the user can choose a marker type and quantity.
-Returns a couple (marker, quantity) or (None, 0) if the user doesn't choose any marker (closes the window).
+<a name="webread" />
+## webRead(url, timeout = 0)
 
-```python
-      marker, qty = askMarker()
-      if qty == 0: return
-      card.markers[marker] += qty
-```
-###askChoice()
+| Argument | Type    |Description |
+|----------|---------|------------|
+| url | string | The URL of a web page |
+| timeout | integer | **(OPTIONAL)** The length of time (in milliseconds) to wait before timing out.
 
-Shows a multiple-choice dialog box with a list of buttons that the user can choose from.  An optional custom confirmation button can also be defined which returns a special case.
+Reads the contents of a web page
 
-The parameters for askChoice are:
-   1. A string representing the text/question/description of the dialog box.
-   2. A python list of string choices, which become the labels on the buttons reading in list order.
-   3. A python list of string colors, which must be in the #HEX color format.  These colors affect the background color of the buttons.
-   4. An optional customButton label which can be used as a specialized "OK" or "cancel" type button.
-
-The function will return integer value of 0 if the customButton is pressed, None if the window is closed (via the top-right X button), or an integer value starting with 1 for the top-most button in the list. (NOTE that the returning integer will always be 1 greater than the index of that label in the original choice List)
+Returns a **tuple** (contents, code) where **STRING** *contents* is the contents of the web page, and **INT** *code* is the HTTP code of that page (currently supports 200, 403, 404, 500).
 
 ```python
-    choiceList = ['Heart', 'Diamond', 'Spade', 'Club']
-    colorsList = ['#FF0000', '#FF0000', '#000000', '#000000'] 
-    choice = askChoice("Pick a card:", choiceList, colorsList, customButton = "Nah I'm good")
+contents, code = webRead('http://www.mysite.com/test.php', 5000)
+print contents
+>>> 'Welcome to my webpage!'
+print code
+>>> 200
 ```
-NOTE: The colors list must be the exact same length as the choice list.  If the lengths are different, then the colors will not appear.
 
-###askCard()
+NOTE: The intended purpose of this method is to allow python to read simple text web pages hosted online, to allow more dynamic scripting without having to force game definition updates.  There may be many other uses as well.
+
+<a name="openurl" />
+## openUrl(url)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| url | string | The URL of a web page |
+
+Opens the user's default web browser to the URL given.  It will always ask for the user's permission first, to allow for URL verification.  Please be responsible when using this method.
+
+```python
+openUrl('http://www.octgn.net')
+```
+
+<a name="turnnumber" />
+## turnNumber()
+
+Read-only: Returns the current turn number as an **INTEGER** (from the internal turn counter).
+
+```python
+turn = turnNumber()
+print turn
+>>> 7
+```
+
+<a name="confirm" />
+## confirm(message)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| message | string | a customized message to display in the dialog box. |
+
+Displays a dialog window with the message, and YES/NO buttons as inputs. 
+
+Returns **True** if the user chooses 'YES', **False** if the user chooses 'NO', and **None** if they close the window.
+
+```python
+choice = confirm("Do you want to play {}?".format(card.name))
+print choice
+>>> False
+```
+
+<a name="askinteger" />
+## askInteger(message, defaultValue)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| message | string | a customized message to display in the dialog box. |
+| defaultValue | integer | the default number to display in the input box. |
+
+Displays a dialog box with themessage, and an input box to enter in a **POSITIVE INTEGER** value.
+
+Returns the inputted **INTEGER**, or **None** if the user closes the window instead.
+
+```python
+count = askInteger("Draw how many cards?", 10)
+if count == None: return
+print count
+>>> 10
+```
+
+<a name="askmarker" />
+## askMarker()
+
+Displays a dialog box with all markers defined in the game, so that the user can choose a marker and quantity.
+
+Returns a **tuple** (guid, quantity), where **STRING** *guid* is the GUID of the chosen marker, and **INTEGER** *quantity* is the chosen quantity.  (None, 0) will be returned if the user doesn't choose a marker (closes the window).
+
+```python
+marker, qty = askMarker()
+if qty == 0: return
+card.markers[marker] += qty
+print marker
+>>> '19663776-58c4-431e-850b-70f3f05118dc'
+print qty
+>>> 4
+```
+
+<a name="askchoice" />
+## askChoice(message, buttonList, colorList, customButton = None)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| message | string | a customized message to display in the dialog box. |
+| buttonList | list | A list of **STRING** values specifying the labels of each choice button. |
+| colorList | list | a list of **STRING** values specifying the color of each button's background.  The color values MUST be in the #HEX color format. |
+| customButton | string | **(OPTIONAL)** A label for the custom button, which will not appear if no label is given. |
+
+Displays a multiple-choice dialog box with a list of buttons that the user can choose from.  An optional custom confirmation button can also be defined which returns a special case.
+
+Returns **0** if the customButton is pressed, **None** if the window is closed, else an **INTEGER** value (starting with 1) corresponding to the chosen button's placement in the window.
+(NOTE that the returning integer will always be 1 greater than the index of that label in the original choice List)
+
+```python
+choiceList = ['Heart', 'Diamond', 'Spade', 'Club']
+colorsList = ['#FF0000', '#FF0000', '#000000', '#000000'] 
+choice = askChoice("Pick a suit:", choiceList, colorsList, customButton = "Nah I'm good")
+print choice
+>>> 2
+```
+NOTE: The colors list must be the exact same length as the choice list, as they correspond to the same indexes.  If the lengths are different, then the colors will not appear.
+
+<a name="askcard" />
+## askCard(properties, operator = "and")
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| properties | dictionary | A dictionary of property:value pairs that filter the viewable cards in the window. |
+| operator | string | **(OPTIONAL)** Only accepts "and" or "or", as operators for the filtered list. |
 
 _This function is case insensitive_
 
-properties: `dict[string,string]` - `{"a":"b","c":"d"}`
+Displays a dialog so that the user can choose a card type and quantity.  Cards are pulled from the card database and filtered based on property matches listed in the dictionary.
 
-operator: `"and","or",None(defaults to "and")`
+Returns a **tuple** (guid, quantity), where **STRING** *guid* is the GUID of the chosen card, and **INTEGER** *quantity* is the chosen quantity.  (None, 0) will be returned if the user doesn't choose a card (closes the window).
 
-Shows a dialog so that the user can choose a card type and quantity.  Cards are pulled from the card database and filtered based on property matches listed in the dictionary.
-After the player selects a card from the dialog, it returns a couple (card, quantity), or (None, 0) if the user doesn't choose any card (i.e. closes the window).
+The *properties* parameter should follow the proper Python syntax for dictionaries, and all objects in the dictionary should be **STRING**s.  You may pass a pre-defined dictionary as a variable.  Having multiple keys in the dictionary allows filtering of multiple properties.
 
-The `properties` parameter should follow the proper Python syntax for dictionaries.  You may pass a pre-defined dictionary as a variable.  Having multiple keys in the dictionary allows filtering of multiple properties, and the `operator` defines how the properties are filtered (either "And" or "Or" logic).
+The optional *operator* defines how the properties are filtered, and only accepts "or" and "and". It will default to "and" if no operator is given.
 
 **Example:** Shows only cards where `Color` == `Red` and `Rank` == `Queen`
 ```python
-      card, quantity = askCard({"Color":"Red","Rank":"Queen"},"and")
-      if quantity == 0: return
-      table.create(card, x, y, quantity)
+card, quantity = askCard({"Color":"Red","Rank":"Queen"}, "and")
+if quantity == 0: return
+table.create(card, x, y, quantity)
 ```
 
-###version()
-*New in Octgn 3*
+<a name="version" />
+## version()
 
-Returns the version of OCTGN that the user is using.
+Returns the **STRING** version of OCTGN that the user is using.
 
-###gameVersion()
-*New in Octgn 3*
+```python
+version = version()
+print version
+>>> "3.1.82.510"
+```
 
-Returns the version of the game definition that the user is using. 
+<a name="gameversion" />
+## gameVersion()
 
-###getGlobalVariable()
-*New in Octgn 3*
+Returns the **STRING** version of the game definition that the user is using.
 
-returns the variable stored in the server's globalVariables.
+```python
+version = gameVersion()
+print version
+>>> "1.0.2.0"
+```
 
-NOTE: The global variables are stored as strings and must be converted to the data type you require (int, dict, list, etc.) after calling this function.
+<a name="getglobalvariable" />
+## getGlobalVariable(name)
 
-###setGlobalVariable()
-*New in Octgn 3*
+(see [this link](definition.xml#wiki-globalvariables) for more information on OCTGN's GlobalVariable system.)
 
-stores the value into the variable defined in the server's globalVariables.
+| Argument | Type    |Description |
+|----------|---------|------------|
+| name | string | The name of a game-defined Global Variable |
 
-NOTE: setGlobalVariable stores the variable as a string only.
+Returns the **STRING** stored data that is defined in the Game Definition as **.
 
-###setSetting()
-*New in Octgn 3.1.56*
+NOTE: *name* is stored in OCTGN as a **STRING**, and will probably need to be converted back into its original type.  You can do this with Python's `eval(var)` method.
 
-Stores an object as a local game setting by its string name.  All standard python object types are supported (string, int, list, dict, etc...).  Game Settings are stored permanently and are retained when a game is closed, but are only accessible by the local player.
+```python
+cards = eval(getGlobalVariable("cardList"))
+print cards
+>>> ["Queen", "Jack", "10"]
+```
+
+<a name="setglobalvariable" />
+## setGlobalVariable(name, value)
+
+(see [this link](definition.xml#wiki-globalvariables) for more information on OCTGN's GlobalVariable system.)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| name | string | The name of a game-defined Global Variable |
+| value | string | The value to store into the Global Variable |
+
+NOTE: The variable MUST be converted to a **STRING** before it is stored via `setGlobalVariable()`.  You can do this with Python's `str(var)` method.
+
+```python
+cards = ["Queen", "Jack", "10"]
+setGlobalVariable("cardList", str(cards))
+```
+
+<a name="setsetting" />
+## setSetting(name, value)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| name | string | The name of a game setting |
+| value | any type | A variable object to store into the named setting |
+
+Stores a variable as a local game setting, identifiable by its *name*. All standard python object types are supported (string, int, list, etc...) EXCEPT DICTIONARIES (see note below).  Game settings are stored permanently and are retained when a game is closed, but are only readable by the local player.
 
 examples of use:
 
-`` setSetting("MaleGender", True) // Stores a boolean True/False, in this case to store the player's gender.``
-``setSetting("PlayerAge", 25)  // Stores an integer value``
+```python
+setSetting("MaleGender", True) // Stores a boolean True/False, in this case to store the player's gender.
+```
+```python
+setSetting("PlayerAge", 25)  // Stores an integer value
+```
 
 NOTE!!! Python dictionaries currently break the settings file.  If you want to store a dictionary object as a setting, you MUST convert it to a .NET dictionary first! When you use getSetting, it will return as a Python Dictionary.
 
 example of conversion:
 ```
-   pyDict = {"key": 3, "anotherkey": 73}
+   pythonDict = {"key": 3, "anotherkey": 73}
    netDict = Dictionary[str,int](pyDict)
 ```
 
-###getSetting()
-*New in Octgn 3.1.56*
 
-Retrieves a Game Setting stored via its string name.  A default value must be included in the case where that Game Setting has not yet been created or stored.
+<a name="getsetting" />
+## getSetting(name, defaultValue)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| name | string | The name of a game setting |
+| defaultValue | any type | A default value to return, if the setting doesn't exist yet |
+
+Retrieves a previously-stored Game Setting with the specified name.  A *defaultValue* must be included, in the case where that Game Setting has not yet been created or stored, and should match the object type that would be expected.
 
 Warning: Keep in mind [bug #968](https://github.com/kellyelton/OCTGN/issues/968)
 
@@ -214,35 +336,42 @@ examples of use:
 
 `` age = getSetting("PlayerAge", 20) // Will return the stored variable, else default to 20.``
 
-###playSound()
+<a name="playsound" />
+## playSound(name)
 
-Plays a predefined sound, as defined by the [`<sound>` tag in the definition.xml](https://github.com/kellyelton/OCTGN/wiki/definition.xml#wiki-sounds)
 
-The syntax is 
-
-`` playSound('sound name') ``
-
-Where "sound name" is the name property as defined in the definition.xml. You must put the sound name as string (i.e. use quotes)
-
-###remoteCall(player, function, arguments)
+(see [this link](definition.xml#wiki-sounds) for more information on OCTGN's Sound system.)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| player   | [Player](OCTGN python api reference#player-class)  | The player who will end up invoking the function |
-| function | String  | The name of the function that will be invoked |
-| arguments| any     | The arguments to pass to the function to invoke it|
+| name | string | The name of a game-defined Sound |
+
+Plays a sound with name as defined in the game definition.
+
+```python
+playSound('beep')
+```
+
+<a name="remotecall" />
+## remoteCall(player, function, arguments)
+
+Argument | Type | Description
+---------|------|------------
+player | [Player](OCTGN python api reference#player-class) | The player who will end up invoking the function
+function | string | The name of the function that will be invoked
+arguments| list | A list of arguments (of any object type) that will be passed to the remote player's function
 
 Invokes a specific function on another players game. This is the recommended way to interact with objects(cards, piles, groups, tokens, etc) that are not controlled by the player calling this method.
 
-**This is the only safe way to manipulate objects not controlled by the local player(`me`) and other methods will be deprecated in the future.**
+**This is the only safe way to manipulate objects not controlled by the local player (`me`) and other methods will be deprecated in the future.**
 
 Examples
-```
+```python
 # This is a function that exists inside one of your definitions python files
 def soundOff(id, play):
   notify("[{}]Sounds off {} (Started by {})".format(me,id,play));
 
-# this is the call you would make to make all the players sound off
+# this is the call you would make to make all the players sounds turn off
 def invokeSoundOff()
   i = 0
   for p in players
@@ -259,45 +388,73 @@ invokeSoundOff()
 ```
 
 
+----------
+
+----------
+
+
 # PLAYER CLASS
 
 All API functions in the Player Class require a Player object to be specified.
 
 The Player class provides case-insensitive dynamic properties as shortcuts to game-defined piles and counters, assuming their names contains some invalid symbol such as a dot or a space)
 ``me.deck  --> me.piles['Deck']
-  me.score --> me.counters['Score']`
+  me.score --> me.counters['Score']``
 
 ``players`` is an unordered list of all player objects on the table.  ``players[0]`` is ALWAYS the local player, and is shortcutted by using ``me`` as the player object. For example, ``players[0].name == me.name == "your name"``
 
 When scripts are to refer to the local player, ALWAYS use ``me``.
 
-|                                                                           |                                DESCRIPTION                                       | DATE/VERSION ADDED |
-|---------------------------------------------------------------------------|----------------------------------------------------------------------------------|--------------------|
-| [name](OCTGN python api reference#playername)                             | Returns the player's name.                                                       |                    |
-| [color](OCTGN python api reference#playercolor)                           | Returns the color associated with that player                                    |                    |
-| [hand](OCTGN python api reference#playerhand)                             | Returns the player's HAND object for further manipulations                       |                    |
-| [counters](OCTGN python api reference#playercounters)                     | Returns dictionary of all the player's counters and their values                 |                    |
-| [piles](OCTGN python api reference#playerpiles)                           | Returns dictionary of all the player's piles and their OBJECTS for manipulations |                    |
-| [hasInvertedTable()](OCTGN python api reference#playerhasinvertedtable)   | Returns TRUE if the player is on the "inverted" side B of a two-sided table.     |                    |
-| [isActivePlayer](OCTGN python api reference#playerisactiveplayer)         | Returns TRUE if it's currently the player's turn (Active Player)                 |                    |
-| [getGlobalVariable()](OCTGN python api reference#playergetglobalvariable) | Returns the value of a player's game-defined global variable                     |                    |
-| [setGlobalVariable()](OCTGN python api reference#playersetglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable.                       |                    |
-| [setActivePlayer()](OCTGN python api reference#playersetactiveplayer)     | Passes the Active Turn status to another player.                                 |                    |
 
-###player.name
+ FUNCTION | DESCRIPTION | VERSION ADDED
+----------|-------------|---------------
+[color](#playercolor) | Returns the color associated with that player |
+[counters](#playercounters) | Returns dictionary of all the player's counters and their values |
+[getGlobalVariable()](#playergetglobalvariable) | Returns the value of a player's game-defined global variable |
+[hand](#playerhand) | Returns the player's HAND object for further manipulations |
+[hasInvertedTable()](#playerhasinvertedtable) | Returns TRUE if the player is on the "inverted" side B of a two-sided table. |
+[isActivePlayer](#playerisactiveplayer) | Returns TRUE if it's currently the player's turn (Active Player) |
+[name](#playername) | Returns the player's name. |
+[piles](#playerpiles) | Returns dictionary of all the player's piles and their OBJECTS for manipulations |
+[setActivePlayer()](#playersetactiveplayer) | Passes the Active Turn status to another player. |
+[setGlobalVariable()](#playersetglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable. |
 
-Read-only; nickname of this player.
+<a name="playername" />
+## player.name
 
-###player.color
-*New in Octgn 3*
+Returns the **STRING** nickname of this player.
 
-Read-only; a string representing the color assigned to the player. Returns a color formated in html notation: #000000.
+```python
+name = player.name
+print name
+>>> "Bobby86"
+```
 
-###player.hand
+<a name="playercolor" />
+## player.color
 
-Read-only; instance of Hand, or None if this game doesn't use hands.
+Returns a **STRING** representing the color assigned to the player, in #HEX notation (i.e. #000000).
 
-###player.counters
+```python
+color = player.color
+print color
+>>> "#3A3A00"
+
+<a name="playerhand" />
+## player.hand
+
+Returns the player's [Hand object](#handClass), or None if this game doesn't use hands.
+
+```python
+hand = me.hand
+print hand[0].name
+>>> "Ace of Spades" #the name of the first card in my hand
+```
+
+<a name="playercounters" />
+## player.counters
+
+{INCOMPLETE}
 
 Read-only; dictionnary containing this player's counters. Keys are names (case-insensitive); Values are Counter object, that have two properties: name and value (settable).
 If the counter name is a valid Python identifier, its value can be accessed directly from the Player object.
@@ -307,169 +464,318 @@ If the counter name is a valid Python identifier, its value can be accessed dire
       me.counters['Score'].value += 1
 ```
 
-###player.piles
+<a name="playerpiles" />
+## player.piles
 
-Read-only; dictionary containing this player's piles. Keys are names (case-insensitive); Values are Pile instances. If the pile name is a valid Python identifier, its value can be accessed directly from the Player object.
+{INCOMPLETE}
+
+Read-only; Returns dictionary containing this player's piles. In this dictionary, the keys are pile names (case-insensitive); the values is the Pile object for that pile name.
+
+NOTE: shared.piles will return a dictionary of all shared piles. 
+
+<a name="playerhasinvertedtable" />
+## player.hasInvertedTable()
+
+Returns a boolean value determining if the player has an inverted table; *True* if the player is on the "inverted side" (side B) of a two-sided table.
+
+Will always return *False* if the table is not two-sided.
 
 ```python
-      card = me.Deck.top()
-      card = me.piles['Deck'].top()
+isInverted = me.hasInvertedTable()
+print isInverted
+>>> True
 ```
-NOTE: shared.piles will return a dictionary of shared piles. 
 
-###player.hasInvertedTable()
-*New in Octgn 3*
+<a name="playerisactiveplayer" />
+## player.isActivePlayer
 
-Read-only; a boolean value determining if the player has an inverted table. 
+Returns a boolean value determining if it is the player's turn (if it is currently that player's turn);
 
-NOTE:Will return TRUE if the player is on the "inverted side" (side B)of a two-sided table. 
+```python
+isActive == me.isActivePlayer
+print isActivePlayer
+>>> False
+```
 
-###player.isActivePlayer
-*New in Octgn 3*
-
-Read-only; a boolean value determining if it is the player's turn.
-
-###player.setActivePlayer()
-*New in Octgn 3*
+<a name="playersetactiveplayer" />
+## player.setActivePlayer()
 
 Will pass the turn to the indicated player.  This function works identically to clicking the green "end turn" buttons on the player tabs, and will do nothing if you try to pass to the player who is already the active player.
 
-NOTE: This function is used to PASS THE TURN only! You cannot use it to take control of the turn, so me.setActivePlayer() will NEVER DO ANYTHING!
+NOTE: You cannot use this to take control of the turn, so me.setActivePlayer() will NEVER DO ANYTHING!
 
-For 2 player games, always use players[1].setActivePlayer() to pass the turn to your opponent (who is always at the [1] index of the players list.
-
-###player.getGlobalVariable()
-*New in Octgn 3*
-
-returns the variable stored in the player class's globalVariables. Python can read the variable stored by any player via:
+For 2 player games, you can use `players[1].setActivePlayer()` to pass the turn to your opponent (since they will always be the [1] index of the players list).
 
 ```python
-    player.getGlobalVariable(variable)
+players[1].setActivePlayer()
+notify("{} passes the turn to {}.".format(me, players[1]))
+>>> "Hugo passes the turn to Vincent."
 ```
 
-NOTE: The global variables are stored as strings and must be converted to the data type you require (int, dict, list, etc.) after calling this function.
+<a name="playergetglobalvariable" />
+## player.getGlobalVariable(name)
 
-###player.setGlobalVariable()
-*New in Octgn 3*
+(see [this link](definition.xml#wiki-player) for more information on OCTGN's Player GlobalVariable system.)
 
-stores the value into the variable defined in the player class's globalVariables.
+| Argument | Type    |Description |
+|----------|---------|------------|
+| name | string | The name of a game-defined Global Variable |
 
-NOTE: setGlobalVariable stores the variable as as string.
+Returns the **STRING** stored data that is defined in the Game Definition as **.
 
-NOTE: You can only store or modify variables in your own class, i.e.
+NOTE: *name* is stored in OCTGN as a **STRING**, and will probably need to be converted back into its original type.  You can do this with Python's `eval(var)` method.
 
 ```python
-    me.setGlobalVariable(variable, value)
+score = eval(me.getGlobalVariable("Score"))
+print score
+>>> 12
 ```
 
+<a name="playersetglobalvariable" />
+## player.setGlobalVariable(name, value)
+
+(see [this link](definition.xml#wiki-player) for more information on OCTGN's Player GlobalVariable system.)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| name | string | The name of a game-defined Global Variable |
+| value | string | The value to store into the Global Variable |
+
+Stores the value into the Player's game-defined GlobalVariable.  **NOTE**: You can only set your own Player GlobalVariable, all other players are READ-ONLY.
+
+**NOTE**: The variable MUST be converted to a **STRING** before it is stored via `player.setGlobalVariable()`.  You can do this with Python's `str(var)` method.
+
+```python
+score = me.counters['Score'].value
+me.setGlobalVariable("Score", str(score))
+```
+
+----------
+
+----------
+
+
+<a name="groupClass" />
 # GROUP CLASS
 
 All API functions in the Group Class require a Group object to be specified.
 
-In OCTGN, the ``group`` class includes the Table object, Hand object, and all Pile objects. Group classes behave like read-only collections. You can count the number of cards len(table), access a specific card me.Deck[3], take a slice me.hand[2:5] or iterate them for c in table.
+In OCTGN, the Group class includes the [Table object](#tableClass), [Hand object](#handClass), and all [Pile object](#pileClass)s. Group classes behave like read-only collections. You can count the number of cards `len(table)`, access a specific card `me.Deck[3]`, take a slice `me.hand[2:5]` or iterate them `for c in table`.
 
-Note that you can't modify this collection directly, use card.moveTo() and card.moveToTable instead.
+Note that you can't modify this collection directly, use `card.moveTo()` and `card.moveToTable` instead.
 
-The ```<groupaction>``` game action defined by the game definition will pass the Group object that the action is triggered from as a parameter.  However, the bulk of these calls get filtered down to either the Table class, or the Pile class.
+The``<groupaction>` game action defined by the game definition will pass the Group object that the action is executed from as a parameter.  However, the bulk of these calls get filtered down to either the [Table class](#tableClass), [Hand class](#handClass), or [Pile class](#pileClass), depending on what group the function was executed from.
 
-|                                                    |                                DESCRIPTION                                 | DATE/VERSION ADDED |
-|----------------------------------------------------|----------------------------------------------------------------------------|--------------------|
-| [name](OCTGN python api reference#groupname)       | Returns the group's name.                                                  |                    |
-| [player](OCTGN python api reference#groupplayer)   | Returns the owner of the group.                                            |                    |
-| [random()](OCTGN python api reference#grouprandom) | Returns a random card inside the group.                                    |                    |
+ FUNCTION | DESCRIPTION | VERSION ADDED
+----------|-------------|---------------
+[name](#groupname) | Returns the group's name. |
+[player](#groupplayer) | Returns the owner of the group. |
+[random()](#grouprandom) | Returns a random card inside the group. |
 
-###group.name
-Read-only; the name of this group.
+<a name="groupname" />
+## group.name
 
-###group.player
+Returns the name of the Group.
 
-Read-only; the owner of this group.
+```python
+name = group.name
+print name
+>>> "Hand"
+```
 
-###group.random()
+<a name="groupplayer" />
+## group.player
 
-Returns a random card inside the group, or None if the group is empty.
+Returns the [Player object](#playerClass) of the owner of this Group.
 
+```python
+owner = group.player
+notify("{} owns this card.".format(owner))
+>>> "Marcel owns this card."
+```
+
+<a name="grouprandom" />
+## group.random()
+
+Returns a random [Card object](#cardClass) inside the group, or None if the group is empty.
+
+```python
+card = group.random()
+card.moveToTable(0,0)
+notify("{} randomly chose {}'s {} and moves it to the Table.".format(me, card.owner, card))
+```
+
+----------
+
+----------
+
+
+<a name="tableClass" />
 # TABLE CLASS
 
 All API functions in the Table Class require the Table object to be specified.
 
-The ```<groupaction>``` game action defined by the game definition will pass the Table object to the python function as a parameter, if the action is being triggered from the Table.
+The `<groupaction>` game action defined by the game definition will pass the Table object to the python function as a parameter, if the action is being executed from the Table.
 
-|                                                            |                        DESCRIPTION                                 | DATE/VERSION ADDED |
-|-----------------------------------------------------------|--------------------------------------------------------------------|--------------------|
-|     [create()](OCTGN python api reference#tablecreate)     |     creates new cards onto the table, then Returns those cards     |                    |
-| [offset()](OCTGN python api reference#tableoffset)         | Returns a new tuple (x,y) slightly offset from the input (x,y)     |                    |
-| [isTwoSided()](OCTGN python api reference#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled.                 |                    |
-| [isInverted()](OCTGN python api reference#tableisinverted) | Returns TRUE if if the table is inverted at the given y coordinate |                    |
-| [setBoardImage()](OCTGN python api reference#tablesetboardimage) | Changes the Board Image of the table |                    |
+ FUNCTION | DESCRIPTION | VERSION ADDED
+----------|-------------|---------------
+[create()](#tablecreate) | creates new cards onto the table, then Returns those cards |
+[offset()](#tableoffset) | Returns a new tuple (x,y) slightly offset from the input (x,y) |
+[isTwoSided()](#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled. |
+[isInverted()](#tableisinverted) | Returns TRUE if if the table is inverted at the given y coordinate |
+[setBoardImage()](#tablesetboardimage) | Changes the Board Image of the table | 3.1.69 17/08/2013
 
+<a name="tablecreate" />
+### table.create(guid, x, y, quantity = 1, persist = False)
 
-###table.create()
+| Argument | Type    |Description |
+|----------|---------|------------|
+| guid | string | The GUID of the card you want to create |
+| x | integer | The table's x-coordinate to place the card |
+| y | integer | The table's y-coordinate to place the card |
+| quantity | integer | **(OPTIONAL)** The number of cards to create (defaults to 1) |
+| persist | boolean | **(OPTIONAL)** Specify if the card should still exist after being moved off the table (defaults to False) |
 
-Creates quantity new cards on the table, at position (x, y).
-If persist is False, the cards vanish when they leave the table.
-Each card created is of type given by model, which is a guid (as string). You can either pass a constant, or ask the user to choose such a guid by using askCard().
-This method returns the newly created cards for further manipulation by the script. If quantity is 1 the card is directly returned. Otherwise an array of Card is returned. If the model/guid doesn't exist in the database, this method will return None instead.
+This method will create a card on the table with the specified arguments.  It also returns the [Card object](#cardClass) (or list of Card objects if quantity is greater than 1) of the newly-created card.
 
-###table.offset()
+As long as persist is False, the cards will vanish from the game when they leave the table via any method.
 
-Returns a new couple (x,y) slightly offset with respect to the (x,y) input position.
+NOTE: If the GUID doesn't exist in the database, or quantity is 0, this method will return `None` instead.
+
+```python
+cards = table.create('dfa86825-5f00-414f-89ae-d5745a4efc8e', 6, 100, quantity = 2, persist = False)
+for card in cards:
+    notify("{} created {}.".format(me, card))
+>>> "Zack created Cakeman."
+>>> "Zack created Cakeman."
+```
+
+Use this function in tandem with [askCard()](#askcard) if you want the player to choose a card to create from a filtered list of the card database.
+
+```python
+guid = askCard({'Type': 'Token', 'HP': '25'}, 'and')
+card = table.create(guid, 0, 0, 1)
+notify("{} created {}.".format(me, card))
+>>> "Bruce created Cakezilla."
+```
+
+<a name="tableoffset" />
+### table.offset(x, y)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| x | integer | The x-value of the card |
+| y | integer | the y-coordinate of the card |
+
+Returns a tuple (x,y) of integer coordinates, slightly offset with respect to the input x and y parameters.
+
 This method does a non-trivial work as it takes into account whether the table is two-sided, if y is in the inverted zone and the size of the cards.
 
-###table.isTwoSided()
-*New in Octgn 3*
+{needs an example}
 
-Returns true if the table is two-sided. 
+<a name="tableistwosided" />
+### table.isTwoSided()
 
-###table.isInverted()
+Returns True if the table was set to two-sided mode, else False.
 
-Returns true if the table is inverted at the y coordinated specified. 
+```python
+if table.isTwoSided():
+    notify("The table is two-sided.")
+else:
+    notify("The table is NOT two-sided.")
+>>> "The table is NOT two-sided.")
+```
 
-### table.setBoardImage()
+a name="tableisinverted" />
+### table.isInverted(y)
 
-Allows you to change the board used for the table (for example to flip it upside down depending on the player's side in an asymmetric game)
+| Argument | Type    |Description |
+|----------|---------|------------|
+| y | integer | a y-coordinate on the table |
 
-Syntax
+Checks to see if the local player's Table is inverted at the specified y-coordinate, and will return True if it is inverted, else False.
 
-`table.setBoardImage("table\\image.jpg")` (for files included in the definition)
+{practical example needed}
 
-`table.setBoardImage("c:\\mypicture.png")` (just in case you need it)
+<a name="tablesetboardimage" />
+### table.setBoardImage(path)
 
-The `\\` are required as path seperators
+| Argument | Type    |Description |
+|----------|---------|------------|
+| path | string | the path of the board image to switch to |
+
+Changes the board image for the local player. For example, if your game wants to flip the board image upside-down depending on certain game conditions.
+
+When writing the string for the path, a few important rules to keep in mind:
+- double backslashes \\ must be used as path separators.
+- If the image is bundled in the game definition, a relative path can be used.  Do not start the string with backslashes (i.e. use `table.setBoardImage('Board\\board2.jpg')`  )
+- Although not recommended, you can also target images on the drive (i.e. `table.setBoardImage('c:\\imagepath\\image.png')`  )
+
+----------
+
+----------
+
+
+<a name="pileClass" />
 # PILE CLASS
 
 All API functions in the Pile Class require a Pile object to be specified.
 
-All Piles must be defined in the Game Definition.  The Hand and Table are not considered to be piles.
+All Piles are specifically defined in the Game Definition, and none are included with OCTGN.  The Hand and Table are not considered to be piles.
 
-The ```<groupaction>``` game action defined by the game definition will pass the Pile object to the python function as a parameter, if the action is being triggered from a Pile.
+The `<groupaction>` game action defined by the game definition will pass the Pile object to the python function as a parameter, if the action is being executed from a Pile.
 
-|                                                     |                                DESCRIPTION                                                   | DATE/VERSION ADDED |
-|-----------------------------------------------------|----------------------------------------------------------------------------------------------|--------------------|
-|     [top()](OCTGN python api reference#piletop)     |    Returns top card OBJECT in the pile if count = None, else a list of top 'count' cards.    |                    |
-| [bottom()](OCTGN python api reference#pilebottom)   | Returns bottom card OBJECT in the pile if count = None, else a list of bottom 'count' cards. |                    |
-| [shuffle()](OCTGN python api reference#pileshuffle) | Securely shuffles the pile.                                                                  |                    |
+ FUNCTION | DESCRIPTION | VERSION ADDED
+----------|-------------|---------------
+[top()](#piletop) | Returns top card OBJECT in the pile if count = None, else a list of top 'count' cards.  |
+[bottom()](#pilebottom)  | Returns bottom card OBJECT in the pile if count = None, else a list of bottom 'count' cards. |
+[shuffle()](#pileshuffle) | Securely shuffles the pile. |
 
+<a name="piletop" />
+### pile.top(count = None)
 
-###pile.top(count=None)
+| Argument | Type    |Description |
+|----------|---------|------------|
+| count | integer | **(OPTIONAL)** Specifies how many cards from the top of the pile to select (default None) |
 
-If count is None returns the top card of the pile, or None if the pile is empty.
-Otherwise returns an array with the top count cards (as much as possible).
+Selects *count* number of cards from the top of the deck, and returns an **Array** of those cards as [Card object](#cardClass)s.
+
+If count is None, or not specified, it will return the top [Card object](#cardClass) of the pile (not an Array).
+
+Will return *None* if the pile is empty.
 
 ```python
-      me.Deck.top().moveTo(me.hand)
-      for c in me.Deck.top(10): c.moveTo(me.Discard)
+card = me.Deck.top()
+card.moveTo(me.hand)
+```
+```python
+cards = me.Deck.top(10)
+for c cards:
+    c.moveTo(me.Discard)
 ```
 
-###pile.bottom(count=None)
+<a name="pilebottom" />
+### pile.bottom()
 
-If count is None returns the bottom card of the pile, or None if the pile is empty.
-Otherwise returns an array with the bottom count cards (as much as possible).
-See "Top" for examples.
+| Argument | Type    |Description |
+|----------|---------|------------|
+| count | integer | **(OPTIONAL)** Specifies how many cards from the bottom of the pile to select (default None) |
 
-###pile.shuffle()
+Functionally similar to [pile.top()](#piletop), except it starts from the bottom of the pile instead of the top.
 
-Securely shuffles the pile. 
+<a name="pileshuffle" />
+### pile.shuffle()
+
+Securely shuffles the pile.
+
+```python
+me.Deck.shuffle()
+>>> "Clark's Deck is shuffled"
+```
+
+----------
+
+----------
 
 # CARD CLASS
 
