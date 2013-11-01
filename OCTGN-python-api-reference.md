@@ -795,7 +795,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 | [markers](OCTGN python api reference#cardmarkers)              | Returns a DICTIONARY of all markers which can be edited via python.                      |                    |
 | [isFaceUp (get)](OCTGN python api reference#cardisfaceup)      | Returns TRUE if the card is face-up.                                                     |                    |
 | [isFaceUp (set)](OCTGN python api reference#cardisfaceup)      | Sets card as face-up if True, or face-down if False.                                     |                    |
-| [alternate()](OCTGN python api reference#cardalternate)        | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |                    |
+| [alternate](OCTGN python api reference#cardalternate)        | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |                    |
 | [alternates()](OCTGN python api reference#cardalternates)      | Returns a LIST of all Alternate forms of the card, identified by their 'type' string.    |                    |
 | [switchTo()](OCTGN python api reference#cardswitchto)          | Switches a card to the specified Alternate form                                          |                    |
 | [highlight (get)](OCTGN python api reference#cardhighlight)    | Returns the current highlight color as a string.                                         |                    |
