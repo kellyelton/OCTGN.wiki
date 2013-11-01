@@ -855,7 +855,7 @@ Note: use moveTo() or moveToTable to change group.
 True if the card is face up, False otherwise.
 card.isFaceUp = not card.isFaceUp # Toggle the card face up / down
 
-###card.alternate()
+###card.alternate
 *New in Octgn 3.1*
 
 If the card is in one of its Alternate forms, this will return the 'type' string of the alternate.
