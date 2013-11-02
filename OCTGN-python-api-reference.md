@@ -439,6 +439,7 @@ Returns a **STRING** representing the color assigned to the player, in #HEX nota
 color = player.color
 print color
 >>> "#3A3A00"
+```
 
 <a name="playerhand" />
 ## player.hand
