@@ -578,6 +578,8 @@ The``<groupaction>` game action defined by the game definition will pass the Gro
 [name](#groupname) | Returns the group's name. |
 [player](#groupplayer) | Returns the owner of the group. |
 [random()](#grouprandom) | Returns a random card inside the group. |
+[controller](#groupcontroller) | Returns the active controller of the group. | 3.1.92 12/09/2013
+[setController()](#groupsetcontroller) | Sets the active controller of the group. | 3.1.92 12/09/2013
 
 <a name="groupname" />
 ## group.name
@@ -611,6 +613,21 @@ card = group.random()
 card.moveToTable(0,0)
 notify("{} randomly chose {}'s {} and moves it to the Table.".format(me, card.owner, card))
 ```
+
+<a name="groupcontroller" />
+## group.controller
+
+Returns the player who is currently controlling (note: not owning) that group.
+
+<a name="groupsetcontroller" />
+## group.setController(player)
+
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| player | Player Object | The player to pass control to. |
+
+Sets the active controller of the group to the specified Player Object.
 
 ----------
 
