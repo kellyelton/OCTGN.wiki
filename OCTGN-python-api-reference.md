@@ -1303,7 +1303,7 @@ Returns the **INTEGER** height value of the card as defined in the [game definit
 <a name="carddelete" />
 ## card.delete()
 
-Eliminates the card from the game.  This works the same way as creating cards through [table.create()](#tablecreate) with `persist = True`.  
+Eliminates the card from the game.  This works the same way as creating cards through [table.create()](#tablecreate) with `persist = False`.  
 
 Note that this is irreversible, so cards that are deleted cannot be properly recovered.
 
