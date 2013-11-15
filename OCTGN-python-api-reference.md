@@ -26,6 +26,7 @@
  [version()](#version) | Returns OCTGN's current version |
  [webRead()](#webread) | Reads the contents of a URL and the HTTP status code |
  [whisper()](#whisper) | Sends a notification message to the local player |
+ [update()](#update) | Forces the Python engine to wait until OCTGN's queued networking processes are finished. | 3.1.92 11/09/2013
 
 <a name="mute" />
 ## mute()
@@ -84,7 +85,7 @@ print num
 >>> 5
 ```
 
-Due to `rnd()`'s distributed nature, it has become a popular work-around to several of OCTGN's bugs and issues, such as [#412](https://github.com/kellyelton/OCTGN/issues/412) and [#110](https://github.com/kellyelton/OCTGN/issues/110). It can force a delay at a specific point of a script's execution, to allow OCTGN to 'catch up' with the script execution.
+Due to `rnd()`'s distributed nature, it had become a popular work-around to several of OCTGN's bugs and issues, such as [#412](https://github.com/kellyelton/OCTGN/issues/412) and [#110](https://github.com/kellyelton/OCTGN/issues/110). It can force a delay at a specific point of a script's execution, to allow OCTGN to 'catch up' with the script execution.  However, the [update()](#update) function has been recently written to more effectively address this issue.
 
 <a name="webread" />
 ## webRead(url, timeout = 0)
@@ -388,6 +389,10 @@ invokeSoundOff()
 # [player2]Sounds off 1 (Started by player1)
 ```
 
+<a name="update" />
+## update()
+
+This function forces any networked based functionality executed by previous lines of code to complete.  This is a useful way of forcing OCTGN to 'catch up' for certain processes to finish.  Examples of issues which may be remedied by this function can be found here: [#412](https://github.com/kellyelton/OCTGN/issues/412) and [#110](https://github.com/kellyelton/OCTGN/issues/110).
 
 ----------
 
