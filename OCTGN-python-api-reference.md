@@ -186,24 +186,25 @@ print qty
 ```
 
 <a name="askchoice" />
-## askChoice(message, buttonList, colorList, customButton = None)
+## askChoice(message, buttonList, colorList, customButtons = [])
 
 | Argument | Type    |Description |
 |----------|---------|------------|
 | message | string | a customized message to display in the dialog box. |
 | buttonList | list | A list of **STRING** values specifying the labels of each choice button. |
 | colorList | list | a list of **STRING** values specifying the color of each button's background.  The color values MUST be in the #HEX color format. |
-| customButton | string | **(OPTIONAL)** A label for the custom button, which will not appear if no label is given. |
+| customButtons | list | **(OPTIONAL)** A list of **STRING** values specifying the labels for custom buttons at the bottom of the window. |
 
-Displays a multiple-choice dialog box with a list of buttons that the user can choose from.  An optional custom confirmation button can also be defined which returns a special case.
+Displays a multiple-choice dialog box with a list of buttons that the user can choose from. Optional *customButton* confirmation-style buttons can also be defined which returns a special case.
 
-Returns **0** if the customButton is pressed, **None** if the window is closed, else an **INTEGER** value (starting with 1) corresponding to the chosen button's placement in the window.
-(NOTE that the returning integer will always be 1 greater than the index of that label in the original choice List)
+Returns **None** if the window is closed, or an **INTEGER** value (starting with 1) corresponding to the chosen button's placement in the window.  If customButtons are defined, then clicking one of those will return a negative number, (starting with -1) ordered similarly to buttonList.
+
+(NOTE: that the returning integer will always be 1 greater than the index of that label in the original choice List)
 
 ```python
 choiceList = ['Heart', 'Diamond', 'Spade', 'Club']
 colorsList = ['#FF0000', '#FF0000', '#000000', '#000000'] 
-choice = askChoice("Pick a suit:", choiceList, colorsList, customButton = "Nah I'm good")
+choice = askChoice("Pick a suit:", choiceList, colorsList, customButtons = ["Nah I'm good"])
 print choice
 >>> 2
 ```
