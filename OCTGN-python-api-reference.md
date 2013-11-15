@@ -443,7 +443,6 @@ print color
 
 <a name="playerhand" />
 ## player.hand
-```
 
 Returns the player's [Hand object](#handClass), or None if this game doesn't use hands.
 
@@ -784,222 +783,485 @@ me.Deck.shuffle()
 
 All API functions in the Card Class require a Card object to be specified.
 
-The ```<cardaction>``` game action defined by the game definition will pass the Card object to the python function as a parameter, if the action is being triggered from a card (in any location).
+The ```<cardaction>``` game action defined by the game definition will pass the Card object to the python function as a parameter, if the action is being executed from a card (in any location).
 
-|                                                                |                                DESCRIPTION                                               | DATE/VERSION ADDED |
-|----------------------------------------------------------------|------------------------------------------------------------------------------------------|--------------------|
-| [name](OCTGN python api reference#cardname)                    | Returns the chat-hoverable name of the card                                              |                    |
-| [properties](OCTGN python api reference#cardproperties)        | Returns dictionary of all the card's custom properties and their values                  |                    |
-| [owner](OCTGN python api reference#cardowner)                  | Returns the player OBJECT of the card's owner.                                           |                    |
-| [controller](OCTGN python api reference#cardcontroller)        | Returns the player OBJECT of the card's current controller.                              |                    |
-| [group](OCTGN python api reference#cardgroup)                  | Returns the group OBJECT that the card is currently located in.                          |                    |
-| [markers](OCTGN python api reference#cardmarkers)              | Returns a DICTIONARY of all markers which can be edited via python.                      |                    |
-| [isFaceUp (get)](OCTGN python api reference#cardisfaceup)      | Returns TRUE if the card is face-up.                                                     |                    |
-| [isFaceUp (set)](OCTGN python api reference#cardisfaceup)      | Sets card as face-up if True, or face-down if False.                                     |                    |
-| [alternate](OCTGN python api reference#cardalternate)        | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |                    |
-| [alternates()](OCTGN python api reference#cardalternates)      | Returns a LIST of all Alternate forms of the card, identified by their 'type' string.    |                    |
-| [switchTo()](OCTGN python api reference#cardswitchto)          | Switches a card to the specified Alternate form                                          |                    |
-| [highlight (get)](OCTGN python api reference#cardhighlight)    | Returns the current highlight color as a string.                                         |                    |
-| [highlight (set)](OCTGN python api reference#cardhighlight)    | Sets the current highlight color in the #cardHEX format                                  |                    |
-| [orientaion (get)](OCTGN python api reference#cardorientaion)  | Returns the current rotation of a card in 90 degree intervals.                           |                    |
-| [orientaion (set)](OCTGN python api reference#cardorientaion)  | Sets the rotation of the card.                                                           |                    |
-| [position](OCTGN python api reference#cardposition)            | Returns the x,y coordinates of the card.                                                 |                    |
-| [moveToTable()](OCTGN python api reference#cardmovetotable)    | Moves a card to specified coordinates on the table.                                      |                    |
-| [moveTo()](OCTGN python api reference#cardmoveto)              | Moves a card to a specified group. Top of piles if index = None.                         |                    |
-| [moveToBottom()](OCTGN python api reference#cardmovetobottom)  | Moves a card to the BOTTOM of a specified PILE.                                          |                    |
-| [arrow()](OCTGN python api reference#cardarrow)                | Draws an arrow from the card to another card. active = False will remove the arrow.      |                    |
-| [setController()](OCTGN python api reference#cardsetcontroller)| Changes a card's controller.                                                             |                    |
-| [getIndex](OCTGN python api reference#cardgetindex)            | Returns the current index (z-value) of the card in a group.                              |                    |
-| [setIndex()](OCTGN python api reference#cardsetindex)          | Sets the current index (z-value) of the card in a group.                                 |                    |
-| [select()](OCTGN python api reference#cardselect)              | Adds the card to the current selection.                                                  |                    |
-| [target()](OCTGN python api reference#cardtarget)              | Targets the card, or removes target if active = False.                                   |                    |
-| [targetedBy](OCTGN python api reference#cardtargetedby)        | Returns the player OBJECT who is targeting the card.                                     |                    |
-| [width()](OCTGN python api reference#cardwidth)                | Returns the card's width as defined by the game.                                         |                    |
-| [height()](OCTGN python api reference#cardheight)              | Returns the card's height as defined by the game.                                        |                    |
-| [sendToBack()](OCTGN python api reference#cardsendtoback)      | Sends the card behind all other cards on the TABLE ONLY                                  |                    |
-| [sendToFront()](OCTGN python api reference#cardsendtofront)    | Sends the card in front of all other cards on the TABLE ONLY                             |                    |
-| [peek()](OCTGN python api reference#cardpeek)                  | Reveals the identity of the card to the local player while keeping it face-down.         |                    |
+ FUNCTION | DESCRIPTION | VERSION ADDED
+----------|-------------|---------------
+[name](#cardname) | Returns the chat-hoverable name of the card |
+[model](#cardmodel) | Returns the GUID of the card |
+[properties](#cardproperties) | Returns dictionary of all the card's custom properties and their values |
+[owner](OCTGN #cardowner) | Returns the player OBJECT of the card's owner. |
+[controller](#cardcontroller) | Returns the player OBJECT of the card's current controller. |
+[group](#cardgroup) | Returns the group OBJECT that the card is currently located in. |
+[markers](#cardmarkers) | Returns a DICTIONARY of all markers which can be edited via python. |
+[isFaceUp](#cardisfaceup) | Returns or Sets the card's visibility status. |
+[alternate](#cardalternate) | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
+[alternates()](#cardalternates) | Returns a LIST of all Alternate forms of the card, identified by their 'type' string. |
+[switchTo()](#cardswitchto) | Switches a card to the specified Alternate form |
+[highlight](#cardhighlight) | Returns or Sets the current highlight color as a string in #HEX color format. |
+[orientaion](#cardorientaion) | Returns or Sets the current rotation of a card in 90 degree intervals. |
+[position](#cardposition) | Returns the x,y coordinates of the card. |
+[moveToTable()](#cardmovetotable) | Moves a card to specified coordinates on the table. |
+[moveTo()](#cardmoveto) | Moves a card to a specified group. Top of piles if index = None. |
+[moveToBottom()](#cardmovetobottom) | Moves a card to the BOTTOM of a specified PILE. |
+[arrow()](#cardarrow) | Draws an arrow from the card to another card. active = False will remove the arrow. |
+[setController()](#cardsetcontroller) | Changes a card's controller. |
+[getIndex](#cardgetindex) | Returns the current index (z-value) of the card in a group. |
+[setIndex()](#cardsetindex) | Sets the current index (z-value) of the card in a group. |
+[select()](#cardselect) | Adds the card to the current selection. |
+[target()](#cardtarget) | Targets the card, or removes target if active = False. |
+[targetedBy](#cardtargetedby) | Returns the player OBJECT who is targeting the card. |
+[width()](#cardwidth) | Returns the card's width as defined by the game. |
+[height()](#cardheight) | Returns the card's height as defined by the game. |
+[sendToBack()](#cardsendtoback) | Sends the card behind all other cards on the TABLE ONLY |
+[sendToFront()](#cardsendtofront) | Sends the card in front of all other cards on the TABLE ONLY |
+[peek()](#cardpeek) | Reveals the identity of the card to the local player while keeping it face-down. |
 
-# Card class
+<a name="cardmodel" />
+## card.model
 
-The Card class provides dynamic properties to easily access game-defined properties, e.g. card.Type or card.Cost.
-Those dynamic properties are case-insensitive. If the property name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: card.properties["White Magic"].
+Returns the **STRING** GUID of the Card object.
 
-###card.model
+```python
+guid = card.model
+print guid
+>>> "dfa86825-5f00-414f-89ae-d5745a4efc8e"
+```
 
-Read-only; returns the GUID (as a string) of the card type.
+<a name="cardname" />
+## card.name
 
-###card.name
+Returns the **STRING** name of the card.  This is useful when trying to store the card's name into other variable types, as the Card object only converts to the card's name in [notify()](#notify) and [whisper()](#whisper) methods.
 
-Read-only; returns the name of the card.
+```python
+name = card.name
+print name
+>>> "Ace of Diamonds"
+```
 
-###card.properties
+<a name="cardproperties" />
+## card.properties
 
-Read-only; dictionary of custom properties as defined by the game. Keys are property names (case-insensitive); Values are actual properties values.
+Returns the **dictionary** of all custom card properties as defined by the game definition. In the dictionary, each Key is a property name (case-insensitive); each Value is the value of the property.
 
-###card.owner
+The Card class provides dynamic properties to easily access game-defined properties, e.g. `card.Type` or `card.Cost`. Those dynamic properties are case-insensitive. If the property name can't be used that way (i.e. it contains some invalid symbol such as a dot or a space), use the long syntax instead: `card.properties["Collector Number"]`.
 
-Read-only; player who owns that card.
+```python
+properties = card.properties
+print properties
+>>> {'suit': 'Hearts', 'value': 'King', 'color': 'Red'}
+print card.Suit
+>>> 'Hearts'
+```
 
-###card.controller
+<a name="cardowner" />
+## card.owner
 
-Read-only; player who currently controls that card.
+Returns the [Player object](#playerClass) of the player who owns that card.  The owner is the player who initially loaded the deck, or created it via [create()](#tablecreate).
 
-###card.group
+```python
+owner = card.owner
+notify("{} is the owner of {}.".format(owner, card))
+>>> "Bill is the owner of Ace of Spades."
+```
 
-Read-only; the group this card is currently in. 
+<a name="cardcontroller" />
+## card.controller
 
-Note: use moveTo() or moveToTable to change group.
+Returns the [Player object](#playerClass) of the player who currently controls that card.  The controller is the player who can manipulate the card.
 
-###card.isFaceUp
+```python
+controller = card.controller
+notify("{} is the controller of {}.".format(owner, card))
+>>> Sam is the controller of Ace of Spades.
+```
 
-True if the card is face up, False otherwise.
-card.isFaceUp = not card.isFaceUp # Toggle the card face up / down
+<a name="cardgroup" />
+## card.group
 
-###card.alternate
+Returns the specific group (as either a [Pile object](#pileClass), [Hand object](#handClass), or [Table object](#tableClass)) that the card is currently residing in.  Note that this will never actually return a [Group Object](#groupClass).
+
+Note: since this is read-only, you cannot change a card's location with `card.group`.  Instead, use methods like [moveTo()](#cardmoveto) or [moveToTable()](#cardmovetotable).
+
+```python
+group = card.group
+if group == table:
+    notify("{} is currently in {}.".format(card, group))
+>>> Three of Hearts is currently in table.
+```
+
+<a name="cardisfaceup" />
+## card.isFaceUp
+
+Returns a boolean value representing the visibility of the card.  Face-up cards are visible to all players, and will show the card's image.  Face-down cards are non-visible for all players, showing the card's default back image.
+
+```python
+if card.isFaceUp:
+    notify("{} is currently face-up.".format(card))
+>>> Jack of Hearts is currently face-up.
+```
+
+If the card is face-down, then Python cannot identify the card's name or properties.  The card name will not be hoverable.
+
+```python
+if not card.isFaceUp:
+    notify("{} is currently face-down.".format(card))
+>>> Card is currently face-down.
+```
+
+It can also be used to set the visibility status of the card.  Setting a card face-down will force Python to "Forget" the card's name and properties.
+
+NOTE: If a card is being flipped face-down, make sure you place the notify text FIRST, otherwise you'll lose the name of the card.
+
+```python
+notify("{} flips {} face-down.".format(me, card))
+>>> Jen flips King of Clubs face-down.
+card.isFaceUp = False
+notify("{} flips {} face-down.".format(me, card))
+>>> Jen flips Card face-down.
+```
+
+<a name="cardalternate" />
+## card.alternate
 *New in Octgn 3.1*
 
-If the card is in one of its Alternate forms, this will return the 'type' string of the alternate.
+Returns the **STRING**  Alternate Form that the card is currently in, as defined by the alternate's Type in the set xml.  If the card is in its standard Form, it will return a blank string instead.
 
-If the card is in its Original (default) form, this will return '' instead.
+```python
+alternate = card.alternate
+print alternate
+>>> ''
+```
 
-###card.alternates()
+<a name="cardalternates" />
+## card.alternates()
 *New in Octgn 3.1*
 
-Returns a list of all Alternate forms of a card, identified by their 'type' strings.
+Returns a **List** of all Alternate Forms of a card, as defined by the alternate's Type in the set xml.  If the card has no alternate forms, the list will be empty.
 
-###card.switchTo()
+```python
+alternateList = card.alternates()
+print alternateList
+>>> ['altA', 'altB']
+```
+
+<a name="cardswitchto" />
+### card.switchTo(type = None)
 *New in Octgn 3.1*
 
-Swaps the card to its alternate form 'type', if one exists.
-If type is empty, it will revert to its original form.
 
-###card.peek()
+| Argument | Type    |Description |
+|----------|---------|------------|
+| type | string | **optional** The Alternate Form to switch to. |
+
+This will swap the card to the specified Alternate Form 'type', if one exists.
+
+if no *type* is specified, the card will revert to its standard form.
+
+```python
+card.switchTo('altA')
+```
+
+<a name="cardpeek" />
+## card.peek()
 *New in Octgn 3*
 
-Reveals the identity of the card to the local player. This is identical to manually right-clicking and selecting "Peek at Card"
+Reveals the identity of the card to the local player while keeping it face-down. This is identical to manually right-clicking and selecting "Peek at Card".  An eye icon will appear on the card, and hovering over it will show who is peeking at it.
 
-###card.setController()
+Peeking at a card will allow Python to access the card's name and properties as though it were face-up.
+
+Peeking at face-up cards does not have any effect.
+
+```python
+if not card.isFaceUp:
+    card.peek()
+    notify("{} is peeking at {}.".format(me, card))
+>>> Diane is peeking at Queen of Spades.
+```
+
+<a name="cardsetcontroller" />
+## card.setController(player)
 *New in Octgn 3*
 
-This function combines these built-in right-click actions: "pass control to --> player", and "take control" depending on who the current controller of the card is.  Will do nothing if the specified player already controls the card.
+| Argument | Type    |Description |
+|----------|---------|------------|
+| player | Player object | the player to pass control to. |
 
-examples:
-- card.setController(me)   #will take control of the card
-- card.setController(players[1])   #will pass control to your opponent (in two-player games)
+This function mimics the functionality of the "pass control to --> player name" menu option when you right-click a card.  The [player object](#playerClass) will become the controller of the card.
 
-###card.orientation
-
-One of the four constants Rot0, Rot90, Rot180 and Rot270. Note that those constants combine: Rot270 = Rot180 | Rot90.
-```
-card.orientation = Rot90 # Set orientation
-card.orientation ^= Rot90 # Toggle
-card.orientation |= Rot180 # Flip card
-card.orientation &= ~Rot180 # Unflip card
-```
-
-###card.highlight
-
-Read or write a color in format "#rrggbb" (hex) which is used to highlight the card, or None.
-It is advised to declare constants to ease using this property.
+While it is possible to take control of other player's cards, this will soon be removed from the code base.
 
 ```python
-      AttackColor = "#ff0000" # Red
-      card.highlight = AttackColor
-      position
+card.setController(players[1])   #will pass control to your opponent (in two-player games)
+notify("{} passes control of {} to {}.".format(me, card, players[1]))
+>>> Joseph passes control of Six of Hearts to Jane.
 ```
 
-###card.position
+<a name="cardorientation" />
+## card.orientation
 
-Read-only; couple (x, y) indicating the card's position on table. Use moveToTable(x,y) to move the card.
+Returns the current orientation, or rotation, value of the card as an **INTEGER** value between 0 and 3.  OCTGN has four pre-defined *constants* that represent each of these values, which are interchangable:
 
-###card.sendToBack()
-
-Only works on table. Sends the card behind all other cards on the table.
-
-###card.sendToFront()
-
-Only works on table. Sends the card on top of all other cards on the table.
-
-###card.getIndex
-
-Gets the index of the card in the pile or group. index is an integer value >=0.
-
-NOTE: This can change after getting the index if a card is moved, added or removed from the table in any fashion.
-
-###card.setIndex(index)
-
-Only works on table. Moves the card to index index. Index is the z coordinate of the card, or how far from the top the card is located. 0 is the bottom of all cards. 
-
-###card.markers
-
-Read-only; a dictionary containing all markers set on the card, and the quantity associated with them.
-Keys are a couple ("name", "guid") used to identify the specific marker; Values are the quantity of markers (can be set).
-To create a new key (adding a new marker to the card) you can either use askMarker() or create a constant.
+0 = Rot0
+1 = Rot90
+2 = Rot180
+3 = Rot270
 
 ```python
-      DamageMarker = ("Damage", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
-      card.markers[DamageMarker] += 1
+rotation = card.orientation
+return rotation
+>>> 2
 ```
 
-The GUIDs for OCTGN's internal markers are "00000000-0000-0000-0000-00000000000#" where # is:
-
-      1 - white
-      2 - blue
-      3 - black
-      4 - red
-      5 - green
-      6 - orange
-      7 - brown
-      8 - yellow
-
-###card.moveTo()
-
-Move the card to group or change index inside group.
-If index is None the card is moved to the top of piles, and to the end of hands.
-
-###card.moveToBottom()
-
-Move the card to the bottom of pile.
-
-###card.arrow()
-
-draws an arrow from `card`, pointing to `targetCard`.  `active` defaults to `True`
-
-Will remove an arrow pointing from `card` to `targetCard` if `active` is set to `False`.  Note that this won't remove arrows pointing to OTHER cards.
-
-###card.moveToTable()
-
-Move the card to the table at position (x, y).
-faceDown can be used to move a card to the table face down.
+It can also be used to SET the orientation of a card.
 
 ```python
-       #moves the card facedown to the table at (300,-150).
-       card.moveToTable(300,-150,True)
+card.orientation = Rot180
+notify("{} rotated {} upside-down.".format(me, card))
+>>> Jacques rotated Ace of Spades upside-down.
 ```
 
-###card.select()
+Note that those constants can be used in mathematical expressions as well: 
 
-Adds the card to current selection.
+```python
+rotation = card.orientation
+card.orientation = rotation + Rot90
+notify("{} rotated {} by 90 degrees.".format(me, card))
+>>> Jacques rotated Ace of Spades by 90 degrees.
+```
 
-###card.target()
+<a name="cardhighlight" />
+## card.highlight
 
-Targets the card. If active is False remove all targets from the card.
+Returns the color of the highlight that is currently drawn around the card.  The returning value is a **STRING** in HEX (#rrggbb) color format, or None if no highlight is currently on the card.
 
-###card.targetedBy
+```python
+color = card.highlight
+return color
+>>> '#33AAFF'
+```
 
-This read-only property contains the player targeting this card, or None if the card is not targeted.
+It can also Set a highlight color for the card, replacing any previous color that may already be drawn.  To simplify this, it is recommended to declare constants in your script file to refer to specific colors.
 
-      if card.targetedBy == me:
-        card.markers[ChargeMarker] += 1
+```python
+AttackColor = "#ff0000" # Red
 
-###card.width()
+card.highlight = AttackColor
+```
 
-Static method; returns the card width as defined by the game.
+<a name="cardposition" />
+## card.position
 
-###card.height()
+Returns a **TUPLE** representing the x and y coordinates (as **INTEGERS**) of the card's position on the table.
 
-Static method; returns the card height as defined by the game.
+```python
+position = card.position
+print position
+>>> (3, 100)
+```
+
+```python
+x, y = card.position
+print x
+>>> 3
+print y
+>>> 100
+```
+
+NOTE: This will NOT move the card around on the table, use [card.moveToTable()](#cardmovetotable) instead.
+
+<a name="cardgetindex" />
+## card.getIndex
+
+Returns an **INTEGER** of the card's index in the group it is located in.  Index's are always integer values of 0 or larger.
+
+In a pile, an index of 0 is the top of the deck.
+
+In a hand, an index of 0 is the left-most card.
+
+On the table, an index of 0 is the card furthest to the back (behind all other cards).
+
+```python
+index = card.getIndex
+print index
+>> 3
+```
+
+<a name="cardsetindex" />
+## card.setIndex(index)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| index | Integer | The index value to move the card to on the table. (Must be 0 or greater) |
+
+Moves the card to the specified *index* value on the table.  In OCTGN, a card's index determines the order in which cards are 'stacked' on other cards.  A card with an index of 0 is on the 'bottom', behind all other cards.
+
+```python
+card.setIndex(5)
+```
+
+NOTE: This function only works for cards on the table.  For cards in hands or piles, use [card.moveTo()](#cardmoveto) instead.
+
+<a name="cardsendtoback" />
+## card.sendToBack()
+
+Forces the card's index to 0, placing it behind all other cards.
+
+NOTE: This function only works for cards on the table.  For cards in hands or piles, use [card.moveToBottom()](#cardmovetobottom) instead.
+
+<a name="cardsendtofront" />
+## card.sendToFront()
+
+Forces the card's index large enough to be placed above all other cards. 
+
+NOTE: This function only works for cards on the table.  For cards in hands or piles, use [card.moveTo()](#cardmoveto) instead.
+
+<a name="cardmarkers" />
+## card.markers
+
+Returns the Marker Object for the card.  This Object is simply a dictionary of markers set on the card.  Keys in the dictionary are (name, GUID) tuples, where **STRING** *name* is the name assigned to that marker, and **STRING** *GUID* is the GUID of that marker.  Values in the dictionary are **INTEGER** *quantity* representing the number of that specific marker.
+
+The GUID in the Key is used to retrieve a database image for that marker as defined in a [Set Definition XML](Set-Definition), if one exists.  If no match is found for that GUID, a pre-set marker image will be randomly assigned to that marker (see below).
+
+```python
+quantity = card.markers[("Damage Marker", "fabd2965-929e-4ee9-b69c-e278e3cd4098")]
+print quantity
+>>> 3
+```
+
+If two keys contains the same GUID but a different name (or vice versa), OCTGN will treat these as different marker objects.  As such, it is HIGHLY recommended to define constants for all of your markers in your python scripts.  This makes it easier to reference the marker you wish to use, and prevents unnecessary duplicates of dictionary keys.
+
+```python
+damageMarker = ("Damage Marker", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
+quantity = card.markers[damageMarker]
+print quantity
+>>> 3
+```
+
+**MODIFYING THE MARKER DICTIONARY**
+
+You can add or remove markers from a card by modifying the Marker Object.  This can be done by performing mathematical operations on the dictionary's values.
+
+```python
+damageMarker = ("Damage Marker", "fabd2965-929e-4ee9-b69c-e278e3cd4098")
+# Adding one marker
+card.markers[damageMarker] += 1
+# Removing one marker
+card.markers[damageMarker] -= 1
+# Setting the marker to a value
+card.markers[damageMarker] = 4
+print card.markers[damageMarker]
+>>> 4
+```
+
+OCTGN includes its own internal set of marker images, which it will randomly assign to the Marker Object, in the event that the GUID is not found in the database.  You may also directly call these markers via the following GUIDs:
+
+      "00000000-0000-0000-0000-000000000001" - white
+      "00000000-0000-0000-0000-000000000002" - blue
+      "00000000-0000-0000-0000-000000000003" - black
+      "00000000-0000-0000-0000-000000000004" - red
+      "00000000-0000-0000-0000-000000000005" - green
+      "00000000-0000-0000-0000-000000000006" - orange
+      "00000000-0000-0000-0000-000000000007" - brown
+      "00000000-0000-0000-0000-000000000008" - yellow
+
+<a name="cardmoveto" />
+## card.moveTo(group, index = None)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| group | Group Object | The group where the card is moved to. |
+| index | Integer | **OPTIONAL** A position within the group that the card is moved to. |
+
+NOTE: Only Piles and Hand objects can be the targets of the group argument.  For the Table Object, use [moveToTable()](#cardmovetotable) instead.
+
+Moves the card to the specified group.  If an index is included, then the card will be placed at that index, starting at the top of piles or from the left side of the hand.
+ 
+The default *index* is the top of piles, and to the right in hands.
+
+```python
+# will move the card 1 below the top card of a deck
+card.moveTo(me.Deck, 1)
+```
+
+```python
+# will move the card to your hand
+card.moveTo(me.hand)
+```
+
+<a name="cardmovetobottom" />
+## card.moveToBottom(pile)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| pile | Pile Object | The pile where the card is moved to. |
+
+Moves the card to the bottom of the specified pile.  Only [Pile Objects](#pileclass) can be used for this function, which does NOT include the Hand Object or the Table Object.
+
+```python
+card.moveToBottom(me.Deck)
+```
+
+<a name="cardmovetotable" />
+## card.moveToTable(x, y, forceFaceDown = False)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| x | Integer | The x-position to move the card to. |
+| y | Integer | The y-position to move the card to. |
+| forceFaceDown | Boolean | **OPTIONAL** Forces the card to move to the table face-down. |
+
+Moves the card to the table at the given (x, y) co-ordinates.  If the forceFaceDown argument is given as False, the card will be securely moved face-down, preventing players from knowing its identity.
+
+```python
+card.moveToTable(300, -150, True)
+```
+
+<a name="cardselect" />
+## card.select()
+
+Adds the card to current selection, or creates a selection if one is not already available.  Control+Click on a card will also add the card to a selection.
+
+<a name="cardtarget" />
+## card.target(active = True)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| active | Boolean | **OPTIONAL** Whether or not to draw a targeting reticle over the card (defaults to True) |
+
+Creates a targeting reticule icon on the card. If *active* is False, it will remove all targets from the card instead.
+
+<a name="cardtargetedby" />
+## card.targetedBy
+
+Read-only, returns the [Player object](#playerClass) of the player who is targeting this card, or None if the card is not targeted.
+
+```python
+if card.targetedBy == me:
+   card.markers[ChargeMarker] += 1
+```
+
+<a name="cardarrow" />
+## card.arrow(target, active = True)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| target | Card object | The card that the arrow will point to. |
+| active | Boolean | **OPTIONAL** Whether or not to draw an arrow or remove an existing one (defaults to True) |
+
+If `active` is set to *True*, this will draw an arrow from the card, pointing to the `target` Card object.
+
+If `active` is set to *False*, it will remove all targeting arrows originating from the card (currently, the `target` card is irrelevant in this case).  It will not remove arrows pointing to it.
+
+<a name="cardwidth" />
+## card.width()
+
+Returns the **INTEGER** width value of the card as defined in the [game definition](#definition.xml#wiki-card).
+
+<a name="cardheight" />
+## card.height()
+
+Returns the **INTEGER** height value of the card as defined in the [game definition](#definition.xml#wiki-card).
 
 
 
