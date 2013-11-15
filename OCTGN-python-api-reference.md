@@ -820,6 +820,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [isFaceUp](#cardisfaceup) | Returns or Sets the card's visibility status. |
 [alternate](#cardalternate) | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
 [alternates()](#cardalternates) | Returns a LIST of all Alternate forms of the card, identified by their 'type' string. |
+[alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. | 3.1.35 24/05/2013  
 [switchTo()](#cardswitchto) | Switches a card to the specified Alternate form |
 [highlight](#cardhighlight) | Returns or Sets the current highlight color as a string in #HEX color format. |
 [orientaion](#cardorientaion) | Returns or Sets the current rotation of a card in 90 degree intervals. |
@@ -947,7 +948,6 @@ notify("{} flips {} face-down.".format(me, card))
 
 <a name="cardalternate" />
 ## card.alternate
-*New in Octgn 3.1*
 
 Returns the **STRING**  Alternate Form that the card is currently in, as defined by the alternate's Type in the set xml.  If the card is in its standard Form, it will return a blank string instead.
 
@@ -959,7 +959,6 @@ print alternate
 
 <a name="cardalternates" />
 ## card.alternates()
-*New in Octgn 3.1*
 
 Returns a **List** of all Alternate Forms of a card, as defined by the alternate's Type in the set xml.  If the card has no alternate forms, the list will be empty.
 
@@ -969,10 +968,24 @@ print alternateList
 >>> ['altA', 'altB']
 ```
 
+<a name="cardalternateproperty" />
+## card.alternateProperty(alt, prop)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| alt | STRING | The Alternate Form to get the property from. |
+| prop | STRING | The Custom Property to identify the value of. |
+
+Returns the **STRING** or **INTEGER** value of a Custom Property belonging to a non-active Alternate Form of that card.
+
+```python
+altProperty = card.alternateProperty("A", "Suit")
+print altProperty
+>>> "Hearts"
+```
+
 <a name="cardswitchto" />
 ## card.switchTo(type = None)
-*New in Octgn 3.1*
-
 
 | Argument | Type    |Description |
 |----------|---------|------------|
