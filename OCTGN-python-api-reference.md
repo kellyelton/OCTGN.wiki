@@ -627,7 +627,7 @@ The `<groupaction>` game action defined by the game definition will pass the Tab
 [setBoardImage()](#tablesetboardimage) | Changes the Board Image of the table | 3.1.69 17/08/2013
 
 <a name="tablecreate" />
-### table.create(guid, x, y, quantity = 1, persist = False)
+## table.create(guid, x, y, quantity = 1, persist = False)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
@@ -661,7 +661,7 @@ notify("{} created {}.".format(me, card))
 ```
 
 <a name="tableoffset" />
-### table.offset(x, y)
+## table.offset(x, y)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
@@ -675,7 +675,7 @@ This method does a non-trivial work as it takes into account whether the table i
 {needs an example}
 
 <a name="tableistwosided" />
-### table.isTwoSided()
+## table.isTwoSided()
 
 Returns True if the table was set to two-sided mode, else False.
 
@@ -687,8 +687,8 @@ else:
 >>> "The table is NOT two-sided.")
 ```
 
-a name="tableisinverted" />
-### table.isInverted(y)
+<a name="tableisinverted" />
+## table.isInverted(y)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
@@ -699,7 +699,7 @@ Checks to see if the local player's Table is inverted at the specified y-coordin
 {practical example needed}
 
 <a name="tablesetboardimage" />
-### table.setBoardImage(path)
+## table.setBoardImage(path)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
@@ -733,7 +733,7 @@ The `<groupaction>` game action defined by the game definition will pass the Pil
 [shuffle()](#pileshuffle) | Securely shuffles the pile. |
 
 <a name="piletop" />
-### pile.top(count = None)
+## pile.top(count = None)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
@@ -756,7 +756,7 @@ for c cards:
 ```
 
 <a name="pilebottom" />
-### pile.bottom()
+## pile.bottom(count = None)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
@@ -765,7 +765,7 @@ for c cards:
 Functionally similar to [pile.top()](#piletop), except it starts from the bottom of the pile instead of the top.
 
 <a name="pileshuffle" />
-### pile.shuffle()
+## pile.shuffle()
 
 Securely shuffles the pile.
 
@@ -946,13 +946,13 @@ print alternateList
 ```
 
 <a name="cardswitchto" />
-### card.switchTo(type = None)
+## card.switchTo(type = None)
 *New in Octgn 3.1*
 
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| type | string | **optional** The Alternate Form to switch to. |
+| type | String | **(OPTIONAL)** The Alternate Form to switch to. |
 
 This will swap the card to the specified Alternate Form 'type', if one exists.
 
@@ -1171,7 +1171,7 @@ OCTGN includes its own internal set of marker images, which it will randomly ass
 | Argument | Type    |Description |
 |----------|---------|------------|
 | group | Group Object | The group where the card is moved to. |
-| index | Integer | **OPTIONAL** A position within the group that the card is moved to. |
+| index | Integer | **(OPTIONAL)** A position within the group that the card is moved to. |
 
 NOTE: Only Piles and Hand objects can be the targets of the group argument.  For the Table Object, use [moveToTable()](#cardmovetotable) instead.
 
@@ -1209,7 +1209,7 @@ card.moveToBottom(me.Deck)
 |----------|---------|------------|
 | x | Integer | The x-position to move the card to. |
 | y | Integer | The y-position to move the card to. |
-| forceFaceDown | Boolean | **OPTIONAL** Forces the card to move to the table face-down. |
+| forceFaceDown | Boolean | **(OPTIONAL)** Forces the card to move to the table face-down. |
 
 Moves the card to the table at the given (x, y) co-ordinates.  If the forceFaceDown argument is given as False, the card will be securely moved face-down, preventing players from knowing its identity.
 
@@ -1227,7 +1227,7 @@ Adds the card to current selection, or creates a selection if one is not already
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| active | Boolean | **OPTIONAL** Whether or not to draw a targeting reticle over the card (defaults to True) |
+| active | Boolean | **(OPTIONAL)** Whether or not to draw a targeting reticle over the card (defaults to True) |
 
 Creates a targeting reticule icon on the card. If *active* is False, it will remove all targets from the card instead.
 
@@ -1247,7 +1247,7 @@ if card.targetedBy == me:
 | Argument | Type    |Description |
 |----------|---------|------------|
 | target | Card object | The card that the arrow will point to. |
-| active | Boolean | **OPTIONAL** Whether or not to draw an arrow or remove an existing one (defaults to True) |
+| active | Boolean | **(OPTIONAL)** Whether or not to draw an arrow or remove an existing one (defaults to True) |
 
 If `active` is set to *True*, this will draw an arrow from the card, pointing to the `target` Card object.
 
