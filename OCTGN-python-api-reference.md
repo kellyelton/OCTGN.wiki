@@ -822,6 +822,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [sendToBack()](#cardsendtoback) | Sends the card behind all other cards on the TABLE ONLY |
 [sendToFront()](#cardsendtofront) | Sends the card in front of all other cards on the TABLE ONLY |
 [peek()](#cardpeek) | Reveals the identity of the card to the local player while keeping it face-down. |
+[delete()](#carddelete) | Eliminates the card from the game. | 3.1.91 10/9/2013
 
 <a name="cardmodel" />
 ## card.model
@@ -1269,7 +1270,12 @@ Returns the **INTEGER** width value of the card as defined in the [game definiti
 
 Returns the **INTEGER** height value of the card as defined in the [game definition](#definition.xml#wiki-card).
 
+<a name="carddelete" />
+## card.delete()
 
+Eliminates the card from the game.  This works the same way as creating cards through [table.create()](#tablecreate) with `persist = True`.  
+
+Note that this is irreversible, so cards that are deleted cannot be properly recovered.
 
 # EXTRA STUFF
 
