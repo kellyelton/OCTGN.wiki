@@ -14,7 +14,7 @@ This place is mainly community-driven, so please contribute everything you know!
 # General
 * [[How to write a bug report]]
 * Licensing: [[License]]
-* View [[ChangeLog]] of OCTGN's update history
+* View [ChangeLog](https://github.com/kellyelton/OCTGN/blob/master/CHANGELOG.md) of OCTGN's update history
 
 # OCTGN Modules Info
 
