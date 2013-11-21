@@ -17,7 +17,7 @@
  [mute()](#mute) | Mute's OCTGN's automatic chat log notifications |
  [notify()](#notify) | Sends a notification message to all players |
  [openUrl()](#openurl) | Opens the URL in your default browser |
- [players()](#players) | Returns a list of all players in the game | 3.1.110 22/11/2013
+ [getPlayers()](#getplayers) | Returns a list of all players in the game | 3.1.110 22/11/2013
  [playSound()](#playsound) | Plays a pre-defined sound file |
  [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 3.1.87 08/09/2013
  [rnd()](#rnd) | Generates a random number between two integers |
@@ -237,8 +237,8 @@ if quantity == 0: return
 table.create(card, x, y, quantity)
 ```
 
-<a name="players" />
-## players()
+<a name="getplayers" />
+## getPlayers()
 
 Returns a list of all Player Objects currently connected to the game.  Note that this list is UNSORTED, that is, the local player (You) is always first in this list.
 
