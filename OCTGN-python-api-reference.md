@@ -400,7 +400,7 @@ invokeSoundOff()
 
 **Note:** You have to pass the arguments list even if the remote function will have no argument. In this case simply pass an empty list object
 
-e.g. remoteCall(p,"functionName",[])
+e.g. ```remoteCall(p,"functionName",[])```
 
 <a name="update" />
 ## update()
