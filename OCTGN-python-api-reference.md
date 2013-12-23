@@ -199,7 +199,7 @@ print qty
 
 Displays a multiple-choice dialog box with a list of buttons that the user can choose from. Optional *customButton* confirmation-style buttons can also be defined which returns a special case.
 
-Returns INTEGER **0** if the window is closed, or an **INTEGER** value (starting with 1) corresponding to the chosen button's placement in the window.  If customButtons are defined, then clicking one of those will return a negative number, (starting with -1) ordered similarly to buttonList.
+Returns **0** if the window is closed, or an **INTEGER** value (starting with 1) corresponding to the chosen button's placement in the window.  If customButtons are defined, then clicking one of those will return a negative number, (starting with -1) ordered similarly to buttonList.
 
 (NOTE: that the returning integer will always be 1 greater than the index of that label in the original choice List)
 
@@ -240,7 +240,7 @@ table.create(card, x, y, quantity)
 <a name="getplayers" />
 ## getPlayers()
 
-Returns a list of all Player Objects currently connected to the game.  Note that this list is UNSORTED, that is, the local player (You) is always first in this list.
+Returns a list of all [Player object](#playerClass)s currently connected to the game.  Note that this list is UNSORTED, that is, the local player (You) is always first in this list.
 
 This method is different from the `players` constant because it is *dynamic*, and will change if a player leaves or joins the game.  `players` will always return the original list of players when the game started.
 
@@ -417,10 +417,13 @@ This function forces any networked based functionality executed by previous line
 All API functions in the Player Class require a Player object to be specified.
 
 The Player class provides case-insensitive dynamic properties as shortcuts to game-defined piles and counters, assuming their names contains some invalid symbol such as a dot or a space)
-``me.deck  --> me.piles['Deck']
-  me.score --> me.counters['Score']``
 
-``players`` is an unordered list of all player objects on the table.  ``players[0]`` is ALWAYS the local player, and is shortcutted by using ``me`` as the player object. For example, ``players[0].name == me.name == "your name"``
+```python
+    me.deck  --> me.piles['Deck']
+    me.score --> me.counters['Score']
+```
+
+``players`` is an unordered list of all Player objects on the table.  ``players[0]`` is ALWAYS the local player, and is shortcutted by using ``me`` as the player object. For example, ``players[0].name`` == ``me.name`` == ``"your name"``
 
 When scripts are to refer to the local player, ALWAYS use ``me``.
 
@@ -477,7 +480,7 @@ print hand[0].name
 {INCOMPLETE}
 
 Read-only; dictionnary containing this player's counters. Keys are names (case-insensitive); Values are Counter object, that have two properties: name and value (settable).
-If the counter name is a valid Python identifier, its value can be accessed directly from the Player object.
+If the counter name is a valid Python identifier, its value can be accessed directly from the [Player object](#playerClass).
 
 ```python
       me.Score = 10
@@ -489,7 +492,7 @@ If the counter name is a valid Python identifier, its value can be accessed dire
 
 {INCOMPLETE}
 
-Read-only; Returns dictionary containing this player's piles. In this dictionary, the keys are pile names (case-insensitive); the values is the Pile object for that pile name.
+Read-only; Returns dictionary containing this player's piles. In this dictionary, the keys are pile names (case-insensitive); the values are the [Pile object](#pileClass) for that pile name.
 
 NOTE: shared.piles will return a dictionary of all shared piles. 
 
@@ -638,9 +641,9 @@ Returns the player who is currently controlling (note: not owning) that group.
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| player | Player Object | The player to pass control to. |
+| player | [Player object](#playerClass) | The player to pass control to. |
 
-Sets the active controller of the group to the specified Player Object.
+Sets the active controller of the group to the specified [Player object](#playerClass).
 
 ----------
 
@@ -704,7 +707,7 @@ notify("{} created {}.".format(me, card))
 | x | integer | The x-value of the card |
 | y | integer | the y-coordinate of the card |
 
-Returns a tuple (x,y) of integer coordinates, slightly offset with respect to the input x and y parameters.
+Returns a tuple (x,y) of **INTEGER** coordinates, slightly offset with respect to the input x and y parameters.
 
 This method does a non-trivial work as it takes into account whether the table is two-sided, if y is in the inverted zone and the size of the cards.
 
@@ -764,8 +767,8 @@ The `<groupaction>` game action defined by the game definition will pass the Pil
 
  FUNCTION | DESCRIPTION | VERSION ADDED
 ----------|-------------|---------------
-[top()](#piletop) | Returns top card OBJECT in the pile if count = None, else a list of top 'count' cards.  |
-[bottom()](#pilebottom)  | Returns bottom card OBJECT in the pile if count = None, else a list of bottom 'count' cards. |
+[top()](#piletop) | Returns top [Card object](#cardClass) in the pile if count = None, else a list of top 'count' cards.  |
+[bottom()](#pilebottom)  | Returns bottom [Card object](#cardClass) in the pile if count = None, else a list of bottom 'count' cards. |
 [shuffle()](#pileshuffle) | Securely shuffles the pile. |
 
 <a name="piletop" />
@@ -858,7 +861,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 <a name="cardmodel" />
 ## card.model
 
-Returns the **STRING** GUID of the Card object.
+Returns the **STRING** GUID of the [Card object](#cardClass).
 
 ```python
 guid = card.model
@@ -869,7 +872,7 @@ print guid
 <a name="cardname" />
 ## card.name
 
-Returns the **STRING** name of the card.  This is useful when trying to store the card's name into other variable types, as the Card object only converts to the card's name in [notify()](#notify) and [whisper()](#whisper) methods.
+Returns the **STRING** name of the card.  This is useful when trying to store the card's name into other variable types, as the [Card object](#cardClass) only converts to the card's name in [notify()](#notify) and [whisper()](#whisper) methods.
 
 ```python
 name = card.name
@@ -1035,9 +1038,9 @@ if not card.isFaceUp:
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| player | Player object | the player to pass control to. |
+| player | [Player object](#playerClass) | the player to pass control to. |
 
-This function mimics the functionality of the "pass control to --> player name" menu option when you right-click a card.  The [player object](#playerClass) will become the controller of the card.
+This function mimics the functionality of the "pass control to --> player name" menu option when you right-click a card.  The [Player object](#playerClass) will become the controller of the card.
 
 While it is possible to take control of other player's cards, this will soon be removed from the code base.
 
@@ -1102,7 +1105,7 @@ card.highlight = AttackColor
 <a name="cardposition" />
 ## card.position
 
-Returns a **TUPLE** representing the x and y coordinates (as **INTEGERS**) of the card's position on the table.
+Returns a **TUPLE** representing the x and y coordinates (as **INTEGER**s) of the card's position on the table.
 
 ```python
 position = card.position
@@ -1123,7 +1126,7 @@ NOTE: This will NOT move the card around on the table, use [card.moveToTable()](
 <a name="cardgetindex" />
 ## card.getIndex
 
-Returns an **INTEGER** of the card's index in the group it is located in.  Index's are always integer values of 0 or larger.
+Returns an **INTEGER** of the card's index in the group it is located in.  Index's are always **INTEGER** values of 0 or larger.
 
 In a pile, an index of 0 is the top of the deck.
 
@@ -1220,10 +1223,10 @@ OCTGN includes its own internal set of marker images, which it will randomly ass
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| group | Group Object | The group where the card is moved to. |
+| group | [Group Object](#groupClass) | The group where the card is moved to. |
 | index | Integer | **(OPTIONAL)** A position within the group that the card is moved to. |
 
-NOTE: Only Piles and Hand objects can be the targets of the group argument.  For the Table Object, use [moveToTable()](#cardmovetotable) instead.
+NOTE: Only [Pile object](#pileClass)s and [Hand object](#handClass)s can be the targets of the group argument.  For the [Table object](#tableClass), use [moveToTable()](#cardmovetotable) instead.
 
 Moves the card to the specified group.  If an index is included, then the card will be placed at that index, starting at the top of piles or from the left side of the hand.
  
@@ -1244,9 +1247,9 @@ card.moveTo(me.hand)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| pile | Pile Object | The pile where the card is moved to. |
+| pile | [Pile object](#pileClass) | The pile where the card is moved to. |
 
-Moves the card to the bottom of the specified pile.  Only [Pile Objects](#pileclass) can be used for this function, which does NOT include the Hand Object or the Table Object.
+Moves the card to the bottom of the specified pile.  Only [Pile Object](#pileclass)s can be used for this function, which does NOT include the [Hand object](#handClass) or the [Table object](#tableClass).
 
 ```python
 card.moveToBottom(me.Deck)
@@ -1296,10 +1299,10 @@ if card.targetedBy == me:
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| target | Card object | The card that the arrow will point to. |
+| target | [Card object](#cardClass) | The card that the arrow will point to. |
 | active | Boolean | **(OPTIONAL)** Whether or not to draw an arrow or remove an existing one (defaults to True) |
 
-If `active` is set to *True*, this will draw an arrow from the card, pointing to the `target` Card object.
+If `active` is set to *True*, this will draw an arrow from the card, pointing to the `target` [Card object](#cardClass).
 
 If `active` is set to *False*, it will remove all targeting arrows originating from the card (currently, the `target` card is irrelevant in this case).  It will not remove arrows pointing to it.
 
