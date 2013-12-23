@@ -45,7 +45,7 @@ This function is useful if you want to use your own chat log notifications for f
 
 Sends a customized message to the chat log of all players.  You can use Python's `str.format()` method to include variables in the string.
 
-If you pass a **Player** object as a variable, OCTGN will replace it with the player's nickname.  If you pass a **Card** object, OCTGN will replace it with the card's name, and you can 'Hover' over the name to display the card's image.
+If you pass a [Player object](#playerClass) as a variable, OCTGN will replace it with the player's nickname.  If you pass a [Card object](#cardClass), OCTGN will replace it with the card's name, and you can 'Hover' over the name to display the card's image.
 
 ```python
 notify("{} plays {} from his hand.".format(me, card))
@@ -60,7 +60,7 @@ notify("{} plays {} from his hand.".format(me, card))
 
 Sends a customized message to the chat log of the local player only.  You can use Python's `str.format()` method to include variables in the string.
 
-If you pass a **Player** object as a variable, OCTGN will replace it with the player's nickname.  If you pass a **Card** object, OCTGN will replace it with the card's name, and you can 'Hover' over the name to display the card's image.
+If you pass a [Player object](#playerClass) as a variable, OCTGN will replace it with the player's nickname.  If you pass a [Card object](#cardClass), OCTGN will replace it with the card's name, and you can 'Hover' over the name to display the card's image.
 
 ```python
 whisper("You can't play {}, {}.".format(card, me))
@@ -159,7 +159,7 @@ print choice
 | message | string | a customized message to display in the dialog box. |
 | defaultValue | integer | the default number to display in the input box. |
 
-Displays a dialog box with themessage, and an input box to enter in a **POSITIVE INTEGER** value.
+Displays a dialog box with the message, and an input box to enter in a **POSITIVE INTEGER** value.
 
 Returns the inputted **INTEGER**, or **None** if the user closes the window instead.
 
