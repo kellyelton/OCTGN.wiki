@@ -67,17 +67,12 @@ WINEPREFIX=~/.wine-octgn wine explorer /desktop=octgn,1440x900 ~/OCTGN/OCTGN/OCT
 ```
 Or make it permanent by setting it in winecfg.<br>
 * Unusable/blank interfaces on first-run can also be mitigated by using virtual desktop so you can disable acceleration once you're in.
-Worst case scenario: Create (not edit; existing file has different changes) a bare config file with acceleration disabled. <br>
-~/OCTGN/Config/settings.xml
-```xml
-<Dictionary name="Root" type="System.Collections.Hashtable, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-  <Items>
-    <Item>
-      <Simple type="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" value="UseHardwareRendering" />
-      <Simple type="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" value="False" />
-    </Item>
-  </Items>
-</Dictionary>
+Worst case scenario: Edit an existing, or create a bare config file with acceleration disabled. <br>
+~/OCTGN/Config/settings.json
+```json
+{
+  "UseHardwareRendering": false
+}
 ```
 * Having mono installed in the same prefix will break things. If you did install it, uninstall with
 ```bash
