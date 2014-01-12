@@ -52,6 +52,9 @@ notify("{} plays {} from his hand.".format(me, card))
 >>> "Joe plays Ace of Spades from his hand."
 ```
 <a name="whisper" />
+
+**Important:** It's been discovered that one some user's PC, OCTGN will crash if you start a notify with a linebreak '\n'. If you want to start your message with a linebreak, add a whitespace in front.
+
 ## whisper(message)
 
 | Argument | Type    |Description |
