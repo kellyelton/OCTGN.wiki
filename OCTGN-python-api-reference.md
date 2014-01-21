@@ -599,6 +599,8 @@ The``<groupaction>` game action defined by the game definition will pass the Gro
 [random()](#grouprandom) | Returns a random card inside the group. |
 [controller](#groupcontroller) | Returns the active controller of the group. | 3.1.92 12/09/2013
 [setController()](#groupsetcontroller) | Sets the active controller of the group. | 3.1.92 12/09/2013
+[visibility](#groupvisibility) | Return the visibility of the group | 3.1.127 01/22/2014
+[setVisibility](#groupsetvisibility) | Sets the visibiliy of the group | 3.1.127 01/22/2014
 
 <a name="groupname" />
 ## group.name
@@ -647,6 +649,20 @@ Returns the player who is currently controlling (note: not owning) that group.
 | player | [Player object](#playerClass) | The player to pass control to. |
 
 Sets the active controller of the group to the specified [Player object](#playerClass).
+
+<a name="groupvisibility" />
+## group.visibility
+
+Returns the visibility of the pile (none, all, custom, me, or undefined)
+
+<a name="groupsetvisibility" />
+## group.setVisibility(visibility)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| visibility | string | The value to set the visibility to. |
+
+Sets the visibility of the group to the specified value.  Valid arguments are 'all', 'none', 'me', or 'undefined'.
 
 ----------
 
