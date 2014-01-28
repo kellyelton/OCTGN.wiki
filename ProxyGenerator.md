@@ -5,33 +5,33 @@ Missing some small explanations but should be complete.
 The proxy generator.
 
 ##Table of contents
-1. [Overview](ProxyGenerator#overview)  
-2. [Block Elements](ProxyGenerator#block-elements)   
-2.1. [Location element](ProxyGenerator#location-element)  
-2.2. [Text element](ProxyGenerator#text-element)  
-2.3. [Border element](ProxyGenerator#border-element)  
-2.4. [Wordwrap element](ProxyGenerator#wordwrap-element)  
-3. [Templates](ProxyGenerator#templates)  
-3.1 [Template element](ProxyGenerator#template-element)  
-3.2 [Template matching](ProxyGenerator#template-matching)  
-3.2.1 [Matches element](ProxyGenerator#matches-element)    
-3.2.2 [Match element](ProxyGenerator#match-element)  
-3.3 [Overlayblocks element](ProxyGenerator#overlayblocks-element)  
-3.4 [Textblocks element](ProxyGenerator#textblocks-element)  
-3.5 [Link element](ProxyGenerator#link-element)  
-3.5.1 [Property element](ProxyGenerator#property-element)  
-3.5.2 [Linebreak characters](ProxyGenerator#linebreak-characters)  
-3.6 [Conditional element](ProxyGenerator#conditional-element)  
-3.6.1 [If structure](ProxyGenerator#if-structure)   
-3.6.1.1 [If element](ProxyGenerator#if-element)  
-3.6.1.2 [ElseIf element](ProxyGenerator#elseif-element)  
-3.6.1.3 [Else element](ProxyGenerator#else-element)  
-3.6.2 [Switch structure](ProxyGenerator#switch-structure)  
-3.6.2.1 [Switch element](ProxyGenerator#switch-element)  
-3.6.2.2 [Case element](ProxyGenerator#case-element)  
-3.6.2.3 [Default element](ProxyGenerator#default-element)  
-3.6.3 [Value constants](ProxyGenerator#value-constants)  
-4. [Example XML](ProxyGenerator#example-xml)  
+1. [Overview](ProxyGenerator#wiki-overview)  
+2. [Block Elements](ProxyGenerator#wiki-block-elements)   
+2.1. [Location element](ProxyGenerator#wiki-location-element)  
+2.2. [Text element](ProxyGenerator#wiki-text-element)  
+2.3. [Border element](ProxyGenerator#wiki-border-element)  
+2.4. [Wordwrap element](ProxyGenerator#wiki-wordwrap-element)  
+3. [Templates](ProxyGenerator#wiki-templates)  
+3.1 [Template element](ProxyGenerator#wiki-template-element)  
+3.2 [Template matching](ProxyGenerator#wiki-template-matching)  
+3.2.1 [Matches element](ProxyGenerator#wiki-matches-element)    
+3.2.2 [Match element](ProxyGenerator#wiki-match-element)  
+3.3 [Overlayblocks element](ProxyGenerator#wiki-overlayblocks-element)  
+3.4 [Textblocks element](ProxyGenerator#wiki-textblocks-element)  
+3.5 [Link element](ProxyGenerator#wiki-link-element)  
+3.5.1 [Property element](ProxyGenerator#wiki-property-element)  
+3.5.2 [Linebreak characters](ProxyGenerator#wiki-linebreak-characters)  
+3.6 [Conditional element](ProxyGenerator#wiki-conditional-element)  
+3.6.1 [If structure](ProxyGenerator#wiki-if-structure)   
+3.6.1.1 [If element](ProxyGenerator#wiki-if-element)  
+3.6.1.2 [ElseIf element](ProxyGenerator#wiki-elseif-element)  
+3.6.1.3 [Else element](ProxyGenerator#wiki-else-element)  
+3.6.2 [Switch structure](ProxyGenerator#wiki-switch-structure)  
+3.6.2.1 [Switch element](ProxyGenerator#wiki-switch-element)  
+3.6.2.2 [Case element](ProxyGenerator#wiki-case-element)  
+3.6.2.3 [Default element](ProxyGenerator#wiki-default-element)  
+3.6.3 [Value constants](ProxyGenerator#wiki-value-constants)  
+4. [Example XML](ProxyGenerator#wiki-example-xml)  
 
 ##Overview
 
@@ -85,10 +85,10 @@ Text block:
 block elements can have various sub elements defining where they should be placed and for text blocks you can also define the text color, a rectangle to be used with word wrap and a border to be drawn around the text in a different color to improve readability.  
 
 The elements are:  
-1. **[location](ProxyGenerator#location-element)** Mandatory element. Where the block should be placed.  
-2. **[text](ProxyGenerator#text-element)** Optional element. What color the text should be and what font size.  
-3. **[border](ProxyGenerator#border-element)** Optional element. Draw a border around the text with a specified color and thickness.   
-4. **[wordwrap](ProxyGenerator#wordwrap-element)** Optional element. Define a rectangle of a specified height and width to apply word wrapping in.  
+1. **[location](ProxyGenerator#wiki-location-element)** Mandatory element. Where the block should be placed.  
+2. **[text](ProxyGenerator#wiki-text-element)** Optional element. What color the text should be and what font size.  
+3. **[border](ProxyGenerator#wiki-border-element)** Optional element. Draw a border around the text with a specified color and thickness.   
+4. **[wordwrap](ProxyGenerator#wiki-wordwrap-element)** Optional element. Define a rectangle of a specified height and width to apply word wrapping in.  
 
 Now to describe the elements used in blocks in detail.  
 
@@ -150,11 +150,11 @@ Attributes:
 ```
 
 ###Template matching  
-Templates are matched on predefined values of certain properties which are declared in [match](ProxyGenerator#match-element) elements. These [match](ProxyGenerator#match-element) elements should always be nested in a single [matches](ProxyGenerator#matches-element) element.  
-There is no limit on the amount of [match](ProxyGenerator#match-element) elements you can use for matching a card to a template.    
+Templates are matched on predefined values of certain properties which are declared in [match](ProxyGenerator#wiki-match-element) elements. These [match](ProxyGenerator#wiki-match-element) elements should always be nested in a single [matches](ProxyGenerator#wiki-matches-element) element.  
+There is no limit on the amount of [match](ProxyGenerator#wiki-match-element) elements you can use for matching a card to a template.    
 
 ####Matches element
-The _matches_ element has no attributes and can only contain [match](ProxyGenerator#match-element) elements.  
+The _matches_ element has no attributes and can only contain [match](ProxyGenerator#wiki-match-element) elements.  
 ```xml
 <matches>
   <match name="propertyName" value="propertyValue" />
@@ -170,8 +170,8 @@ Attributes:
 ```
 
 ###Overlayblocks element  
-Overlayblocks contains the various [Link element](ProxyGenerator#link-element) and/or [Conditional element](ProxyGenerator#conditional-element) to include images to be overlayed on the based template image.  
-The [Link element](ProxyGenerator#link-element)s that are included should only link to [Block Elements](ProxyGenerator#block-elements) that are linking to images.  
+Overlayblocks contains the various [Link element](ProxyGenerator#wiki-link-element) and/or [Conditional element](ProxyGenerator#wiki-conditional-element) to include images to be overlayed on the based template image.  
+The [Link element](ProxyGenerator#wiki-link-element)s that are included should only link to [Block Elements](ProxyGenerator#wiki-block-elements) that are linking to images.  
 There is no limit on the amount of elements that can be placed here.  
 ```xml
 <overlayblocks>
@@ -180,8 +180,8 @@ There is no limit on the amount of elements that can be placed here.
 ```
 
 ###Textblocks element
-Textblocks contains the various [Link element](ProxyGenerator#link-element) and/or [Conditional element](ProxyGenerator#conditional-element) to include text blocks to be placed on the card.  
-The [Link element](ProxyGenerator#link-element)s that are included should only link to [Block Elements](ProxyGenerator#block-elements) that are used for placing and formatting text.  
+Textblocks contains the various [Link element](ProxyGenerator#wiki-link-element) and/or [Conditional element](ProxyGenerator#wiki-conditional-element) to include text blocks to be placed on the card.  
+The [Link element](ProxyGenerator#wiki-link-element)s that are included should only link to [Block Elements](ProxyGenerator#wiki-block-elements) that are used for placing and formatting text.  
 There is no limit on the amount of elements that can be placed here.  
 ```xml
 <textblocks>
@@ -199,7 +199,7 @@ Attributes:
 ```
 
 The text is printed on the image after the overlays are merged into the base image. It uses the same link element as overlays uses but with a sub element name _property_ for getting the right properties printed to the defined locations.
-You can put multiple [Property element](ProxyGenerator#property-element) under a single link element to have them separated with each other. The default separator is a single spacebar but if defined on the separator attribute of the [Link element](ProxyGenerator#link-element) element it will use that instead.  
+You can put multiple [Property element](ProxyGenerator#wiki-property-element) under a single link element to have them separated with each other. The default separator is a single spacebar but if defined on the separator attribute of the [Link element](ProxyGenerator#wiki-link-element) element it will use that instead.  
 
 ####Property element  
 Attributes:  
@@ -224,7 +224,7 @@ Linebreak characters for in the format attribute:
   
 ###Conditional element  
 A conditional element can be used to add link elements to overlays or textblocks based on certain conditions.  
-And comes in two flavors namely the [If structure](ProxyGenerator#if-structure) and the [Switch structure](ProxyGenerator#switch-structure).  
+And comes in two flavors namely the [If structure](ProxyGenerator#wiki-if-structure) and the [Switch structure](ProxyGenerator#wiki-switch-structure).  
 You can only have 1 of either defined in a conditional element but you can add as many conditional elements as you want.  
 
 Notes:  
@@ -266,7 +266,7 @@ Attributes:
 
 
 ####ElseIf element  
-The elseif element is the same as the [If element](ProxyGenerator#if-element) but can be repeated any number of times.  
+The elseif element is the same as the [If element](ProxyGenerator#wiki-if-element) but can be repeated any number of times.  
 ```xml
   <elseif property="propertyname" value="propertvalue">
     <link block="block" />
