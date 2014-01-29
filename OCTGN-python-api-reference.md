@@ -599,8 +599,11 @@ The``<groupaction>` game action defined by the game definition will pass the Gro
 [random()](#grouprandom) | Returns a random card inside the group. |
 [controller](#groupcontroller) | Returns the active controller of the group. | 3.1.92 12/09/2013
 [setController()](#groupsetcontroller) | Sets the active controller of the group. | 3.1.92 12/09/2013
-[visibility](#groupvisibility) | Return the visibility of the group | 3.1.127 01/22/2014
-[setVisibility](#groupsetvisibility) | Sets the visibiliy of the group | 3.1.127 01/22/2014
+[visibility](#groupvisibility) | Return the visibility of the group | 3.1.127 ??/??/?? (Implementing Soon)
+[setVisibility](#groupsetvisibility) | Sets the visibiliy of the group | 3.1.127 ??/??/?? (Implementing Soon)
+[viewers](#groupviewers) | Returns a list of players who can see the group | 3.1.127 ??/??/?? (Implementing Soon)
+[addViewer()] (#groupaddviewer) | Show group cards to a player | 3.1.127 ??/??/?? (Implementing Soon)
+[removeViewer()] (#groupremoveviewer) | Hide group cards from a player| 3.1.127 ??/??/?? (Implementing Soon)
 
 <a name="groupname" />
 ## group.name
@@ -663,6 +666,29 @@ Returns the visibility of the pile (none, all, custom, me, or undefined)
 | visibility | string | The value to set the visibility to. |
 
 Sets the visibility of the group to the specified value.  Valid arguments are 'all', 'none', 'me', or 'undefined'.
+
+<a name="groupviewers" />
+## group.viewers
+
+Returns a list of players who are allowed visibility for the cards in the group.
+
+<a name="groupaddviewer" />
+## group.addViewer(player)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| player | player | The player object to grant visibility to. |
+
+Adds the player to the list of players who can see the cards in the group.
+
+<a name="groupremoveviewer" />
+## group.removeViewer(player)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| player | player | The player object to deny visibility to. |
+
+Removes the player from the list of players who can see the cards in the group.
 
 ----------
 
@@ -789,7 +815,8 @@ The `<groupaction>` game action defined by the game definition will pass the Pil
 [top()](#piletop) | Returns top [Card object](#cardClass) in the pile if count = None, else a list of top 'count' cards.  |
 [bottom()](#pilebottom)  | Returns bottom [Card object](#cardClass) in the pile if count = None, else a list of bottom 'count' cards. |
 [shuffle()](#pileshuffle) | Securely shuffles the pile. |
-
+[collapsed](#pilecollapsed) | Get or set the collapsed status of the pile. | 3.1.127 ??/??/?? (Implementing Soon)
+[lookAtTop()](#pilelookattop) | Open a window to look at the top X cards of the pile. | 3.1.127 ??/??/?? (Implementing Soon)
 <a name="piletop" />
 ## pile.top(count = None)
 
@@ -831,6 +858,30 @@ Securely shuffles the pile.
 me.Deck.shuffle()
 >>> "Clark's Deck is shuffled"
 ```
+
+<a name="pilecollapsed" />
+## pile.collapsed
+
+Returns a boolean value representing the collapsed status of the pile in the interface.
+
+It can also be used to change the collapsed status of the pile
+
+```python
+print me.piles['Discard Pile'].collapsed
+>>> False
+me.piles['Discard Pile'].collapsed = True
+print me.piles['Discard Pile'].collapsed
+>>> True
+```
+
+<a name="pilelookattop" />
+## pile.lookAtTop(count)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| count | integer | **(OPTIONAL)** Specifies how many cards to look at. (default All) |
+
+Opens a card selector dialog with the top <count> cards from the deck.  Specifying 0 will display all of the cards in the deck.  This is like using the "Look at" context menu items.
 
 ----------
 
