@@ -11,7 +11,7 @@
  [askInteger()](#askinteger) | Creates a dialog box to input a number |
  [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
  [confirm()](#confirm) | Creates a yes/no dialog box |
- [gameVersion()](#gameversion) | Returns the game definition's current version |
+ [gameVersion](#gameversion) | Returns the game definition's current version |
  [getGlobalVariable()](#getglobalvariable) | Returns the value of a game-defined global variable |
  [getSetting()](#getsetting) | Returns a saved game setting | 3.1.56 30/07/2013
  [mute()](#mute) | Mute's OCTGN's automatic chat log notifications |
@@ -20,11 +20,13 @@
  [getPlayers()](#getplayers) | Returns a list of all players in the game | 3.1.110 22/11/2013
  [playSound()](#playsound) | Plays a pre-defined sound file |
  [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 3.1.87 08/09/2013
+ [resetGame()] (#resetgame) | Reset the game | 3.1.127 ??/??/?? (Implementing Soon)
  [rnd()](#rnd) | Generates a random number between two integers |
+ [scriptVersion] (#scriptversion) | Returns the currently active Script API version | 3.1.127 ??/??/?? (Implementing Soon)
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
  [setSetting()](#setsetting) | Saves a game setting | 3.1.56 30/07/2013
  [turnNumber()](#turnnumber) | Returns the internal turn count |
- [version()](#version) | Returns OCTGN's current version |
+ [version](#version) | Returns OCTGN's current version |
  [webRead()](#webread) | Reads the contents of a URL and the HTTP status code |
  [whisper()](#whisper) | Sends a notification message to the local player |
  [update()](#update) | Forces the Python engine to wait until OCTGN's queued networking processes are finished. | 3.1.92 11/09/2013
@@ -249,26 +251,39 @@ This method is different from the `players` constant because it is *dynamic*, an
 
 
 <a name="version" />
-## version()
+## version
 
 Returns the **STRING** version of OCTGN that the user is using.
 
 ```python
-version = version()
 print version
 >>> "3.1.82.510"
 ```
 
 <a name="gameversion" />
-## gameVersion()
+## gameVersion
 
 Returns the **STRING** version of the game definition that the user is using.
 
 ```python
-version = gameVersion()
-print version
+print gameVersion
 >>> "1.0.2.0"
 ```
+
+<a name="scriptversion" />
+## scriptVersion
+
+Returns the **STRING** version of the currently active Script API.
+
+```python
+print scriptVersion
+>>> "3.1.0.0"
+```
+
+<a name="resetgame" />
+## resetGame()
+
+Reset the game.
 
 <a name="getglobalvariable" />
 ## getGlobalVariable(name)
@@ -816,7 +831,7 @@ The `<groupaction>` game action defined by the game definition will pass the Pil
 [bottom()](#pilebottom)  | Returns bottom [Card object](#cardClass) in the pile if count = None, else a list of bottom 'count' cards. |
 [shuffle()](#pileshuffle) | Securely shuffles the pile. |
 [collapsed](#pilecollapsed) | Get or set the collapsed status of the pile. | 3.1.127 ??/??/?? (Implementing Soon)
-[lookAtTop()](#pilelookattop) | Open a window to look at the top X cards of the pile. | 3.1.127 ??/??/?? (Implementing Soon)
+[lookAt()](#pilelookat) | Open a window to look at the top (or bottom) X cards of the pile. | 3.1.127 ??/??/?? (Implementing Soon)
 <a name="piletop" />
 ## pile.top(count = None)
 
@@ -874,14 +889,15 @@ print me.piles['Discard Pile'].collapsed
 >>> True
 ```
 
-<a name="pilelookattop" />
-## pile.lookAtTop(count)
+<a name="pilelookat" />
+## pile.lookAt(count, isTop)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| count | integer | **(OPTIONAL)** Specifies how many cards to look at. (default All) |
+| count | integer | Specifies how many cards to look at. (default All) |
+| isTop | boolean | **(OPTIONAL)** Look at the top (True) or bottom (False) of the pile. (default True) |
 
-Opens a card selector dialog with the top <count> cards from the deck.  Specifying 0 will display all of the cards in the deck.  This is like using the "Look at" context menu items.
+Opens a card selector dialog with the top (or bottom) <count> cards from the deck.  Specifying a negative number will display all of the cards in the deck.  Specifying 0 will give the local player a prompt of how many cards to look at.  This is like using the "Look at" context menu items.
 
 ----------
 
