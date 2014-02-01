@@ -22,7 +22,6 @@
  [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 3.1.87 08/09/2013
  [resetGame()] (#resetgame) | Reset the game | 3.1.127 ??/??/?? (Implementing Soon)
  [rnd()](#rnd) | Generates a random number between two integers |
- [scriptVersion] (#scriptversion) | Returns the currently active Script API version | 3.1.127 ??/??/?? (Implementing Soon)
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
  [setSetting()](#setsetting) | Saves a game setting | 3.1.56 30/07/2013
  [turnNumber()](#turnnumber) | Returns the internal turn count |
@@ -268,16 +267,6 @@ Returns the **STRING** version of the game definition that the user is using.
 ```python
 print gameVersion
 >>> "1.0.2.0"
-```
-
-<a name="scriptversion" />
-## scriptVersion
-
-Returns the **STRING** version of the currently active Script API.
-
-```python
-print scriptVersion
->>> "3.1.0.0"
 ```
 
 <a name="resetgame" />
