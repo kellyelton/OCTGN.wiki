@@ -96,3 +96,6 @@ At the moment only games hosted from the server work. (Needs testing; unsure if 
 
 ~~You might have to install a file called gacutil.exe and its config file to the winetricks cache to get .net to work property. I will include this link at a later point.(But google is your friend here).~~
 Deprecated. Wine 1.5.5+ and Winetricks svn826+ fixes this.
+
+#Play on Linux / Play on Mac script (works only in linux due to dotnet40 problem)
+http://www.playonlinux.com/en/topic-11630-script_Octgn.html
