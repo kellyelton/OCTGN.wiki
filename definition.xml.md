@@ -8,13 +8,14 @@ root: <a href="#game">`<game>`</a>
   4. <a href="#fonts">`<fonts>`</a>
   5. <a href="#proxygen">`<proxygen>`</a>
   6. <a href="#documents">`<documents>`</a>
-  7. <a href="#globalvariables">`<globalvariables>`</a>
-  8. <a href="#card">`<card>`</a>
-  9. <a href="#table">`<table>`</a>
-  10. <a href="#player">`<player>`</a>
-  11. <a href="#shared">`<shared>`</a>
-  12. <a href="#deck">`<deck>`</a>
-  13. <a href="#shareddeck">`<sharedDeck>`</a>
+  7. <a href="#gamemodes">`<gameModes>`</a>
+  8. <a href="#globalvariables">`<globalvariables>`</a>
+  9. <a href="#card">`<card>`</a>
+  10. <a href="#table">`<table>`</a>
+  11. <a href="#player">`<player>`</a>
+  12. <a href="#shared">`<shared>`</a>
+  13. <a href="#deck">`<deck>`</a>
+  14. <a href="#shareddeck">`<sharedDeck>`</a>
 
 ## <a name="game">`<game>`</a>
 
@@ -141,7 +142,17 @@ If you use HTML documents, you can do any complex function that HTML supports, f
 
 The icon won't appear, but it's still required (see [#876](https://github.com/kellyelton/OCTGN/issues/876)
 
-##  7. <a name="globalvariables">`<globalvariables>`</a>
+##  7. <a name="gamemodes">`<gameModes>`</a>
+
+The `gameModes` tag lists the different `gameMode`'s available for your game.
+
+###gameMode
+* name (The name of the game mode. Can be anything you want. (ex: Texas Holdem, Go Fish, Blackjack)
+* shortDescription (A short description of the game mode. Lets the user know what it means.)
+* image (Relative path to an image for the game mode.)
+* playerCount (The number of players required to start the game. Can be less/more in custom, but must be exact in matchmaking)
+
+##  8. <a name="globalvariables">`<globalvariables>`</a>
 
 OCTGN maintains its own type of Global Variables, which are truly global as all players are able to read and write them.  This differs from Python's own Global Variable system, which are only stored locally and do not broadcast to other players.
 
@@ -159,7 +170,7 @@ Global Variables will all reset to their default values when a game is restarted
 
 NOTE: The global variables are always stored as a string, and must be converted via python if you wish to treat them as another variable type such as a dictionary.  Use ```str(variable)``` to convert to a string, then eval(string) to convert back to the original type.
 
-##  8. <a name="card">`<card>`</a>
+##  9. <a name="card">`<card>`</a>
 
 The <card> tag defines the appearance and content fields of the game cards. The following attributes are available:
 
@@ -177,7 +188,7 @@ The content fields which contain information like cost to play, rules, rarity, o
 * textKind (Free (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. Free is any text, and will not appear as a filter in the sealed deck editor; Tokens means that the property contains space-separated values (e.g. card type may be "Beastfolk Warrior", or color may be "Blue Yellow"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
 * hidden (optional, defaults to False.  If set to True, that property is not visible in the deck editor.)
 
-##  9. <a name="table">`<table>`</a>
+##  10. <a name="table">`<table>`</a>
 
 The table tag defines the characteristics of the virtual card table and the actions that are available from it. The following attributes are available:
 
@@ -189,7 +200,7 @@ The table tag defines the characteristics of the virtual card table and the acti
 
 Defining the Group and Card actions is explained in the [Action Definition](Action-Definition) article.
 
-##  10. <a name="player">`<player>`</a>
+##  11. <a name="player">`<player>`</a>
 
 The tag defines the Hand, Counters, player-specific Global Variables and Groups available to each individual player. 
 For details on Counter definitions, consult the [Counter Definition](Counter-Definition)article.
@@ -205,17 +216,17 @@ It also accepts the following attribute:
 
 * summary which describes the key indicators displayed inside the player tabs. Text is free, but {#name} placeholders are replaced by either the card count or the counter value of the corresponding object. E.g. {#Score}/{#Hand} may display 5/2 meaning a score of 5 and a hand count of 2 (if the Score counter and the Hand group are defined).
 
-##  11. <a name="shared">`<shared>`</a>
+##  12. <a name="shared">`<shared>`</a>
 
 The &lt;shared&gt; tag defines common elements all players share among each other. It contains [Counter Definition](Counter-Definition) and [Group Definition](Group-Definition).
 
-##  12. <a name="deck">`<deck>`</a>
+##  13. <a name="deck">`<deck>`</a>
 
 The <deck> tag defines the deck format. It consists of one or more &lt;section&gt; child-tags that structure the deck into multiple parts like "Main Deck" and "Side Deck". The &lt;section&gt; tags require the following attributes:
 
 * name (The name of the deck section.)
 * group (The name of the group into which the sections should be moved when a deck is loaded.)
 
-##  13. <a name="shareddeck">`<sharedDeck>`</a>
+##  14. <a name="shareddeck">`<sharedDeck>`</a>
 
 The &lt;sharedDeck&gt; tag uses exactly the same format as the &lt;deck&gt; tag.
