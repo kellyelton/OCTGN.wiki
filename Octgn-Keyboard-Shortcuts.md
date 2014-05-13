@@ -3,22 +3,39 @@
 * [Main Window](#main-window)
 
 # Deck Editor
+| Keys    | Description
+|---------|-------------------
+| <kbd>Ctrl</kbd> + <kbd>L</kbd> | Load a Deck
+| <kbd>Ctrl</kbd> + <kbd>N</kbd> | Create a New Deck(Doesn't really make sense...)
+| <kbd>Ctrl</kbd> + <kbd>S</kbd> | Save Deck
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | Save Deck As...
+| <kbd>Ctrl</kbd> + <kbd>F4</kbd> <br/><kbd>Ctrl</kbd> + <kbd>W</kbd> | Close Tab
+| <kbd>F12</kbd> | Always Show Proxy
+
+#### Deck Section
+| Keys    | Description
+|---------|-------------------
+| <kbd>Left Ctrl</kbd> + <kbd>+</kbd> | Move Selection Down
+| <kbd>Left Ctrl</kbd> + <kbd>-</kbd> | Move Selection Up
+| <kbd>+</kbd> <br/> <kbd>Insert</kbd> | Increase card quantity by one
+| <kbd>-</kbd> <br/> <kbd>Delete</kbd> | Decrease card quantity by one
+
 # In Game
 | Keys    | Description
 |---------|-------------------
-| <kbd>Page Up</kbd> | Send Card to Back 
-| <kbd> Alt</kbd> + <kbd>F</kbd> | Access File Menu
-
-* Spacebar - Pans Gameboard
-* Page Up - Bring Card to Front
-* Page Down - Send Card to Back
-* Shift + Click - Targets a Card
-* Ctrl+Click - Adds card to current selection
-* Ctrl+L - Load Deck
-* Ctrl+T - Focus Cursor to Chat Box
-* F11 - Maximize/Window Game Screen
-* Ctrl+Esc - Bring up Main Window
-* Ctrl+F12 - Bring up the diagnostics menu
-* Ctrl+Shift+F10 - Bring up Right Click Context Menu
+| <kbd>Spacebar</kbd> + <kbd>Left Click</kbd> + <kbd> Drag </kbd>| Pans Gameboard 
+| <kbd> Page Up</kbd> | Bring Card to Front
+| <kbd> Page Down</kbd> | Bring Card to Back
+| <kbd>F11</kbd> | Maximize/Window Game Screen
+| <kbd>Shift</kbd> + <kbd>Left Click</kbd>| Targets a Card
+| <kbd>Ctrl</kbd> + <kbd>Left Click</kbd>| Adds card to current selection
+| <kbd>Ctrl</kbd> + <kbd>L</kbd> | Load a Deck
+| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
+| <kbd>Ctrl</kbd> + <kbd>Esc</kbd> | Bring up Main Window
+| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
+| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
+| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F10</kbd>| Bring up Right Click Context Menu
 
 # Main Window
+* Ctrl+F12 - Bring up the diagnostics menu
