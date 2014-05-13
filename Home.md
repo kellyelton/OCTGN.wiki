@@ -4,6 +4,7 @@ This place is mainly community-driven, so please contribute everything you know!
 
 # Getting Started
 * [[New Users Guide]]
+* [[Octgn Keyboard Shortcuts]]
 * [[OCTGN on non Windows systems]]
 
 # Get Help
