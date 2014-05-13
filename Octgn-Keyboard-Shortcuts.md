@@ -19,7 +19,16 @@
 | <kbd>Left Ctrl</kbd> + <kbd>-</kbd> | Move Selection Up
 | <kbd>+</kbd> <br/> <kbd>Insert</kbd> | Increase card quantity by one
 | <kbd>-</kbd> <br/> <kbd>Delete</kbd> | Decrease card quantity by one
-
+#### Search Tab
+| Keys    | Description
+|---------|-------------------
+| <kbd>Tab</kbd> | Change the selected deck section
+| <kbd>Shift</kbd> + <kbd>G</kbd> | Move to End of Search List
+| <kbd>Esc</kbd> | Cancel Any Keyboard Commands
+| <kbd>0-9</kbd> + <kbd>Insert</kbd> <br/> <kbd>0-9</kbd> + <kbd>+</kbd> <br/> <kbd>0-9</kbd> + <kbd>A</kbd> <br/> <kbd>0-9</kbd> + <kbd>I</kbd> <br/> <kbd>0-9</kbd> + <kbd>Enter</kbd> <br/> | Add # cards to selected deck section
+| <kbd>0-9</kbd> + <kbd>Delete</kbd> <br/> <kbd>0-9</kbd> + <kbd>-</kbd> <br/> <kbd>0-9</kbd> + <kbd>D</kbd> | Remove # cards from selected deck section
+| <kbd>0-9</kbd> + <kbd>J</kbd> | Move # cards down
+| <kbd>0-9</kbd> + <kbd>K</kbd> | Move # cards up
 # In Game
 | Keys    | Description
 |---------|-------------------
