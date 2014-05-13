@@ -41,9 +41,6 @@
 | <kbd>Ctrl</kbd> + <kbd>L</kbd> | Load a Deck
 | <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
 | <kbd>Ctrl</kbd> + <kbd>Esc</kbd> | Bring up Main Window
-| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
-| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
-| <kbd>Ctrl</kbd> + <kbd>T</kbd> | Focus Cursor to Chat Box
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F10</kbd>| Bring up Right Click Context Menu
 
 # Main Window
