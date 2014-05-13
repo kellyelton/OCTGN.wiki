@@ -1,6 +1,6 @@
-* [Deck Editor](#DeckEditor)
-* [In Game](#InGame)
-* [Main Window](#MainWindow)
+* [Deck Editor](#deck-editor)
+* [In Game](#in-game)
+* [Main Window](#main-window)
 
 # Deck Editor
 # In Game
