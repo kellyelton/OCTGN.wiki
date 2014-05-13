@@ -12,7 +12,10 @@
 * Spacebar - Pans Gameboard
 * Page Up - Bring Card to Front
 * Page Down - Send Card to Back
+* Shift + Click - Targets a Card
+* Ctrl+Click - Adds card to current selection
 * Ctrl+L - Load Deck
+* Ctrl+T - Focus Cursor to Chat Box
 * F11 - Maximize/Window Game Screen
 * Ctrl+Esc - Bring up Main Window
 * Ctrl+F12 - Bring up the diagnostics menu
