@@ -4,6 +4,10 @@
 
 # Deck Editor
 # In Game
+| Keys    | Description
+|---------|-------------------
+| <kbd>Page Up</kbd> | Send Card to Back 
+| <kbd> Alt</kbd> + <kbd>F</kbd> | Access File Menu
 
 * Spacebar - Pans Gameboard
 * Page Up - Bring Card to Front
