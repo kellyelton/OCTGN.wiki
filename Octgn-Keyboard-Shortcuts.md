@@ -33,8 +33,8 @@
 | Keys    | Description
 |---------|-------------------
 | <kbd>Spacebar</kbd> + <kbd>Left Click</kbd> + <kbd> Drag </kbd>| Pans Gameboard 
-| <kbd> Page Up</kbd> | Bring Card to Front
-| <kbd> Page Down</kbd> | Bring Card to Back
+| <kbd>Page Up</kbd> | Bring Card to Front
+| <kbd>Page Down</kbd> | Bring Card to Back
 | <kbd>F11</kbd> | Maximize/Window Game Screen
 | <kbd>Shift</kbd> + <kbd>Left Click</kbd>| Targets a Card
 | <kbd>Ctrl</kbd> + <kbd>Left Click</kbd>| Adds card to current selection
@@ -44,4 +44,6 @@
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F10</kbd>| Bring up Right Click Context Menu
 
 # Main Window
-* Ctrl+F12 - Bring up the diagnostics menu
+| Keys    | Description
+|---------|-------------------
+| <kbd> Ctrl</kbd> + <kbd>F12</kbd>| Bring up the diagnostics menu
