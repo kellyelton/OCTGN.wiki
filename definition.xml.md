@@ -34,6 +34,7 @@ Every game must have a root xml element called `game`. These are the following a
 * `usetwosidedtable` - **Optional** - Default: True - If this is true any game played with this definition will use a two sided table, otherwise it won't. Big whoop.
 * `noteBackgroundColor` - **Optional** - Sets the background color for notes. Uses hex values, with the first value pair being opacity. Ex. #AAFF0000 . Solid red background that's not completely opaque.
 * `noteForegroundColor` - **Optional** - Sets the foreground color for notes. Uses hex values, with the first value pair being opacity. Ex. #AAFF0000 . Solid red background that's not completely opaque.
+* `scriptVersion` - **Optional** - Sets the API version your game is going use. Default is 3.1.0.0. You can see [which versions are available here](https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn/Scripting/ApiVersions.xml) and [which events each version supports here](https://github.com/kellyelton/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml). If the version number you used does not exist, OCTGN will default to the highest version available. 
 
 ##  1. <a name="scripts">`<scripts>`</a>
 
