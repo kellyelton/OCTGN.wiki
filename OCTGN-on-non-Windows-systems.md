@@ -74,6 +74,13 @@ Worst case scenario: Edit an existing, or create a bare config file with acceler
   "UseHardwareRendering": false
 }
 ```
+* After the loading screen, if you have an unusable and black window, you can change the SSL configuration to fix it by setting the "IgnoreSSLCertificates" to "true".<br>
+~/OCTGN/Config/settings.json
+```json
+{
+  "IgnoreSSLCertificates": true
+}
+```
 * Having mono installed in the same prefix will break things. If you did install it, uninstall with
 ```bash
 WINEPREFIX=~/.wine-octgn wine uninstaller --remove '{E45D8920-A758-4088-B6C6-31DBB276992E}'
