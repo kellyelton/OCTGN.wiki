@@ -6,7 +6,7 @@
 # GLOBAL CLASS
  FUNCTION | DESCRIPTION | VERSION ADDED   
 ----------|-------------|---------------
- [askCard()](#askcard) | Shows a dialog box so that the user can choose a card type and quantity |
+ [askCard()](#askcard) | Shows a dialog box so that the user can choose a card type and quantity | UPDATED 3.1.139 (TBA)
  [askChoice()](#askchoice) | Shows a dialog box with multiple buttons that the user can choose from | 3.1.35 27/05/2013
  [askInteger()](#askinteger) | Creates a dialog box to input a number |
  [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
@@ -230,15 +230,28 @@ Displays a dialog so that the user can choose a card type and quantity.  Cards a
 
 Returns a **tuple** (guid, quantity), where **STRING** *guid* is the GUID of the chosen card, and **INTEGER** *quantity* is the chosen quantity.  (None, 0) will be returned if the user doesn't choose a card (closes the window).
 
-The *properties* parameter should follow the proper Python syntax for dictionaries, and all objects in the dictionary should be **STRING**s.  You may pass a pre-defined dictionary as a variable.  Having multiple keys in the dictionary allows filtering of multiple properties.
+The *properties* parameter should follow the proper Python syntax for dictionaries.  The dictionary Keys are **STRING**s of the card properties you want to match.  You can use any custom property defined in the game, or you can also query card "Name" or "Model" (GUID).
 
-The optional *operator* defines how the properties are filtered, and only accepts "or" and "and". It will default to "and" if no operator is given.
+Dictionary Values are the property value you wish to match.  They can be a **STRING**, or a **LIST** of **STRINGS**.  If a **List** is used, askCard will match any of the strings in the list (using OR operator).
+
+The optional *operator* parameter defines how multiple properties are filtered, and only accepts "or" and "and". It will default to "and" if no operator is given.
 
 **Example:** Shows only cards where `Color` == `Red` and `Rank` == `Queen`
 ```python
 card, quantity = askCard({"Color":"Red","Rank":"Queen"}, "and")
-if quantity == 0: return
-table.create(card, x, y, quantity)
+>>> choices are [Queen of Hearts, Queen of Diamonds]
+```
+
+**Example:** Shows all cards where `Suit` == `Heart` or 'Rank` == `Queen`
+```python
+card, quantity = askCard({"Suit":"Heart","Rank":"Queen"}, "and")
+>>> choices are [Ace - King of Hearts, Queen of Hearts, Queen of Diamonds, Queen of Spades, Queen of Clubs]
+```
+
+**Example:** Shows only cards where `Color` == `Red` and `Rank` == `Queen` or `King`
+```python
+card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
+>>> choices are [Queen of Hearts, Queen of Diamonds, King of Hearts, King of Diamonds]
 ```
 
 <a name="getplayers" />
