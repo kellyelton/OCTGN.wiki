@@ -242,7 +242,7 @@ card, quantity = askCard({"Color":"Red","Rank":"Queen"}, "and")
 >>> choices are [Queen of Hearts, Queen of Diamonds]
 ```
 
-**Example:** Shows all cards where `Suit` == `Heart` or 'Rank` == `Queen`
+**Example:** Shows all cards where `Suit` == `Heart` or `Rank` == `Queen`
 ```python
 card, quantity = askCard({"Suit":"Heart","Rank":"Queen"}, "and")
 >>> choices are [Ace - King of Hearts, Queen of Hearts, Queen of Diamonds, Queen of Spades, Queen of Clubs]
