@@ -22,6 +22,7 @@
  [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 3.1.87 08/09/2013
  [resetGame()] (#resetgame) | Reset the game | 3.1.127 ??/??/?? (Implementing Soon)
  [rnd()](#rnd) | Generates a random number between two integers |
+ [selectCard()](#selectcard) | Shows a dialog box allowing the player to choose a card from a list provided | NEW 3.1.139 (TBA)
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
  [setSetting()](#setsetting) | Saves a game setting | 3.1.56 30/07/2013
  [turnNumber()](#turnnumber) | Returns the internal turn count |
@@ -252,6 +253,23 @@ card, quantity = askCard({"Suit":"Heart","Rank":"Queen"}, "and")
 ```python
 card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
 >>> choices are [Queen of Hearts, Queen of Diamonds, King of Hearts, King of Diamonds]
+```
+<a name="selectcard" />
+## selectCard(cardList)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| cardList | List | A list of [Card object](#cardClass)s to select from|
+
+Creates a dialog box displaying images of all the cards in the ordered **List** cardList.
+
+Returns the [Card object](#cardClass) of the selected card.
+
+WARNING: The dialog box will ignore any cards in the list that the player does not have visibility of.  Make sure you force visibility of all cards in the list before executing this function.
+
+**Example:** 
+```python
+card = askCard([c for c in me.Discard])
 ```
 
 <a name="getplayers" />
