@@ -269,7 +269,7 @@ WARNING: The dialog box will ignore any cards in the list that the player does n
 
 **Example:** 
 ```python
-card = askCard([c for c in me.Discard])
+card = selectCard([c for c in me.Discard])
 ```
 
 <a name="getplayers" />
