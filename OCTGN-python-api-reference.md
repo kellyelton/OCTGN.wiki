@@ -6,7 +6,7 @@
 # GLOBAL CLASS
  FUNCTION | DESCRIPTION | VERSION ADDED   
 ----------|-------------|---------------
- [askCard()](#askcard) | Shows a dialog box so that the user can choose a card type and quantity | UPDATED 3.1.139 (TBA)
+ [askCard()](#askcard) | Shows a dialog box of cards for the user to choose | UPDATED 3.1.139 (TBA)
  [askChoice()](#askchoice) | Shows a dialog box with multiple buttons that the user can choose from | 3.1.35 27/05/2013
  [askInteger()](#askinteger) | Creates a dialog box to input a number |
  [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
@@ -22,7 +22,6 @@
  [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 3.1.87 08/09/2013
  [resetGame()] (#resetgame) | Reset the game | 3.1.127 ??/??/?? (Implementing Soon)
  [rnd()](#rnd) | Generates a random number between two integers |
- [selectCard()](#selectcard) | Shows a dialog box allowing the player to choose a card from a list provided | NEW 3.1.139 (TBA)
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
  [setSetting()](#setsetting) | Saves a game setting | 3.1.56 30/07/2013
  [turnNumber()](#turnnumber) | Returns the internal turn count |
@@ -220,6 +219,10 @@ NOTE: The colors list must be the exact same length as the choice list, as they 
 <a name="askcard" />
 ## askCard(properties, operator = "and")
 
+**IMPORTANT**: askCard() is now an overloaded method which behaves differently depending on if you pass a **List** or a **Dictionary** as its first parameter.  This API documentation will detail both cases individually.
+
+###METHOD 1: Dictionary of property values
+
 | Argument | Type    |Description |
 |----------|---------|------------|
 | properties | dictionary | A dictionary of property:value pairs that filter the viewable cards in the window. |
@@ -254,12 +257,12 @@ card, quantity = askCard({"Suit":"Heart","Rank":"Queen"}, "and")
 card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
 >>> choices are [Queen of Hearts, Queen of Diamonds, King of Hearts, King of Diamonds]
 ```
-<a name="selectcard" />
-## selectCard(cardList)
+
+### METHOD 2: List of card objects
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| cardList | List | A list of [Card object](#cardClass)s to select from|
+| cardList | List | A list of [Card object](#cardClass)s to select from |
 
 Creates a dialog box displaying images of all the cards in the ordered **List** cardList.
 
@@ -269,7 +272,7 @@ WARNING: The dialog box will ignore any cards in the list that the player does n
 
 **Example:** 
 ```python
-card = selectCard([c for c in me.Discard])
+card = askCard([c for c in me.Discard])
 ```
 
 <a name="getplayers" />
