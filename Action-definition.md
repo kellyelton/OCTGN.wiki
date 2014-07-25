@@ -9,6 +9,8 @@ Attributes:
  * default (If set to true double clicking the card or group will execute this action. Defaults to false if not specified.)
  * execute or batchExecute (The name of the Python function to call when this action is invoked. See remarks below.)
 
+Additionally there are separators which are a 3rd kind of tag you can place inside groups.  The <cardseparator /> and <groupseparator /> simply add a separator between the actions defined for card or group actions respectively.  They currently support no attributes or children.
+
 # Python Function Signature
 
 Each action should have either the execute attribute defined or the batchExecute attribute. Note that only can use batchExecute.
