@@ -4,10 +4,10 @@ Actions are probably the most complicated part of a game definition. Actions def
 
 There are two kind of actions: Group actions and Card actions. Both kinds are defined and provided inside groups. A group action (defined by the tag) usually manipulates a whole set of cards or the group itself. A card action (defined by the tag) only manipulates one individual card of a group. An action definition contains a sequence of action tags to define the procedure.
 Attributes:
-menu (The text displayed in the context menu for this action.)
-shortcut (The shortcut key to directly execute the action.)
-default (If set to true double clicking the card or group will execute this action. Defaults to false if not specified.)
-execute or batchExecute (The name of the Python function to call when this action is invoked. See remarks below.)
+ * menu (The text displayed in the context menu for this action.)
+ * shortcut (The shortcut key to directly execute the action.)
+ * default (If set to true double clicking the card or group will execute this action. Defaults to false if not specified.)
+ * execute or batchExecute (The name of the Python function to call when this action is invoked. See remarks below.)
 
 # Python Function Signature
 
