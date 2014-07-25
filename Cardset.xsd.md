@@ -1,1 +1,1 @@
-Redirected: https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Data/CardSet.xsd
+Redirected: https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.DataNew/CardSet.xsd
