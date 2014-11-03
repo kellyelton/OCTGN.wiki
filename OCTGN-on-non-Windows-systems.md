@@ -61,6 +61,7 @@ WINEPREFIX=~/.wine-octgn wine ~/OCTGN/OCTGN/OCTGN.exe
 If it starts go to options and disable hardware acceleration for a much smoother operation of the program.  
 
 ## Troubleshooting
+* Font issues osx - http://www.reddit.com/r/Netrunner/comments/2l45mb/octgn_for_mac_help/clrlu4j
 * Wine's implementation of WPF doesn't play well with multiple monitors. Use virtual desktop instead.
 ```bash
 WINEPREFIX=~/.wine-octgn wine explorer /desktop=octgn,1440x900 ~/OCTGN/OCTGN/OCTGN.exe
