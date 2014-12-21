@@ -12,6 +12,8 @@
 | <kbd>Ctrl</kbd> + <kbd>F4</kbd> <br/><kbd>Ctrl</kbd> + <kbd>W</kbd> | Close Tab
 | <kbd>F12</kbd> | Always Show Proxy
 
+Use the mouse pointer to click and drag the target card to reorder them from within and between groups. With multiples of the same cards, hold down the Shift key and click to move the cards as a group.
+
 #### Deck Section
 | Keys    | Description
 |---------|-------------------
