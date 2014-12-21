@@ -11,9 +11,6 @@
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | Save Deck As...
 | <kbd>Ctrl</kbd> + <kbd>F4</kbd> <br/><kbd>Ctrl</kbd> + <kbd>W</kbd> | Close Tab
 | <kbd>F12</kbd> | Always Show Proxy
-
-Use the mouse pointer to click and drag the target card to reorder them from within and between groups. With multiples of the same cards, hold down the Shift key and click to move the cards as a group.
-
 #### Deck Section
 | Keys    | Description
 |---------|-------------------
@@ -21,6 +18,8 @@ Use the mouse pointer to click and drag the target card to reorder them from wit
 | <kbd>Left Ctrl</kbd> + <kbd>-</kbd> | Move Selection Up
 | <kbd>+</kbd> <br/> <kbd>Insert</kbd> | Increase card quantity by one
 | <kbd>-</kbd> <br/> <kbd>Delete</kbd> | Decrease card quantity by one
+|<kbd>LMouse</kbd> + Drag | Move a single card between sections
+|<kbd>Shift</kbd> + <kbd>LMouse</kbd> + Drag | Move all of a card; can be used to re-order
 #### Search Tab
 | Keys    | Description
 |---------|-------------------
