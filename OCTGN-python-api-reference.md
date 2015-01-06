@@ -948,7 +948,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. | 3.1.35 24/05/2013  
 [switchTo()](#cardswitchto) | Switches a card to the specified Alternate form |
 [highlight](#cardhighlight) | Returns or Sets the current highlight color as a string in #HEX color format. |
-[orientaion](#cardorientaion) | Returns or Sets the current rotation of a card in 90 degree intervals. |
+[orientation](#cardorientation) | Returns or Sets the current rotation of a card in 90 degree intervals. |
 [position](#cardposition) | Returns the x,y coordinates of the card. |
 [moveToTable()](#cardmovetotable) | Moves a card to specified coordinates on the table. |
 [moveTo()](#cardmoveto) | Moves a card to a specified group. Top of piles if index = None. |
