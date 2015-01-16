@@ -556,8 +556,8 @@ print isInverted
 Returns a boolean value determining if it is the player's turn (if it is currently that player's turn);
 
 ```python
-isActive == me.isActivePlayer
-print isActivePlayer
+isActive = me.isActivePlayer
+print isActive
 >>> False
 ```
 
