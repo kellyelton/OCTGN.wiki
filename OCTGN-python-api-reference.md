@@ -961,7 +961,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [orientation](#cardorientation) | Returns or Sets the current rotation of a card in 90 degree intervals. |
 [position](#cardposition) | Returns the x,y coordinates of the card. |
 [moveToTable()](#cardmovetotable) | Moves a card to specified coordinates on the table. |
-[moveTo()](#cardmoveto) | Moves a card to a specified group. Top of piles if index = None. |
+[moveTo()](#cardmoveto) | Moves a card to a specified group. Top of piles if index = None. | 
 [moveToBottom()](#cardmovetobottom) | Moves a card to the BOTTOM of a specified PILE. |
 [arrow()](#cardarrow) | Draws an arrow from the card to another card. active = False will remove the arrow. |
 [setController()](#cardsetcontroller) | Changes a card's controller. |
@@ -969,6 +969,7 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [setIndex()](#cardsetindex) | Sets the current index (z-value) of the card in a group. |
 [select()](#cardselect) | Adds the card to the current selection. |
 [target()](#cardtarget) | Targets the card, or removes target if active = False. |
+[anchor](#cardanchor) | Anchors the card to the table, preventing players from manually moving it | 3.1.157 14/01/2015
 [targetedBy](#cardtargetedby) | Returns the player OBJECT who is targeting the card. |
 [width()](#cardwidth) | Returns the card's width as defined by the game. |
 [height()](#cardheight) | Returns the card's height as defined by the game. |
@@ -1393,6 +1394,28 @@ card.moveToTable(300, -150, True)
 ## card.select()
 
 Adds the card to current selection, or creates a selection if one is not already available.  Control+Click on a card will also add the card to a selection.
+
+
+<a name="cardanchor" />
+## card.anchor
+
+Returns True if the card is anchored to the table, preventing players from manually moving it via drag-clicking.  This will not prevent Python from moving the card via [``card.moveToTable()``](#cardmovetotable).  Will return False if the card is not anchored.
+
+```python
+isAnchored = card.anchor
+return isAnchored
+>>> False
+```
+
+It can also Set the anchor status for the card, by setting it to True.  To turn off the anchor status, set it to False.
+
+```python
+card.anchor = True
+
+return card.anchor
+ >>> True
+```
+
 
 <a name="cardtarget" />
 ## card.target(active = True)
