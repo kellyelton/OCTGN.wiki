@@ -1,4 +1,14 @@
-**Quick-Jump: [Global](#globalClass) | [Player](#playerClass) | [Group](#groupClass) | [Table](#tableClass) | [Pile](#pileClass) | [Card](#cardClass)**
+This documents the Python API to be used in OCTGN's scripting engine.  There are multiple versions of the API which affect compatibility of certain functions, changes to these API calls will be described in their sections.
+
+ **CONTENTS:** ||
+-------- | --- |
+**[Global Class](#globalClass)** | Generic functions
+**[Player Class](#playerClass)** | Require a Player object to be passed
+**[Group Class](#groupClass)** | Accepts Table, Hand or Pile objects
+**[Table Class](#tableClass)** | Requires the Table object to be passed
+**[Pile Class](#pileClass)** | Requires a Pile object to be passed
+**[Card Class](#cardClass)** | Requires a Card object to be passed
+**[Event Functions](#events)** | Special functions that receive variables from game events
 
 ----------
 
@@ -197,9 +207,9 @@ print qty
 | Argument | Type    |Description |
 |----------|---------|------------|
 | message | string | a customized message to display in the dialog box. |
-| buttonList | list | A list of **STRING** values specifying the labels of each choice button. |
-| colorList | list | a list of **STRING** values specifying the color of each button's background.  The color values MUST be in the #HEX color format. |
-| customButtons | list | **(OPTIONAL)** A list of **STRING** values specifying the labels for custom buttons at the bottom of the window. |
+| buttonList | list\<string> | A list of **STRING** values specifying the labels of each choice button. |
+| colorList | list\<string> | a list of **STRING** values specifying the color of each button's background.  The color values MUST be in the #HEX color format. |
+| customButtons | list\<string> | **(OPTIONAL)** A list of **STRING** values specifying the labels for custom buttons at the bottom of the window. |
 
 Displays a multiple-choice dialog box with a list of buttons that the user can choose from. Optional *customButton* confirmation-style buttons can also be defined which returns a special case.
 
@@ -225,7 +235,7 @@ NOTE: The colors list must be the exact same length as the choice list, as they 
 
 | Argument | Type    |Description |
 |----------|---------|------------|
-| properties | dictionary | A dictionary of property:value pairs that filter the viewable cards in the window. |
+| properties | dictionary\<string:string> | A dictionary of property:value pairs that filter the viewable cards in the window. |
 | operator | string | **(OPTIONAL)** Only accepts "and" or "or", as operators for the filtered list. |
 
 _This function is case insensitive_
@@ -520,7 +530,7 @@ print hand[0].name
 
 {INCOMPLETE}
 
-Read-only; dictionnary containing this player's counters. Keys are names (case-insensitive); Values are Counter object, that have two properties: name and value (settable).
+Read-only; dictionary containing this player's counters. Keys are names (case-insensitive); Values are Counter object, that have two properties: name and value (settable).
 If the counter name is a valid Python identifier, its value can be accessed directly from the [Player object](#playerClass).
 
 ```python
@@ -1430,7 +1440,298 @@ Returns the **INTEGER** height value of the card as defined in the [game definit
 
 Eliminates the card from the game.  This works the same way as creating cards through [table.create()](#tablecreate) with `persist = False`.  
 
-Note that this is irreversible, so cards that are deleted cannot be properly recovered.
+Note that this is irreversible, so cards that are deleted cannot be recovered.
+
+----------
+
+----------
+
+<a name="events" />
+# EVENT FUNCTIONS
+
+These are specialized functions that are executed when specific game events are triggered.  They all require the game event to be defined in the [``<events>``](definition.xml#wiki-events) tag of the game's [definition xml](definition.xml). For each event defined in the XML, you MUST include the correspondingly named function in your scripts file(s).
+
+The following events are listed by their XML EVENT NAME, as used in the `name` attribute in the `<event>` element. The name of the corresponding Python function is defined as you choose in the `action` attribute.  As an example:
+
+```xml
+<event name="OnMoveCards" action="moveCards" />
+```
+would use the OnMoveCards event, which would pass the appropriate variables to your python function
+
+```python
+def moveCards()
+```
+
+NOTE: The variables, if any, are passed IN THE ORDER WHICH THEY ARE LISTED HERE.
+
+ EVENT NAME | DESCRIPTION | VERSION ADDED
+----------|-------------|---------------
+[OnTableLoad](#ontableload) | Triggers when the table initally loads |
+[OnGameStart](#ongamestart) | Triggers  when the table initially loads, and after each game restart |
+[OnPlayerConnect](#onplayerconnect) | Triggers when a player reconnects to a game |
+[OnPlayerLeaveGame](#onplayerleavegame) | Triggers when a player leaves a game |
+[OnLoadDeck](#onloaddeck) | Triggers when a player loads a deck |
+[OnChangeCounter](#onchangecounter) | Triggers when a player adjusts one of their counters |
+[OnEndTurn](#onendturn) | Triggers when a player ends their turn |
+[OnTurn](#onturn) | Triggers when a player has interrupted the ending of a turn |
+[OnTargetCard](#ontargetcard) | Triggers when a player targets a card |
+[OnTargetCardArrow](#ontargetcardarrow) | Triggers when a player draws a target arrow between two cards |
+[OnMoveCards](#onmovecards) | Triggers when a player moves cards |
+[OnScriptedMoveCards](#onscriptedmovecards) | Triggers when a player moves cards |
+[OnPlayerGlobalVariableChanged](#onplayerglobalvariablechanged) | Triggers when a player's global variable changes |
+[OnGlobalVariableChanged](#onglobalvariablechanged) | Triggers when a global variable changes |
+[OnCardClick](#oncardclick) | Triggers when a player clicks a card |
+[OnCardDoubleClick](#oncarddoubleclick) | Triggers when a player double-clicks a card |
+[OnMarkerChanged](#onmarkerchanged) | Triggers when a card's markers change |
+
+
+
+<a name="ontableload" />
+## OnTableLoad
+
+This event triggers when the table is loaded up for the first time.  It will not trigger when you restart a game.
+
+It does not pass any variables.
+
+
+<a name="ongamestart" />
+## OnGameStart
+
+This event triggers when the table is initially loaded, as well as during a game restart.  It does not pass any variables.
+
+
+<a name="onplayerconnect" />
+## OnPlayerConnect
+
+**IN VERSIONS 3.1.0.1 AND UP**
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player that reconnected to the game. |
+
+
+This event triggers when a player successfully reconnects to the game.
+
+
+<a name="onplayerleavegame" />
+## OnPlayerLeaveGame
+
+**IN VERSIONS 3.1.0.1 AND UP**
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player leaving the game. |
+
+This event triggers when a player leaves the game, either through a disconnection, or by terminating the game window (intentionally or through a crash).
+
+NOTE that since the player is no longer in the game, parts of the [Player object](#playerClass)'s data may be unusable or missing.
+
+
+<a name="onloaddeck" />
+## OnLoadDeck
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player that loaded the deck. |
+| groups | list\<[Group object](#cardClass)> | List of groups that cards were added to. |
+
+
+This event triggers when a player loads a deck.  Note that the event does not know which cards were loaded, just the groups in which cards were loaded into.
+
+
+
+<a name="onchangecounter" />
+## OnChangeCounter
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player whose counter was changed. |
+| counter | [Counter object](#playercounters) | The counter that was changed. |
+| oldValue | integer | The original value of the counter. |
+
+
+This event triggers when a player's counter is changed.  It does not pass the player who performed the change.
+
+Since `counter` is a [Counter object](#playercounters), it can be directly manipulated.  For example, to return the the new value of the counter, use `player.counter`.
+
+
+
+<a name="onendturn" />
+## OnEndTurn
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player whose turn is ending. |
+
+
+This event triggers when the player turn changes, and passes the player who is ending their turn.
+
+
+
+
+<a name="onTurn" />
+## OnTurn
+
+(UNFINISHED, NEEDS VERIFICATION)
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) |  |
+
+
+This event triggers when a player interrupts the ending of a turn by toggling the yellow PAUSE symbol on the player tabs.
+
+TODO: Verify if the event passes the player who is pausing the turn, or the player whose turn is being paused.
+
+
+
+<a name="ontargetcard" />
+## OnTargetCard
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player targeting the card |
+| card | [Card object](#cardClass) | The card being targeted. |
+| isTargeted | boolean | True if the card was targeted, False if it was de-targeted. |
+
+
+This event triggers when a card is targeted, or de-targeted.  This will trigger for both the manual targetting (shift-click the card), and the python [`card.target()`](#cardtarget) function.
+
+
+<a name="ontargetcardarrow" />
+## OnTargetCardArrow
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player targeting the card |
+| fromCard | [Card object](#cardClass) | The card at the base of the arrow. |
+| toCard | [Card object](#cardClass) | The card at the point of the arrow. |
+| isTargeted | boolean | True if the arrow was drawn, False if it was removed. |
+
+
+This event triggers when a target arrow is drawn between fromCard and toCard.  This will trigger for both the manual targetting (shift-drag one card to the other), and the python [`card.targetArrow()`](#cardtarget) function.
+
+
+<a name="onplayerglobalvariablechanged" />
+## OnPlayerGlobalVariableChanged
+
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The owner of the global variable |
+| name | [Player object](#playerClass) | The name of the global variable |
+| oldValue | [Player object](#playerClass) | The original value of the variable |
+| value | [Player object](#playerClass) | The new value |
+
+This event triggers when a player's global variable gets changed via the python [`player.setGlobalVariable()`](#playersetglobalvariable) function.
+
+<a name="onglobalvariablechanged" />
+## OnGlobalVariableChanged
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| name | [Player object](#playerClass) | The name of the global variable |
+| oldValue | [Player object](#playerClass) | The original value of the variable |
+| value | [Player object](#playerClass) | The new value |
+
+This event triggers when a global variable gets changed via the python [`setGlobalVariable()`](#setglobalvariable) function.
+
+<a name="oncardclick" />
+## OnCardClick
+
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| card | [Card object](#cardClass) | The card being clicked |
+| mouseButton | integer | the mouse button which clicked the card |
+| keysDown | list<string> | A list of **STRING** key names |
+
+This event triggers whenever a card is clicked.  mouseButton is an integer value, with `1` being the left button and `2` being the right button.  keysDown is a list of all key names being held while the card is clicked.
+
+
+<a name="oncarddoubleclick" />
+## OnCardDoubleClick
+
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| card | [Card object](#cardClass) | The card being clicked |
+| mouseButton | integer | the mouse button which clicked the card |
+| keysDown | list<string> | A list of **STRING** key names |
+
+This event triggers whenever a card is double-clicked.  `mouseButton` is an **integer**, with `1` being the left button and `2` being the right button.  `keysDown` is a **list** of all key names being held while the card is clicked.
+
+
+<a name="onmarkerchanged" />
+## OnMarkerChanged
+
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| card | [Card object](#cardClass) | The card whose markers are changed |
+| markerName | string | the name of the marker being changed |
+| oldValue | integer | The old value of the marker |
+| newValue | integer | The new value of the marker |
+| isScriptChange | boolean | True if Python changed the values, False if manually changed |
+
+This event triggers whenever a marker's value is changed on a card.  Note that markerName is a string and not a Marker object, however the marker object can be returned by
+
+```python
+card.markers[markerName]
+```
+
+Note that the isScriptChange parameter can be used to identify if the marker was manually changed by a player, of if Python changed the value.
+
+
+<a name="onmovecards" />
+## OnMoveCards
+
+| Parameter | Type    |Description |
+|----------|---------|------------|
+| player | [Player object](#playerClass) | The player moving the cards |
+| cards | list\<[Card object](#cardClass)> | the cards being moved |
+| fromGroups | list\<[Group object](#groupClass)> | the original groups of the cards |
+| toGroups | list\<[Group object](#groupClass)> | the new groups for the cards |
+| oldIndexs | list\<integer> | the original z-indexes of the cards |
+| indexs | list\<integer> | the new z-indexes of the cards |
+| oldX | list\<integer> | the old X coordinates of the cards |
+| oldY | list\<integer> | the old Y coordinates of the cards |
+| x | list\<integer> | the new X coordinates of the cards |
+| y | list\<integer> | the new Y coordinates of the cards |
+| highlights | list\<string> | the original highlight colors on the cards |
+| markers | list\<dictionary> | the original marker dictionaries on the cards |
+| isScriptMove | boolean | True of the cards moved via Python, False if manually moved |
+
+This event triggers when one or more cards are simultaneously moved from one location to another. As cards in a selection can be moved simultaneously, the parameters `cards` `fromGroups` `toGroups` `oldIndexs` `indexs` `oldX` `oldY` `X` `Y` `highlights` and `markers` are all passed as lists in a single trigger.  This will require the function to iterate through the lists to match up all values.
+
+An example of iterating through the lists, while matching the variables to the list index of the card:
+
+```python
+def moveCardFunction(player, cards, fromGroups, toGroups, oldIndexs, oldX, oldY, X, Y, highlights, markers, isScriptMove):
+	index = 0
+	for card in cards:
+		oldCoords = (oldX[index], oldY[index])
+		newCoords = (X[index], Y[index])
+		group = toGroups[index]
+		highlight = highlights[index]
+		notify("{} moves {} to {}.".format(player, card, group))
+			>>> "Janson moves Ace of Spades to Deck"
+		index += 1
+```
+
+NOTE: the `highlight` list items will be in a **STRING** HEX (#rrggbb) color format, or None if no highlight is currently on the card.
+
+The `marker` list items will be in a **STRING** equivalent of the [Marker object](#cardmarkers), and will need to be converted to the marker dictionary via eval()
+
+<a name="onscriptedmovecards" />
+## OnScriptedMoveCards
+
+(see previous)
+
+
+----------
+
+----------
 
 # EXTRA STUFF
 
