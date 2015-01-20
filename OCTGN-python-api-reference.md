@@ -10,35 +10,41 @@ This documents the Python API to be used in OCTGN's scripting engine.  There are
 **[Card Class](#cardClass)** | Requires a Card object to be passed
 **[Event Functions](#events)** | Special functions that receive variables from game events
 
+
+**CHANGE LOG**
+
+2015-01-19 askCard accepts lists of cards
+2015-01-19 added askString, card.size
 ----------
 
 <a name="globalClass"/>
 # GLOBAL CLASS
- FUNCTION | DESCRIPTION | VERSION ADDED   
+ FUNCTION | DESCRIPTION | LAST REVISION   
 ----------|-------------|---------------
- [askCard()](#askcard) | Shows a dialog box of cards for the user to choose | UPDATED 3.1.139 (TBA)
- [askChoice()](#askchoice) | Shows a dialog box with multiple buttons that the user can choose from | 3.1.35 27/05/2013
+ [askCard()](#askcard) | Shows a dialog box of cards for the user to choose | 2015/01/19 3.1.159
+ [askChoice()](#askchoice) | Shows a dialog box with multiple buttons that the user can choose from | 2013/05/27 3.1.35
  [askInteger()](#askinteger) | Creates a dialog box to input a number |
  [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
+ [askString()](#askstring) | Creates a dialog box to input a string | 2015/01/19 3.1.159
  [confirm()](#confirm) | Creates a yes/no dialog box |
  [gameVersion](#gameversion) | Returns the game definition's current version |
  [getGlobalVariable()](#getglobalvariable) | Returns the value of a game-defined global variable |
- [getSetting()](#getsetting) | Returns a saved game setting | 3.1.56 30/07/2013
+ [getSetting()](#getsetting) | Returns a saved game setting | 2013/07/30 3.1.56
  [mute()](#mute) | Mute's OCTGN's automatic chat log notifications |
  [notify()](#notify) | Sends a notification message to all players |
  [openUrl()](#openurl) | Opens the URL in your default browser |
- [getPlayers()](#getplayers) | Returns a list of all players in the game | 3.1.110 22/11/2013
+ [getPlayers()](#getplayers) | Returns a list of all players in the game | 2013/11/22 3.1.110
  [playSound()](#playsound) | Plays a pre-defined sound file |
- [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 3.1.87 08/09/2013
- [resetGame()] (#resetgame) | Reset the game | 3.1.127 ??/??/?? (Implementing Soon)
+ [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 2013/09/08 3.1.87
+ [resetGame()](#resetgame) | Reset the game | 3.1.127 ??/??/?? (Implementing Soon)
  [rnd()](#rnd) | Generates a random number between two integers |
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
- [setSetting()](#setsetting) | Saves a game setting | 3.1.56 30/07/2013
+ [setSetting()](#setsetting) | Saves a game setting | 2013/07/30 3.1.56
  [turnNumber()](#turnnumber) | Returns the internal turn count |
  [version](#version) | Returns OCTGN's current version |
  [webRead()](#webread) | Reads the contents of a URL and the HTTP status code |
  [whisper()](#whisper) | Sends a notification message to the local player |
- [update()](#update) | Forces the Python engine to wait until OCTGN's queued networking processes are finished. | 3.1.92 11/09/2013
+ [update()](#update) | Forces the Python engine to wait until OCTGN's queued networking processes are finished. | 2013/09/11 3.1.92
 
 <a name="mute" />
 ## mute()
@@ -165,13 +171,14 @@ print choice
 >>> False
 ```
 
+
 <a name="askinteger" />
-## askInteger(message, defaultValue)
+## askInteger(message, defaultAnswer)
 
 | Argument | Type    |Description |
 |----------|---------|------------|
 | message | string | a customized message to display in the dialog box. |
-| defaultValue | integer | the default number to display in the input box. |
+| defaultAnswer | integer | the default number to display in the input box. |
 
 Displays a dialog box with the message, and an input box to enter in a **POSITIVE INTEGER** value.
 
@@ -183,6 +190,27 @@ if count == None: return
 print count
 >>> 10
 ```
+
+
+<a name="askString" />
+## askString(message, defaultAnswer)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| message | string | a customized message to display in the dialog box. |
+| defaultAnswer | string | the default word to display in the input box. |
+
+Displays a dialog box with the message, and an input box to enter in a **STRING** value.
+
+Returns the inputted **STRING**, or **None** if the user closes the window instead.
+
+```python
+name = askString("What is your name?", "Bob")
+if name == None: return
+print name
+>>> "Greg"
+```
+
 
 <a name="askmarker" />
 ## askMarker()
@@ -227,16 +255,17 @@ print choice
 NOTE: The colors list must be the exact same length as the choice list, as they correspond to the same indexes.  If the lengths are different, then the colors will not appear.
 
 <a name="askcard" />
-## askCard(properties, operator = "and")
+## askCard(properties = {}, operator = None, title = "Choose card") / askCard(cardList, question = None, title = "Choose card")
 
 **IMPORTANT**: askCard() is now an overloaded method which behaves differently depending on if you pass a **List** or a **Dictionary** as its first parameter.  This API documentation will detail both cases individually.
 
-###METHOD 1: Dictionary of property values
+### METHOD 1: Dictionary of property values
 
 | Argument | Type    |Description |
 |----------|---------|------------|
 | properties | dictionary\<string:string> | A dictionary of property:value pairs that filter the viewable cards in the window. |
 | operator | string | **(OPTIONAL)** Only accepts "and" or "or", as operators for the filtered list. |
+| title | string | **(OPTIONAL)** A custom title to give to the dialog box. |
 
 _This function is case insensitive_
 
@@ -249,6 +278,8 @@ The *properties* parameter should follow the proper Python syntax for dictionari
 Dictionary Values are the property value you wish to match.  They can be a **STRING**, or a **LIST** of **STRINGS**.  If a **List** is used, askCard will match any of the strings in the list (using OR operator).
 
 The optional *operator* parameter defines how multiple properties are filtered, and only accepts "or" and "and". It will default to "and" if no operator is given.
+
+The optional *title* is a **STRING** title given to the dialog box.  The default value is "Choose card".
 
 **Example:** Shows only cards where `Color` == `Red` and `Rank` == `Queen`
 ```python
@@ -273,8 +304,14 @@ card, quantity = askCard({"Color":"Red","Rank":["Queen", "King"]}, "and")
 | Argument | Type    |Description |
 |----------|---------|------------|
 | cardList | List | A list of [Card object](#cardClass)s to select from |
+| question | string | **OPTIONAL** text to display inside the dialog box. |
+| title | string | **(OPTIONAL)** A custom title to give to the dialog box. |
 
 Creates a dialog box displaying images of all the cards in the ordered **List** cardList.
+
+If a *question* is specified, that text will display in the dialog box, above the displayed card images.
+
+The optional *title* is a **STRING** title given to the dialog box.  The default value is "Choose card".
 
 Returns the [Card object](#cardClass) of the selected card.
 
@@ -282,7 +319,9 @@ WARNING: The dialog box will ignore any cards in the list that the player does n
 
 **Example:** 
 ```python
-card = askCard([c for c in me.Discard])
+card = askCard([c for c in me.Discard], "These cards are in your discard pile:", "Select a Card" )
+return card
+ >> "Three of Hearts"
 ```
 
 <a name="getplayers" />
@@ -479,7 +518,7 @@ The Player class provides case-insensitive dynamic properties as shortcuts to ga
 When scripts are to refer to the local player, ALWAYS use ``me``.
 
 
- FUNCTION | DESCRIPTION | VERSION ADDED
+ FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [color](#playercolor) | Returns the color associated with that player |
 [counters](#playercounters) | Returns dictionary of all the player's counters and their values |
@@ -640,13 +679,13 @@ Note that you can't modify this collection directly, use `card.moveTo()` and `ca
 
 The``<groupaction>` game action defined by the game definition will pass the Group object that the action is executed from as a parameter.  However, the bulk of these calls get filtered down to either the [Table class](#tableClass), [Hand class](#handClass), or [Pile class](#pileClass), depending on what group the function was executed from.
 
- FUNCTION | DESCRIPTION | VERSION ADDED
+ FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [name](#groupname) | Returns the group's name. |
 [player](#groupplayer) | Returns the owner of the group. |
 [random()](#grouprandom) | Returns a random card inside the group. |
-[controller](#groupcontroller) | Returns the active controller of the group. | 3.1.92 12/09/2013
-[setController()](#groupsetcontroller) | Sets the active controller of the group. | 3.1.92 12/09/2013
+[controller](#groupcontroller) | Returns the active controller of the group. | 2013/09/12 3.1.92
+[setController()](#groupsetcontroller) | Sets the active controller of the group. | 12/09/2013 3.1.92
 [visibility](#groupvisibility) | Return the visibility of the group | 3.1.127 ??/??/?? (Implementing Soon)
 [setVisibility](#groupsetvisibility) | Sets the visibiliy of the group | 3.1.127 ??/??/?? (Implementing Soon)
 [viewers](#groupviewers) | Returns a list of players who can see the group | 3.1.127 ??/??/?? (Implementing Soon)
@@ -750,13 +789,13 @@ All API functions in the Table Class require the Table object to be specified.
 
 The `<groupaction>` game action defined by the game definition will pass the Table object to the python function as a parameter, if the action is being executed from the Table.
 
- FUNCTION | DESCRIPTION | VERSION ADDED
+ FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [create()](#tablecreate) | creates new cards onto the table, then Returns those cards |
 [offset()](#tableoffset) | Returns a new tuple (x,y) slightly offset from the input (x,y) |
 [isTwoSided()](#tableistwosided) | Returns TRUE if 'Use Two-Sided Table" was enabled. |
 [isInverted()](#tableisinverted) | Returns TRUE if if the table is inverted at the given y coordinate |
-[setBoardImage()](#tablesetboardimage) | Changes the Board Image of the table | 3.1.69 17/08/2013
+[setBoardImage()](#tablesetboardimage) | Changes the Board Image of the table | 2013/08/17 3.1.69
 
 <a name="tablecreate" />
 ## table.create(guid, x, y, quantity = 1, persist = False)
@@ -858,7 +897,7 @@ All Piles are specifically defined in the Game Definition, and none are included
 
 The `<groupaction>` game action defined by the game definition will pass the Pile object to the python function as a parameter, if the action is being executed from a Pile.
 
- FUNCTION | DESCRIPTION | VERSION ADDED
+ FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [top()](#piletop) | Returns top [Card object](#cardClass) in the pile if count = None, else a list of top 'count' cards.  |
 [bottom()](#pilebottom)  | Returns bottom [Card object](#cardClass) in the pile if count = None, else a list of bottom 'count' cards. |
@@ -943,7 +982,7 @@ All API functions in the Card Class require a Card object to be specified.
 
 The ```<cardaction>``` game action defined by the game definition will pass the Card object to the python function as a parameter, if the action is being executed from a card (in any location).
 
- FUNCTION | DESCRIPTION | VERSION ADDED
+ FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [name](#cardname) | Returns the chat-hoverable name of the card |
 [model](#cardmodel) | Returns the GUID of the card |
@@ -954,8 +993,10 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [markers](#cardmarkers) | Returns a DICTIONARY of all markers which can be edited via python. |
 [isFaceUp](#cardisfaceup) | Returns or Sets the card's visibility status. |
 [alternate](#cardalternate) | Returns the 'type' string (from the set XML) if a card is in an Alternate form, else "". |
+[anchor](#cardanchor) | Anchors the card to the table, preventing players from manually moving it | 2015/01/14 3.1.157
+[size](#cardsize) | Returns the name of the card's current custom size | 2015/01/19 3.1.159
 [alternates()](#cardalternates) | Returns a LIST of all Alternate forms of the card, identified by their 'type' string. |
-[alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. | 3.1.35 24/05/2013  
+[alternateProperty()](#cardalternateproperty) | Returns a property value from an alternate form of the card. | 2013/05/24 3.1.35
 [switchTo()](#cardswitchto) | Switches a card to the specified Alternate form |
 [highlight](#cardhighlight) | Returns or Sets the current highlight color as a string in #HEX color format. |
 [orientation](#cardorientation) | Returns or Sets the current rotation of a card in 90 degree intervals. |
@@ -969,14 +1010,13 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [setIndex()](#cardsetindex) | Sets the current index (z-value) of the card in a group. |
 [select()](#cardselect) | Adds the card to the current selection. |
 [target()](#cardtarget) | Targets the card, or removes target if active = False. |
-[anchor](#cardanchor) | Anchors the card to the table, preventing players from manually moving it | 3.1.157 14/01/2015
 [targetedBy](#cardtargetedby) | Returns the player OBJECT who is targeting the card. |
 [width()](#cardwidth) | Returns the card's width as defined by the game. |
 [height()](#cardheight) | Returns the card's height as defined by the game. |
 [sendToBack()](#cardsendtoback) | Sends the card behind all other cards on the TABLE ONLY |
 [sendToFront()](#cardsendtofront) | Sends the card in front of all other cards on the TABLE ONLY |
 [peek()](#cardpeek) | Reveals the identity of the card to the local player while keeping it face-down. |
-[delete()](#carddelete) | Eliminates the card from the game. | 3.1.91 10/9/2013
+[delete()](#carddelete) | Eliminates the card from the game. | 2013/09/10 3.1.91
 
 <a name="cardmodel" />
 ## card.model
@@ -1092,6 +1132,12 @@ alternate = card.alternate
 print alternate
 >>> ''
 ```
+
+<a name="cardsize" />
+## card.size
+
+Returns the **STRING** identifier name assigned to the card's custom size.  If the card is using the default card size, it returns "default".
+
 
 <a name="cardalternates" />
 ## card.alternates()
@@ -1487,7 +1533,7 @@ def moveCards()
 
 NOTE: The variables, if any, are passed IN THE ORDER WHICH THEY ARE LISTED HERE.
 
- EVENT NAME | DESCRIPTION | VERSION ADDED
+ EVENT NAME | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
 [OnTableLoad](#ontableload) | Triggers when the table initally loads |
 [OnGameStart](#ongamestart) | Triggers  when the table initially loads, and after each game restart |
