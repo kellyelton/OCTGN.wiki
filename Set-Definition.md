@@ -43,6 +43,7 @@ Inside of that you are allowed `cards` lists. A `cards` list looks like this
 Inside of a `cards` list are `card`'s. These are the attributes for a `card`(all are required)
 * `id` - [GUID](http://www.guidgenerator.com/online-guid-generator.aspx) of the card. Must not be the same as any other `card`.
 * `name` - Name of the card. Can be anything you like.
+* `size` - the name of the custom card size used by this card, as defined in the game definition's `<game><card><size>` tag
 
 Inside of a `card` element, you can have `property`'s. Here are the required attributes for a `property`
 * `name` - Name of the property. Must have already been defined in the [Game Definition](Game Definition)
@@ -59,7 +60,7 @@ Here is an example
 
 ```xml
   <cards>
-    <card id="50d634aa-9aed-4583-81d6-c3097c090271" name="jim">
+    <card id="50d634aa-9aed-4583-81d6-c3097c090271" name="jim" size="Wide Card" >
         <property name="fruit" value="banana"/>
         <property name="stamina" value="1"/>
     </card>
