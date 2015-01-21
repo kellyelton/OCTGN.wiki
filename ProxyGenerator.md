@@ -4,7 +4,9 @@ Missing some small explanations but should be complete.
 
 The proxy generator.
 
-##Table of contents
+## Table of contents
+
+
 1. [Overview](ProxyGenerator#wiki-overview)  
 2. [Block Elements](ProxyGenerator#wiki-block-elements)   
 2.1. [Location element](ProxyGenerator#wiki-location-element)  
@@ -32,6 +34,43 @@ The proxy generator.
 3.6.2.3 [Default element](ProxyGenerator#wiki-default-element)  
 3.6.3 [Value constants](ProxyGenerator#wiki-value-constants)  
 4. [Example XML](ProxyGenerator#wiki-example-xml)  
+
+### Structure
+
+* [`<templates>`](ProxyGenerator#wiki-templates)
+ * `<blocks>`
+   * [`<block type="overlay" >`](ProxyGenerator#wiki-block-elements)   
+     * [`<location>`](ProxyGenerator#wiki-location-element)
+    * [`<block type="text" >`](ProxyGenerator#wiki-block-elements)   
+      * [`<location>`](ProxyGenerator#wiki-location-element)
+      * [`<text>`](ProxyGenerator#wiki-text-element)
+      * [`<border>`](ProxyGenerator#wiki-border-element)
+      * [`<wordwrap>`](ProxyGenerator#wiki-wordwrap-element)
+ * [`<template>`](ProxyGenerator#wiki-template-element)
+   * [`<matches>`](ProxyGenerator#wiki-matches-element)
+	   * [`<match>`](ProxyGenerator#wiki-match-element)
+    * [`<overlayblocks>`](ProxyGenerator#wiki-overlayblocks-element)
+	   * [`<link>`](ProxyGenerator#wiki-link-element)
+	   * [`<conditional>`](ProxyGenerator#wiki-conditional-element)
+		   * [`<switch>`](ProxyGenerator#wiki-switch-element)
+			   * [`<case>`](ProxyGenerator#wiki-case-element)
+				   * [`<link>`](ProxyGenerator#wiki-link-element)
+			   * [`<default>`](ProxyGenerator#wiki-default-element)
+				   * [`<link>`](ProxyGenerator#wiki-link-element)
+	   * [`<conditional>`](ProxyGenerator#wiki-conditional-element)
+		   * [`<if>`](ProxyGenerator#wiki-if-element)
+			  * [`<link>`](ProxyGenerator#wiki-link-element)
+		   * [`<elseif>`](ProxyGenerator#wiki-elif-element)
+			  * [`<link>`](ProxyGenerator#wiki-link-element)
+		   * [`<else>`](ProxyGenerator#wiki-else-element)
+			  * [`<link>`](ProxyGenerator#wiki-link-element)
+	   * [`<artoverlay>`](ProxyGenerator#wiki-artoverlay-element)
+	     * [`<location>`](ProxyGenerator#wiki-location-element)
+	     * [`<size>`](ProxyGenerator#wiki-size-element)
+    * [`<textblocks>`](ProxyGenerator#wiki-textblocks-element)
+	   * [`<link>`](ProxyGenerator#wiki-link-element)  
+	     * [`<property>`](ProxyGenerator#wiki-property-element)
+
 
 ##Overview
 
@@ -103,6 +142,16 @@ Attributes:
 <location x="0" y="0" rotate="0" altrotate="False" flip="False" />
 ```
 
+NOTE: for artoverlay location elements, only x and y are used.
+
+###Size element 
+Attributes:  
+1. **height** Mandatory attribute. The placement of the block on the _x_ axis.  
+2. **width** Mandatory attribute. The placement of the block on the _y_ axis.
+```xml
+<size height="50" width="75" />
+```
+
 ###Text element  
 Attributes:  
 1. **color** Mandatory attribute. The color of the text in a html color format. The # at start of the color code is mandatory.  
@@ -169,6 +218,8 @@ Attributes:
 <match name="propertyName" value="thepropertyValue" />
 ```
 
+NOTE: you can match to custom card sizes by using "CardSizeName", "CardSizeHeight", or "CardSizeWidth" for the **name** attribute.
+
 ###Overlayblocks element  
 Overlayblocks contains the various [Link element](ProxyGenerator#wiki-link-element) and/or [Conditional element](ProxyGenerator#wiki-conditional-element) to include images to be overlayed on the based template image.  
 The [Link element](ProxyGenerator#wiki-link-element)s that are included should only link to [Block Elements](ProxyGenerator#wiki-block-elements) that are linking to images.  
@@ -210,6 +261,11 @@ Attributes:
 ```
 Note: format places the property in the location of the {} in the format attribute. format attributes that do not have the {} in them get ignored.  
 
+###Artoverlay element
+
+The art overlay is a specialized overlayBlock which displays the art crop for the card.  Art crops are images, typically the card's artwork, which are placed over the proxy image to provide a more realistic looking proxy card.  Art crop images are stored in the /Cards/Crops in the imageDatabase's SetGUID folder.
+
+Artoverlay has no attributes, and contains the [Location element](ProxyGenerator#wiki-location-element) and [Size element](ProxyGenerator#wiki-size-element) as children elements.  Location is the top-left coordinate of where the image starts, and Size defines the height and width of the art box.  The image will stretch to fit within the specified dimensions.
 
 ####Linebreak characters
 Linebreak character from property data:  
