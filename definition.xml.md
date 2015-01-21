@@ -173,21 +173,66 @@ NOTE: The global variables are always stored as a string, and must be converted 
 
 ##  9. <a name="card">`<card>`</a>
 
-The <card> tag defines the appearance and content fields of the game cards. The following attributes are available:
 
-* back (An image resource for the card back)
-* front (An image resource for the default card front)
-* width (The width in mm of the card)
-* height (The height in mm of the card)
-* cornerRadius (The rounded corners radius of the card, in mm. Optional and defaults to 0 - square corners)
+```xml
+  <card back="cards/back.jpg" front="cards/front.jpg" width="63" height="88" cornerRadius="2">
+    <property name="Cost" type="String" />
+    <property name="Type" type="String" textKind="Tokens" />
+    <property name="Rarity" type="String" ignoreText="True" textKind="Enum" />
+    <property name="Number" type="Integer" />
+	<size name="Wide Card" width="126" height="88" back="cards/backwide.jpg" front="cards/frontwide.jpg" cornerRadius="14"/>
+  </card>
+```
 
-The content fields which contain information like cost to play, rules, rarity, or anything else the game needs are defined by tags. A field "name" is always implicitly defined by OCTGN. The following attributes are available:
 
-* name (The name of the property. ie "Cost", "Rules" etc..) (#Note: Valid name characters are in the ranges: a-zA-Z0-9 - _)
-* type (The data type of the property. Known values are "String" and "Integer".)
-* ignoreText (Boolean: true/false, defaults to false and applies only to String types. Indicates whether this field is ignored when during non-specific searches, e.g. filter inside a group window.)
-* textKind (Free (default)/Tokens/Enum. Helps OCTGN treat String properties correctly. Free is any text, and will not appear as a filter in the sealed deck editor; Tokens means that the property contains space-separated values (e.g. card type may be "Beastfolk Warrior", or color may be "Blue Yellow"); Enum means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").)
-* hidden (optional, defaults to False.  If set to True, that property is not visible in the deck editor.)
+The `<card>` tag defines the appearance and content fields of the game cards. The following attributes are available:
+
+| Attribute | Description | Accepted Values
+| --- | --- | ---
+| width | The width in mm of the card | any **INTEGER** value
+| height | The height in mm of the cad |any **INTEGER** value
+| front | the image resource for the unloaded front of the card | root filepath to the image
+| back | the image resource for the back of the card | root filepath to the image
+| cornerRadius | The rounded corners radius of the card, in mm. Optional and defaults to 0 - square corners | any **INTEGER** value
+
+`<card>` also includes the `<property>` and `<size>` child tags:
+
+### `<property>`
+
+Each custom card property used in the set definitions require a `<property>` tag to define them.  The following attributes
+
+which contain information like cost to play, rules, rarity, or anything else the game needs are defined by tags. A field "name" is always implicitly defined by OCTGN. The following attributes are used:
+
+| Attribute | Description | Accepted Values
+| --- | --- | ---
+| name | The name of the property, i.e. "Cost", "Rules" | any **String** value; a-z A-Z 0-9 - _
+| type | The datatype of the property | "String" , "Integer"
+| ignoreText | Boolean; if True the property is hidden from python searches | "True" , "False" (default)
+| textKind | Defines how string properties are sorted in the Sealed deck editor | "Free" (default), "Tokens", "Enum"
+| hidden | Boolean; if True the property column is hidden from the deck editor | "True", "False" (default)
+
+NOTES: 
+* ignoreText will only hide String properties from python functions such as askCard() textKind="Tokens"
+
+* textKind="Free" is any text, and will not appear as a filter in the sealed deck editor.
+* textKind="Tokens" means that the property contains space-separated values (e.g. card type may be "Human Warrior", or color may be "Blue Yellow").  Each individual value will be its own searchable item.
+* textKind="Enum" means the string is a restricted set of possible values (e.g. rarity is "Rare", "Common" or "Uncommon").  The whole string will be a searchable item.
+
+### `<size>`
+
+Defines all custom card sizes used by the game, which allows your cards to be different sizes in a game.  The attributes are similar to those in the `<card>` tag
+
+| Attribute | Description | Accepted Values
+| --- | --- | ---
+| name | the name identifier used to flag cards with this custom size | any **STRING** value; a-z A-Z 0-9 - _
+| width | The width in mm of the card | any **INTEGER** value
+| height | The height in mm of the cad |any **INTEGER** value
+| front | the image resource for the unloaded front of the card | root filepath to the image
+| back | the image resource for the back of the card | root filepath to the image
+| cornerRadius | The rounded corners radius of the card, in mm. Optional and defaults to 0 - square corners | any **INTEGER** value
+
+
+
 
 ##  10. <a name="table">`<table>`</a>
 
