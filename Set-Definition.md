@@ -22,7 +22,7 @@ We will refer to this package as `SetPackage1`. Once you are complete with `SetP
 
 # set.xml
 
-For an example on how to write a `set.xml`, check out the [Dominoes set.xml](https://github.com/kellyelton/dominoes/blob/master/dominoes.o8s/cards.xml)
+For an example on how to write a `set.xml`, check out the [Dominoes set.xml](https://raw.githubusercontent.com/kellyelton/dominoes/master/dominoes.o8g/Sets/Dominoes/set.xml)
 
 The root element of a `set.xml` is the `set` element. These are the attributes(all are required)
 * `name` - Name of the set. Can be whatever you like
