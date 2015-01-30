@@ -11,7 +11,7 @@ This documents the Python API to be used in OCTGN's scripting engine.  There are
 **[Event Functions](#events)** | Special functions that receive variables from game events
 
 
-**CHANGE LOG**
+**CHANGES MADE TO API FUNCTIONS**
 
 * 2015-01-19 askCard accepts lists of cards
 * 2015-01-19 added askString, card.size
