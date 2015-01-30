@@ -37,7 +37,7 @@ This documents the Python API to be used in OCTGN's scripting engine.  There are
  [getPlayers()](#getplayers) | Returns a list of all players in the game | 2013/11/22 3.1.110
  [playSound()](#playsound) | Plays a pre-defined sound file |
  [remoteCall()](#remotecall) | Invokes a function remotely for a specific player | 2013/09/08 3.1.87
- [resetGame()](#resetgame) | Reset the game | 3.1.127 ??/??/?? (Implementing Soon)
+ [resetGame()](#resetgame) | Reset the game | 2014/12/20 3.1.127
  [rnd()](#rnd) | Generates a random number between two integers |
  [setGlobalVariable()](#setglobalvariable) | Sets the value of a game-defined global variable |
  [setSetting()](#setsetting) | Saves a game setting | 2013/07/30 3.1.56
