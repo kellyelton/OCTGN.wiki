@@ -12,7 +12,7 @@ This documents the Python API to be used in OCTGN's scripting engine.  There are
 
 
 **CHANGE LOG**
-
+* 2015-01-30 resetgame() function notes cleaned up
 * 2015-01-19 askCard accepts lists of cards
 * 2015-01-19 added askString, card.size
 
