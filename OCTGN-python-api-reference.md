@@ -12,7 +12,7 @@ This documents the Python API to be used in OCTGN's scripting engine.  There are
 
 
 **CHANGE LOG**
-* 2015-01-30 resetgame() function notes cleaned up
+
 * 2015-01-19 askCard accepts lists of cards
 * 2015-01-19 added askString, card.size
 
@@ -27,12 +27,14 @@ This documents the Python API to be used in OCTGN's scripting engine.  There are
  [askInteger()](#askinteger) | Creates a dialog box to input a number |
  [askMarker()](#askmarker) | Shows a dialog box so that the user can choose a marker type and quantity |
  [askString()](#askstring) | Creates a dialog box to input a string | 2015/01/19 3.1.159
+ [currentGameName()](#currentgamename) | returns the user-defined name for this game |
  [confirm()](#confirm) | Creates a yes/no dialog box |
  [gameVersion](#gameversion) | Returns the game definition's current version |
  [getGlobalVariable()](#getglobalvariable) | Returns the value of a game-defined global variable |
  [getSetting()](#getsetting) | Returns a saved game setting | 2013/07/30 3.1.56
  [mute()](#mute) | Mute's OCTGN's automatic chat log notifications |
  [notify()](#notify) | Sends a notification message to all players |
+ [notifyBar()](#notify) | Sends a notification message to all players |
  [openUrl()](#openurl) | Opens the URL in your default browser |
  [getPlayers()](#getplayers) | Returns a list of all players in the game | 2013/11/22 3.1.110
  [playSound()](#playsound) | Plays a pre-defined sound file |
@@ -63,16 +65,33 @@ This function is useful if you want to use your own chat log notifications for f
 
 Sends a customized message to the chat log of all players.  You can use Python's `str.format()` method to include variables in the string.
 
-If you pass a [Player object](#playerClass) as a variable, OCTGN will replace it with the player's nickname.  If you pass a [Card object](#cardClass), OCTGN will replace it with the card's name, and you can 'Hover' over the name to display the card's image.
+If you pass a [Player object](#playerClass) as a variable, OCTGN will replace it with the player's nickname.  If you pass a [Card object](#cardClass), OCTGN will replace it with the card's name, and you can 'Hover' over the name to preview the card's image.
 
 ```python
 notify("{} plays {} from his hand.".format(me, card))
 >>> "Joe plays Ace of Spades from his hand."
 ```
+
+**Important:** Some users have reported that OCTGN will crash if you start a notify message with a line break `\n`. To prevent unnecessary crashes, it is recommended to add whitespace in front of the line break..
+
+<a name="notifyBar"/>
+## notifyBar(color, message)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| color | string | the font color for the message, MUST be in the #HEX color format. |
+| message | string | a customized message to send to the chat log of all players. |
+
+Sends a customized message to the alert bar above the playtable.  This is only seen by the local player, use [remoteCall()](#remotecall) to send to other players.  
+
+If you pass a [Player object](#playerClass) as a variable, OCTGN will replace it with the player's nickname.  If you pass a [Card object](#cardClass), OCTGN will replace it with the card's name, and you can 'hover' over the name to preview the card's image.
+
+```python
+notifyBar("#FF0000", "{} plays {} from his hand.".format(me, card))
+>>> "Joe plays Ace of Spades from his hand."
+```
+
 <a name="whisper" />
-
-**Important:** It's been discovered that one some user's PC, OCTGN will crash if you start a notify with a linebreak '\n'. If you want to start your message with a linebreak, add a whitespace in front.
-
 ## whisper(message)
 
 | Argument | Type    |Description |
@@ -153,6 +172,17 @@ Read-only: Returns the current turn number as an **INTEGER** (from the internal 
 turn = turnNumber()
 print turn
 >>> 7
+```
+
+<a name="currentgamename" />
+## currentGameName()
+
+Read-only: Returns the name that the hosting player gave to the currently hosted game.
+
+```python
+name = currentGameName()
+print name
+>>> "Beginners Game: No Pros!"
 ```
 
 <a name="confirm" />
@@ -505,7 +535,10 @@ This function forces any networked based functionality executed by previous line
 <a name="playerClass" />
 # PLAYER CLASS
 
-All API functions in the Player Class require a Player object to be specified.
+All API functions in the Player Class require a Player object to be specified.  Player objects are indexed in OCTGN by their **INTEGER** `_id` value, which is assigned whenever the Player object is created.
+
+
+Python can return the Player object using `Player(_id)`, making the `_id` integer value useful for storing player information with functions such as `setGlobalVariable()`.
 
 The Player class provides case-insensitive dynamic properties as shortcuts to game-defined piles and counters, assuming their names contains some invalid symbol such as a dot or a space)
 
@@ -514,13 +547,14 @@ The Player class provides case-insensitive dynamic properties as shortcuts to ga
     me.score --> me.counters['Score']
 ```
 
-``players`` is an unordered list of all Player objects on the table.  ``players[0]`` is ALWAYS the local player, and is shortcutted by using ``me`` as the player object. For example, ``players[0].name`` == ``me.name`` == ``"your name"``
+``players`` is an unordered list of all Player objects that existed when the game was created.  ``players[0]`` is ALWAYS the local player, and is shortcutted by using ``me`` as the player object. For example, ``players[0].name`` == ``me.name`` == ``"your name"``.  Note that a player that leaves the game will still retain their Player object in `players`, and will cause errors when the list is used.
 
 When scripts are to refer to the local player, ALWAYS use ``me``.
 
 
  FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
+[_id](#playerid) | Returns the unique identifier for the player |
 [color](#playercolor) | Returns the color associated with that player |
 [counters](#playercounters) | Returns dictionary of all the player's counters and their values |
 [getGlobalVariable()](#playergetglobalvariable) | Returns the value of a player's game-defined global variable |
@@ -531,6 +565,18 @@ When scripts are to refer to the local player, ALWAYS use ``me``.
 [piles](#playerpiles) | Returns dictionary of all the player's piles and their OBJECTS for manipulations |
 [setActivePlayer()](#playersetactiveplayer) | Passes the Active Turn status to another player. |
 [setGlobalVariable()](#playersetglobalvariable) | Sets the LOCAL PLAYER ONLY's game-defined global variable. |
+
+
+<a name="playerid" />
+## player._id
+
+Returns the unique **INTEGER** identity value assigned to the [Player object](#cardClass).  This identifier is generated by OCTGN when the Player object is created.  The player with `_id` of 1 is always the hosting player.
+
+```python
+id = player._id
+print id
+>>> 1
+```
 
 <a name="playername" />
 ## player.name
@@ -778,6 +824,30 @@ Adds the player to the list of players who can see the cards in the group.
 
 Removes the player from the list of players who can see the cards in the group.
 
+<a name="groupcreate" />
+## group.create(guid, quantity = 1)
+
+| Argument | Type    |Description |
+|----------|---------|------------|
+| guid | string | The GUID of the card you want to create |
+| quantity | integer | **(OPTIONAL)** The number of cards to create (defaults to 1) |
+
+This method will create a card in the group with the specified arguments.  It also returns the [Card object](#cardClass) (or list of Card objects if quantity is greater than 1) of the newly-created card(s).
+
+Cards created through `group.create()` will always persist when moved out of the group.  Use [`card.delete()`](#carddelete) to delete the card if necessary.
+
+If the GUID doesn't exist in the database, or quantity is 0, this method will return `None` instead.
+
+NOTE: to create cards on the table, use [`table.create()`](#tablecreate) instead.
+
+```python
+cards = me.hand.create('dfa86825-5f00-414f-89ae-d5745a4efc8e', quantity = 2)
+for card in cards:
+    notify("{} created {}.".format(me, card))
+>>> "James created Bossdude."
+>>> "James created Bossdude."
+```
+
 ----------
 
 ----------
@@ -979,12 +1049,15 @@ Opens a card selector dialog with the top (or bottom) <count> cards from the dec
 <a name="cardClass" />
 # CARD CLASS
 
-All API functions in the Card Class require a Card object to be specified.
+All API functions in the Card Class require a Card object to be specified.  Card objects are indexed in OCTGN by their **INTEGER** `_id` value, which is assigned whenever the Card object is created.
+
+Python can return the Card object using `Card(_id)`, making the `_id` integer value useful for storing card information with functions such as `setGlobalVariable()`.
 
 The ```<cardaction>``` game action defined by the game definition will pass the Card object to the python function as a parameter, if the action is being executed from a card (in any location).
 
  FUNCTION | DESCRIPTION | LAST REVISION
 ----------|-------------|---------------
+[_id](#cardid) | Returns the unique identity value of the card |
 [name](#cardname) | Returns the chat-hoverable name of the card |
 [model](#cardmodel) | Returns the GUID of the card |
 [properties](#cardproperties) | Returns dictionary of all the card's custom properties and their values |
@@ -1018,6 +1091,17 @@ The ```<cardaction>``` game action defined by the game definition will pass the 
 [sendToFront()](#cardsendtofront) | Sends the card in front of all other cards on the TABLE ONLY |
 [peek()](#cardpeek) | Reveals the identity of the card to the local player while keeping it face-down. |
 [delete()](#carddelete) | Eliminates the card from the game. | 2013/09/10 3.1.91
+
+<a name="cardid" />
+## card._id
+
+Returns the unique **INTEGER** identity value assigned to the [Card object](#cardClass).  This identifier is generated by OCTGN when the Card object is created.  It is different than the card's GUID, which is used to pull custom properties and image from the card database.
+
+```python
+id = card._id
+print id
+>>> 65528
+```
 
 <a name="cardmodel" />
 ## card.model
