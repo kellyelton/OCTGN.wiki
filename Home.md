@@ -15,15 +15,15 @@ This place is mainly community-driven, so please contribute everything you know!
 # General
 * [[How to write a bug report]]
 * Licensing: [[License]]
-* View [ChangeLog](https://github.com/kellyelton/OCTGN/blob/master/CHANGELOG.md) of OCTGN's update history
+* View [ChangeLog](https://github.com/octgn/OCTGN/blob/master/CHANGELOG.md) of OCTGN's update history
 
 # OCTGN Modules Info
 
 * [[Game definition]] ([[o8g]])
  * [[definition.xml]]
  * [[Scripting in Python]] ([[Octgn python api reference]])
-  * [Live python Api File](https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn/Scripting/PythonAPI.py)
-  * [Test python Api File](https://github.com/kellyelton/OCTGN/blob/test/octgnFX/Octgn/Scripting/PythonAPI.py)
+  * [Live python Api File](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/PythonAPI.py)
+  * [Test python Api File](https://github.com/octgn/OCTGN/blob/test/octgnFX/Octgn/Scripting/PythonAPI.py)
 * [[Card package]] ([[o8c]])
  * [[o8c Conversion Guide]] (How to convert your .o8s sets into .o8c files)
  * [[o8c Modification Guide]] (How to replace the images within one of your .o8c files)
@@ -42,6 +42,6 @@ If you code in .NET, you can access OCTGN data using its own assembly.
 
 * [[OCTGN Data access]]
 
-# Bugs and Inconveniences
+# Bugs and Issues
 
-* https://github.com/kellyelton/OCTGN/issues
+* https://github.com/octgn/OCTGN/issues
