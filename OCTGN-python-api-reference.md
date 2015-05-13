@@ -126,7 +126,7 @@ print num
 >>> 5
 ```
 
-Due to `rnd()`'s distributed nature, it had become a popular work-around to several of OCTGN's bugs and issues, such as [#412](https://github.com/kellyelton/OCTGN/issues/412) and [#110](https://github.com/kellyelton/OCTGN/issues/110). It can force a delay at a specific point of a script's execution, to allow OCTGN to 'catch up' with the script execution.  However, the [update()](#update) function has been recently written to more effectively address this issue.
+Due to `rnd()`'s distributed nature, it had become a popular work-around to several of OCTGN's bugs and issues, such as [#412](https://github.com/octgn/OCTGN/issues/412) and [#110](https://github.com/octgn/OCTGN/issues/110). It can force a delay at a specific point of a script's execution, to allow OCTGN to 'catch up' with the script execution.  However, the [update()](#update) function has been recently written to more effectively address this issue.
 
 <a name="webread" />
 ## webRead(url, timeout = 0)
@@ -462,7 +462,7 @@ example of conversion:
 
 Retrieves a previously-stored Game Setting with the specified name.  A *defaultValue* must be included, in the case where that Game Setting has not yet been created or stored, and should match the object type that would be expected.
 
-Warning: Keep in mind [bug #968](https://github.com/kellyelton/OCTGN/issues/968)
+Warning: Keep in mind [bug #968](https://github.com/octgn/OCTGN/issues/968)
 
 examples of use:
 
@@ -526,7 +526,7 @@ e.g. ```remoteCall(p,"functionName",[])```
 <a name="update" />
 ## update()
 
-This function forces any networked based functionality executed by previous lines of code to complete.  This is a useful way of forcing OCTGN to 'catch up' for certain processes to finish.  Examples of issues which may be remedied by this function can be found here: [#412](https://github.com/kellyelton/OCTGN/issues/412) and [#110](https://github.com/kellyelton/OCTGN/issues/110).
+This function forces any networked based functionality executed by previous lines of code to complete.  This is a useful way of forcing OCTGN to 'catch up' for certain processes to finish.  Examples of issues which may be remedied by this function can be found here: [#412](https://github.com/octgn/OCTGN/issues/412) and [#110](https://github.com/octgn/OCTGN/issues/110).
 
 ----------
 
