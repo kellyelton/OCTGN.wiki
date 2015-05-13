@@ -24,6 +24,7 @@ Every game must have a root xml element called `game`. These are the following a
 * `id` - This is a [Guid](http://www.guidgenerator.com/). Every game must have a unique guid id.
 * `octgnVersion` - This is the minimum version of OCTGN your game can run on. It can be denoted by <del>`1.2.3` or</del>(3 digits instead of 4 is no longer valid) `1.2.3.4`([More info on versioning](http://en.wikipedia.org/wiki/Software_versioning))
 * `version` - This is the version of your game. It is recommended that you increase the version number every time you put out a new release, otherwise it may no install properly. It can be denoted by <del>`1.2.3` or</del>(3 digits instead of 4 is no longer valid) `1.2.3.4`([More info on versioning](http://en.wikipedia.org/wiki/Software_versioning))
+* `scriptVersion` - Sets the API version your game is going use. You can see [which versions are available here](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn/Scripting/ApiVersions.xml) and [which events each version supports here](https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml). If the version number you use does not exist (for example, if that version has expired from OCTGN), OCTGN will default to the lowest version available. 
 * `markersize` - The size of your markers. 25 seems like a good default if you're not sure.
 * `setsurl` - This is a url where users can go to download [Card packages](Card package). 
 * `gameurl` - This is the main url for your game. If users want to download the latest version, get in contact with you, or anything else related to your game, this is the link they will use to do so.
@@ -34,7 +35,6 @@ Every game must have a root xml element called `game`. These are the following a
 * `usetwosidedtable` - **Optional** - Default: True - If this is true any game played with this definition will use a two sided table, otherwise it won't.
 * `noteBackgroundColor` - **Optional** - Sets the background color for notes. Uses hex values, with the first value pair being opacity. Ex. #AAFF0000 . Solid red background that's not completely opaque.
 * `noteForegroundColor` - **Optional** - Sets the foreground color for notes. Uses hex values, with the first value pair being opacity. Ex. #AAFF0000 . Solid red background that's not completely opaque.
-* `scriptVersion` - **Optional** - Sets the API version your game is going use. Default is 3.1.0.0. You can see [which versions are available here](https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn/Scripting/ApiVersions.xml) and [which events each version supports here](https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml). If the version number you used does not exist, OCTGN will default to the highest version available. 
 
 ##  1. <a name="scripts">`<scripts>`</a>
 
