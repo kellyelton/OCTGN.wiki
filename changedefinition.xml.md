@@ -54,7 +54,7 @@ A relationship to a Python script should have the http://schemas.octgn.org/scrip
 
 You can hook on to specific OCTGN game events by declaring them in the events section here. You can also hook up multiple event hooks to a single event, allowing for more specialized functions.
 
-You can view a list of all the available events for <a href="https://github.com/kellyelton/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a>
+You can view a list of all the available events for <a href="https://github.com/octgn/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a>
 
 Each event hook is registered with the following syntax
 ```
@@ -65,13 +65,13 @@ Each event hook is registered with the following syntax
 </events>
 ```
 
-* name (The name of the event(which you can find in the <a href="https://github.com/kellyelton/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a> lists.
+* name (The name of the event(which you can find in the <a href="https://github.com/octgn/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a> lists.
 
-* action (the python function to call when the event happens. You can find a list of parameters you can use for <a href="https://github.com/kellyelton/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a>
+* action (the python function to call when the event happens. You can find a list of parameters you can use for <a href="https://github.com/octgn/OCTGN/blob/test/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Test</a> and <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a>
 
 A simple example using the event by using an event to catch when someone changes a Counter value
 
-In the <a href="https://github.com/kellyelton/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a> you can see the following xml
+In the <a href="https://github.com/octgn/OCTGN/blob/master/octgnFX/Octgn.Library/Scripting/GameEvents.xml">Live</a> you can see the following xml
 ```
 <event name="OnChangeCounter">
     <param name="player" type="Player"/>
@@ -97,7 +97,7 @@ Which if our nickname was "bob" and we changed the Counter "faceCount" from 1 to
 
 ## 3. <a name="sounds">`<sounds>`</a>
 
-Defines sound files which are available to use in-game via the [playSound() python API](https://github.com/kellyelton/OCTGN/wiki/OCTGN%20python%20api%20reference#playsound) (Available to subscribers only). 
+Defines sound files which are available to use in-game via the [playSound() python API](https://github.com/octgn/OCTGN/wiki/OCTGN%20python%20api%20reference#playsound) (Available to subscribers only). 
 
 You can use .wav, .mp3 or .ogg files.
 
@@ -141,7 +141,7 @@ Documents will appear in a window width of 800px.
 
 If you use HTML documents, you can do any complex function that HTML supports, for example hyperlinking or redirecting. You can even use it to include images in your documentation.
 
-The icon won't appear, but it's still required (see [#876](https://github.com/kellyelton/OCTGN/issues/876)
+The icon won't appear, but it's still required (see [#876](https://github.com/octgn/OCTGN/issues/876)
 
 ##  7. <a name="gamemodes">`<gameModes>`</a>
 
