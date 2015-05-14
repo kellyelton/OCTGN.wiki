@@ -1854,14 +1854,13 @@ Note that the isScriptChange parameter can be used to identify if the marker was
 | y | list\<integer> | the new Y coordinates of the cards |
 | highlights | list\<string> | the original highlight colors on the cards |
 | markers | list\<dictionary> | the original marker dictionaries on the cards |
-| isScriptMove | boolean | True of the cards moved via Python, False if manually moved |
-
-This event triggers when one or more cards are simultaneously moved from one location to another. As cards in a selection can be moved simultaneously, the parameters `cards` `fromGroups` `toGroups` `oldIndexs` `indexs` `oldX` `oldY` `X` `Y` `highlights` and `markers` are all passed as lists in a single trigger.  This will require the function to iterate through the lists to match up all values.
+| faceup | list\<boolean> |the faceup statuses of the card |
+This event triggers when one or more cards are simultaneously moved from one location to another. As cards in a selection can be moved simultaneously, the parameters `cards` `fromGroups` `toGroups` `oldIndexs` `indexs` `oldX` `oldY` `X` `Y` `highlights` `markers` and `faceup` are all passed as lists in a single trigger.  This will require the function to iterate through the lists to match up all values.
 
 An example of iterating through the lists, while matching the variables to the list index of the card:
 
 ```python
-def moveCardFunction(player, cards, fromGroups, toGroups, oldIndexs, oldX, oldY, X, Y, highlights, markers, isScriptMove):
+def moveCardFunction(player, cards, fromGroups, toGroups, oldIndexs, oldX, oldY, X, Y, highlights, markers, faceup):
 	index = 0
 	for card in cards:
 		oldCoords = (oldX[index], oldY[index])
